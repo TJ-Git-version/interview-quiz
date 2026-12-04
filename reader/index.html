@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>面试题库 · 专注阅读</title>
+<style>
+  :root {
+    --bg: #f4f1e9;
+    --panel: #fffdf8;
+    --panel-2: #efeade;
+    --ink: #26231d;
+    --ink-2: #6d6658;
+    --ink-3: #9b9383;
+    --line: #e2dccd;
+    --line-strong: #d3cbb8;
+    --accent: #b2522b;
+    --accent-strong: #8d3c1c;
+    --accent-soft: #f7e7dc;
+    --good: #3e7a54;
+    --good-soft: #e7f1ea;
+    --shadow: 0 18px 50px rgba(74, 58, 32, .08), 0 2px 8px rgba(74, 58, 32, .04);
+    --radius: 16px;
+    --sidebar-w: 306px;
+    --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --serif: "Iowan Old Style", "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", serif;
+    --mono: "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg: #161512;
+    --panel: #1e1c18;
+    --panel-2: #292620;
+    --ink: #ece7db;
+    --ink-2: #a89f8f;
+    --ink-3: #766f61;
+    --line: #332f28;
+    --line-strong: #423d33;
+    --accent: #e0895d;
+    --accent-strong: #f2a97f;
+    --accent-soft: #33231b;
+    --good: #7fbd93;
+    --good-soft: #1e3025;
+    --shadow: 0 18px 50px rgba(0, 0, 0, .35), 0 2px 8px rgba(0, 0, 0, .25);
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    font-family: var(--ui);
+    color: var(--ink);
+    background:
+      radial-gradient(1200px 700px at 18% -10%, rgba(178, 82, 43, .055), transparent 60%),
+      radial-gradient(900px 600px at 100% 100%, rgba(62, 122, 84, .04), transparent 55%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+
+  ::selection { background: var(--accent-soft); color: var(--accent-strong); }
+
+  .app {
+    display: grid;
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  /* ---------- Sidebar ---------- */
+
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: color-mix(in srgb, var(--panel) 88%, transparent);
+    border-right: 1px solid var(--line);
+    backdrop-filter: blur(14px);
+    z-index: 30;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 20px 16px;
+  }
+
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, var(--accent), var(--accent-strong));
+    color: #fff8f2;
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: .02em;
+    box-shadow: 0 6px 16px rgba(178, 82, 43, .24);
+    flex: none;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 650;
+    letter-spacing: .02em;
+  }
+
+  .brand p {
+    margin: 3px 0 0;
+    font-size: 11.5px;
+    color: var(--ink-3);
+    letter-spacing: .02em;
+  }
+
+  .search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin: 2px 16px 8px;
+  }
+
+  .search-box svg {
+    position: absolute;
+    left: 12px;
+    width: 15px;
+    height: 15px;
+    color: var(--ink-3);
+    pointer-events: none;
+  }
+
+  .search-box input {
+    width: 100%;
+    height: 38px;
+    padding: 0 38px 0 36px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: var(--panel-2);
+    color: var(--ink);
+    font-size: 13px;
+    outline: none;
+    transition: border-color .15s, background .15s, box-shadow .15s;
+  }
+
+  .search-box input::placeholder { color: var(--ink-3); }
+
+  .search-box input:focus {
+    border-color: var(--accent);
+    background: var(--panel);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+
+  .search-box kbd {
+    position: absolute;
+    right: 10px;
+    padding: 1px 6px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--panel);
+    color: var(--ink-3);
+    font-family: var(--mono);
+    font-size: 10px;
+    line-height: 16px;
+  }
+
+  .search-meta {
+    margin: 0 20px 8px;
+    font-size: 11.5px;
+    color: var(--accent);
+    letter-spacing: .02em;
+  }
+
+  .toc {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 4px 10px 20px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+
+  .toc::-webkit-scrollbar { width: 7px; }
+  .toc::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 99px; }
+  .toc::-webkit-scrollbar-track { background: transparent; }
+
+  .toc-group { margin-bottom: 2px; }
+
+  .toc-file {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 9px 10px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    text-align: left;
+    transition: background .14s;
+  }
+
+  .toc-file:hover { background: var(--panel-2); }
+
+  .toc-file-id {
+    flex: none;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--accent);
+    letter-spacing: .04em;
+    opacity: .9;
+  }
+
+  .toc-file-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12.8px;
+    font-weight: 600;
+    letter-spacing: .01em;
+  }
+
+  .toc-file-count {
+    flex: none;
+    min-width: 22px;
+    padding: 1px 5px;
+    border-radius: 99px;
+    background: var(--panel-2);
+    color: var(--ink-3);
+    font-family: var(--mono);
+    font-size: 9.5px;
+    text-align: center;
+  }
+
+  .toc-chevron {
+    flex: none;
+    width: 12px;
+    color: var(--ink-3);
+    font-size: 9px;
+    transition: transform .18s;
+  }
+
+  .toc-group.open .toc-chevron { transform: rotate(90deg); }
+  .toc-group:not(.open) .toc-body { display: none; }
+  .toc.searching .toc-body { display: block; }
+
+  .toc-body { padding: 2px 0 6px; }
+
+  .toc-section {
+    padding: 9px 12px 4px 20px;
+    color: var(--ink-3);
+    font-size: 10.5px;
+    letter-spacing: .04em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .toc-q {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    padding: 6px 10px 6px 20px;
+    border: 0;
+    border-left: 2px solid transparent;
+    background: transparent;
+    text-align: left;
+    border-radius: 0 7px 7px 0;
+    transition: background .13s, border-color .13s;
+  }
+
+  .toc-q:hover { background: var(--panel-2); }
+
+  .toc-q.active {
+    background: var(--accent-soft);
+    border-left-color: var(--accent);
+  }
+
+  .toc-n {
+    flex: none;
+    min-width: 19px;
+    color: var(--ink-3);
+    font-family: var(--mono);
+    font-size: 10px;
+    line-height: 1.65;
+    text-align: right;
+  }
+
+  .toc-q.active .toc-n { color: var(--accent); }
+
+  .toc-q-text {
+    flex: 1;
+    min-width: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    color: var(--ink-2);
+    font-size: 11.8px;
+    line-height: 1.6;
+  }
+
+  .toc-q.active .toc-q-text { color: var(--ink); font-weight: 500; }
+
+  .toc-q .done {
+    flex: none;
+    width: 5px;
+    height: 5px;
+    margin-top: 6px;
+    border-radius: 50%;
+    background: var(--good);
+    opacity: .65;
+  }
+
+  .sidebar-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    padding: 12px 20px 16px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-3);
+    font-size: 10px;
+    letter-spacing: .01em;
+  }
+
+  kbd {
+    display: inline-block;
+    min-width: 16px;
+    padding: 1px 4px;
+    border: 1px solid var(--line);
+    border-bottom-color: var(--line-strong);
+    border-radius: 4px;
+    background: var(--panel);
+    color: var(--ink-2);
+    font-family: var(--mono);
+    font-size: 9px;
+    text-align: center;
+    line-height: 13px;
+  }
+
+  /* ---------- Main ---------- */
+
+  .main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    position: relative;
+  }
+
+  .progress-line {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: transparent;
+    z-index: 20;
+  }
+
+  .progress-line span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 40%, var(--good)));
+    transition: width .3s ease;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 58px;
+    flex: none;
+    padding: 0 22px;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    backdrop-filter: blur(12px);
+    z-index: 10;
+  }
+
+  .topbar .menu-btn { display: none; }
+
+  .crumb {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--ink-2);
+    font-size: 12px;
+    letter-spacing: .01em;
+  }
+
+  .crumb strong { color: var(--ink); font-weight: 600; }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+  }
+
+  .counter {
+    margin-right: 4px;
+    color: var(--ink-3);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .02em;
+  }
+
+  .ghost-btn, .icon-btn {
+    height: 31px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 11.5px;
+    letter-spacing: .02em;
+    transition: background .14s, border-color .14s, color .14s;
+  }
+
+  .ghost-btn { padding: 0 11px; }
+
+  .icon-btn {
+    display: grid;
+    place-items: center;
+    width: 31px;
+    padding: 0;
+    font-size: 13px;
+  }
+
+  .ghost-btn:hover, .icon-btn:hover {
+    border-color: var(--line-strong);
+    background: var(--panel-2);
+    color: var(--ink);
+  }
+
+  .ghost-btn.on {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+  }
+
+  .reader-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+
+  .reader-scroll::-webkit-scrollbar { width: 9px; }
+  .reader-scroll::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    border-radius: 99px;
+    border: 2px solid var(--bg);
+  }
+
+  .reader {
+    max-width: 900px;
+    margin: 38px auto 64px;
+    padding: 54px 64px 42px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+    box-shadow: var(--shadow);
+  }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 18px;
+    color: var(--ink-3);
+    font-size: 11.5px;
+    letter-spacing: .035em;
+  }
+
+  .q-meta .q-file { color: var(--accent); font-weight: 600; }
+
+  .q-meta .dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--line-strong);
+    flex: none;
+  }
+
+  .q-index {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .q-index .num {
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .08em;
+  }
+
+  .q-index .label {
+    color: var(--ink-3);
+    font-size: 10.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+
+  .q-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(24px, 2.5vw, 31px);
+    font-weight: 650;
+    line-height: 1.5;
+    letter-spacing: .005em;
+    text-wrap: balance;
+  }
+
+  .answer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 38px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+
+  .answer-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink-2);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+  }
+
+  .answer-label::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .text-btn {
+    padding: 3px 8px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ink-3);
+    font-size: 11px;
+    letter-spacing: .02em;
+    transition: background .14s, color .14s;
+  }
+
+  .text-btn:hover { background: var(--panel-2); color: var(--ink); }
+
+  .answer-body {
+    position: relative;
+    margin-top: 18px;
+  }
+
+  .answer-text {
+    font-family: var(--serif);
+    font-size: 18.5px;
+    line-height: 1.95;
+    letter-spacing: .012em;
+    color: var(--ink);
+    transition: filter .2s, opacity .2s;
+  }
+
+  .answer-text code {
+    padding: 2px 6px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--panel-2);
+    color: var(--accent-strong);
+    font-family: var(--mono);
+    font-size: .82em;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .answer-text strong { font-weight: 700; }
+
+  .answer-body.is-hidden .answer-text {
+    filter: blur(7px);
+    opacity: .32;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .answer-veil {
+    display: none;
+    position: absolute;
+    inset: 0;
+    place-items: center;
+    width: 100%;
+    border: 0;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--panel) 30%, transparent);
+    color: var(--ink-2);
+    font-size: 12px;
+    letter-spacing: .05em;
+  }
+
+  .answer-body.is-hidden .answer-veil { display: grid; }
+
+  .q-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 46px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+
+  .nav-btn, .master-btn {
+    height: 38px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 12.5px;
+    letter-spacing: .01em;
+    transition: background .15s, border-color .15s, color .15s, transform .1s;
+  }
+
+  .nav-btn:hover, .master-btn:hover {
+    border-color: var(--line-strong);
+    background: var(--panel-2);
+    color: var(--ink);
+  }
+
+  .nav-btn:active, .master-btn:active { transform: translateY(1px); }
+
+  .nav-btn.primary {
+    margin-left: auto;
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--panel);
+    font-weight: 600;
+  }
+
+  .nav-btn.primary:hover {
+    border-color: var(--ink);
+    background: color-mix(in srgb, var(--ink) 86%, var(--accent));
+    color: var(--panel);
+  }
+
+  .nav-btn:disabled {
+    opacity: .35;
+    cursor: default;
+    transform: none;
+  }
+
+  .master-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .master-btn .check {
+    display: grid;
+    place-items: center;
+    width: 15px;
+    height: 15px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    color: transparent;
+    font-size: 9px;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+
+  .master-btn.on {
+    border-color: color-mix(in srgb, var(--good) 40%, var(--line));
+    background: var(--good-soft);
+    color: var(--good);
+  }
+
+  .master-btn.on .check {
+    border-color: var(--good);
+    background: var(--good);
+    color: var(--panel);
+  }
+
+  .kbd-hint {
+    margin-top: 18px;
+    color: var(--ink-3);
+    font-size: 10.5px;
+    letter-spacing: .02em;
+    text-align: center;
+  }
+
+  .scrim { display: none; }
+
+  /* ---------- Focus mode ---------- */
+
+  body.focus .app { grid-template-columns: minmax(0, 1fr); }
+  body.focus .sidebar { display: none; }
+  body.focus .reader { max-width: 820px; margin-top: 52px; }
+  body.focus .topbar { background: transparent; border-bottom-color: transparent; }
+  body.focus .focus-label { display: inline; }
+
+  .focus-label { display: none; color: var(--accent); font-size: 11px; letter-spacing: .05em; }
+
+  /* ---------- Mobile ---------- */
+
+  @media (max-width: 880px) {
+    .app { grid-template-columns: minmax(0, 1fr); }
+
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: min(86vw, 322px);
+      transform: translateX(-102%);
+      transition: transform .26s cubic-bezier(.2, .7, .2, 1);
+      border-right: 1px solid var(--line-strong);
+      box-shadow: 24px 0 60px rgba(0, 0, 0, .18);
+    }
+
+    body.nav-open .sidebar { display: flex; transform: none; }
+
+    .scrim {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 25;
+      background: rgba(20, 17, 12, .38);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .22s;
+    }
+
+    body.nav-open .scrim { opacity: 1; pointer-events: auto; }
+
+    .topbar .menu-btn { display: grid; }
+
+    .topbar { padding: 0 14px; gap: 10px; }
+    .ghost-btn#randomBtn, .crumb .crumb-section { display: none; }
+    .counter { display: none; }
+
+    .reader {
+      margin: 14px 12px 40px;
+      padding: 30px 22px 30px;
+      border-radius: 13px;
+    }
+
+    .q-title { font-size: 24px; line-height: 1.55; }
+    .answer-text { font-size: 17px; line-height: 1.9; }
+    .answer-head { margin-top: 30px; }
+    .q-actions { flex-wrap: wrap; }
+    .master-btn { order: 3; width: 100%; justify-content: center; margin-top: 2px; }
+    .nav-btn.primary { margin-left: auto; }
+    .kbd-hint { display: none; }
+  }
+
+  @media (max-width: 480px) {
+    .reader { margin: 0; border: 0; border-radius: 0; box-shadow: none; padding: 26px 18px 34px; }
+    .topbar { height: 52px; }
+    .q-title { font-size: 22px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="题目目录">
+    <div class="brand">
+      <div class="brand-mark">Q</div>
+      <div>
+        <h1>面试题库</h1>
+        <p id="brandSub">8 个专题 · 0 题</p>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <input id="search" type="search" placeholder="搜索题目或答案…" autocomplete="off" spellcheck="false" aria-label="搜索题目">
+      <kbd>/</kbd>
+    </div>
+    <div class="search-meta" id="searchMeta" hidden></div>
+
+    <nav class="toc" id="toc"></nav>
+
+    <div class="sidebar-foot">
+      <span><kbd>←</kbd><kbd>→</kbd> 切题</span>
+      <span><kbd>空格</kbd> 答案</span>
+      <span><kbd>M</kbd> 掌握</span>
+      <span><kbd>F</kbd> 专注</span>
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    <div class="progress-line"><span id="progressLine"></span></div>
+
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开目录">☰</button>
+      <div class="crumb" id="crumb"></div>
+      <div class="topbar-right">
+        <span class="focus-label">专注中</span>
+        <span class="counter" id="counter">0 / 0</span>
+        <button class="ghost-btn" id="randomBtn" title="随机一题（R）">随机</button>
+        <button class="ghost-btn" id="focusBtn" title="专注模式（F）">专注</button>
+        <button class="icon-btn" id="themeBtn" title="切换主题" aria-label="切换主题">◐</button>
+      </div>
+    </header>
+
+    <div class="reader-scroll" id="readerScroll">
+      <article class="reader" id="reader">
+        <div class="q-meta">
+          <span class="q-file" id="qFile"></span>
+          <span class="dot"></span>
+          <span class="q-section" id="qSection"></span>
+        </div>
+
+        <div class="q-index">
+          <span class="num" id="qNum"></span>
+          <span class="label">QUESTION</span>
+        </div>
+
+        <h2 class="q-title" id="qTitle"></h2>
+
+        <div class="answer-head">
+          <span class="answer-label">参考答案</span>
+          <button class="text-btn" id="revealBtn" aria-label="显示或遮住答案">遮住</button>
+        </div>
+
+        <div class="answer-body" id="answerBody">
+          <div class="answer-text" id="answerText"></div>
+          <button class="answer-veil" id="answerVeil">答案已遮住 · 点击显示</button>
+        </div>
+
+        <div class="q-actions">
+          <button class="nav-btn" id="prevBtn">← 上一题</button>
+          <button class="master-btn" id="masterBtn"><span class="check">✓</span><span id="masterText">标记已掌握</span></button>
+          <button class="nav-btn primary" id="nextBtn">下一题 →</button>
+        </div>
+
+        <div class="kbd-hint">← → 切题 · 空格 显示/遮住答案 · M 标记掌握 · F 专注模式 · R 随机</div>
+      </article>
+    </div>
+  </main>
+</div>
+
+<script>
+  const DATA = {"files":[{"id":"01","title":"Java 核心 · 并发 · JVM","count":93,"sections":[{"title":"一、Java 基础与面向对象","questions":[{"n":1,"q":"Java 的基本数据类型有哪些？它们的默认值和包装类型分别是什么？","a":"Java 一共 8 种基本类型：byte 占 1 字节、short 占 2、int 占 4、long 占 8、float 占 4、double 占 8、char 占 2，再加 boolean。对应的包装类就是 Byte、Short、Integer、Long、Float、Double、Character、Boolean，首字母大写，很好记。这些类型当成员变量时，默认值依次是 0、0、0、0L、0.0f、0.0d、`'\\u0000'`、false；包装类是引用类型，默认值是 null。注意局部变量没这待遇，没有默认值，不先赋值编译器直接不让你用。"},{"n":2,"q":"`==` 与 `equals()` 有什么区别？为什么重写 `equals()` 通常必须同时重写 `hashCode()`？","a":"基本类型用 `==` 比的是值；引用类型用 `==` 比的是不是同一个对象，也就是地址。`equals()` 默认实现也是比地址，但重写以后一般比业务字段。为啥重写 `equals()` 必须一起重写 `hashCode()`？因为 HashMap、HashSet 是先用 hashCode 找到桶，再用 equals 判断相等。两个对象 equals 相等、hashCode 却不一样，就会被扔进不同的桶，去重失效、查找也找不着。"},{"n":3,"q":"`String`、`StringBuilder` 和 `StringBuffer` 的区别是什么？","a":"String 是不可变对象，每次拼接都会产生新对象，所以适合存常量和少量拼接，字符串常量池还能复用。StringBuilder 内部是一个可扩容的 char 数组，非线程安全，但速度快，单线程循环拼接就用它。StringBuffer 的方法上加了 synchronized，线程安全，但锁有开销，一般会比 StringBuilder 慢。"},{"n":4,"q":"Java 中 `final`、`finally` 和 `finalize` 分别有什么作用？","a":"final 修饰变量，表示只能赋值一次；注意引用不能换，但对象里的内容还是能改的。修饰方法表示子类不能重写，修饰类表示不能被继承。另外 final 字段还能保证安全发布需要的可见性。finally 是异常处理里的清理块，不管抛不抛异常都会执行，常用来释放资源。finalize 是 Object 上的方法，GC 回收前调一次，而且只调一次；它已经被废弃了，别指望它释放资源，老老实实用 try-with-resources 或者 Cleaner。"},{"n":5,"q":"**Java 的值传递是如何体现的？对象参数传递是否属于引用传递？**","a":"Java 只有值传递，没有引用传递。传基本类型，复制的是数值；传对象，复制的其实是引用变量的值，也就是地址的副本。所以方法里通过这个副本改对象内容，调用方能看到；但你把形参重新指向一个新对象，调用方手里的引用一点不受影响。从这个角度看，对象参数照样是值传递。"},{"n":6,"q":"重载和重写有什么区别？重写方法需要遵循哪些规则？","a":"重载是在同一个类或者父子类里，方法名一样、参数列表不一样——类型、个数、顺序有区别就算，跟返回值无关，编译器在编译期按静态类型决定调哪个。重写是子类覆盖父类，方法签名一样，运行时按实际对象类型动态分派。重写有几条规矩：访问权限不能变小，不能抛更宽的受检异常，返回值可以是协变类型，final、static、private 方法不能重写。"},{"n":7,"q":"**抽象类和接口有什么区别？如何选择？**","a":"抽象类可以有成员变量、构造器、普通方法和抽象方法，一个类只能继承一个，它表达的是 is-a 和共享实现。接口主要是定义能力契约，字段隐式是 public static final，方法默认 public abstract，一个类可以实现多个，Java 8 以后还支持 default 和 static 方法。怎么选？要复用状态、抽模板代码就用抽象类；要多实现、要解耦、要跨继承体系定契约就用接口。实际项目里两者经常配合着用。"},{"n":8,"q":"**Java 接口中的默认方法和静态方法有什么作用？**","a":"默认方法用 default 修饰，可以直接带实现，作用是在不破坏已有实现类的前提下给接口加新能力，实现类可以继承也可以重写。静态方法属于接口本身，只能 `接口名.方法名()` 调，实现类继承不到。多个接口有同名默认方法时，实现类必须自己重写，用 `Interface.super.method()` 指定调哪个；另外记住，父类的方法优先于接口的默认方法。"},{"n":9,"q":"**深拷贝和浅拷贝有什么区别？如何实现深拷贝？**","a":"浅拷贝只复制基本类型字段和引用地址，拷贝出来的对象跟原对象共用同一个引用对象，改一个另一个也跟着变。深拷贝会把引用指向的对象也递归复制一份，两边彻底独立。怎么实现？常见三种：重写 `clone()`，每个引用字段再 clone 一遍；走序列化，Java 原生或 JSON 都行，反序列化出来就是新对象；写拷贝构造器，手动一层层复制。注意 String、包装类这种不可变对象可以放心共享，不用复制。"},{"n":10,"q":"**Java 反射的原理、使用场景和优缺点是什么？**","a":"反射说白了就是 JVM 在运行时通过 Class 对象把类的构造器、字段、方法、注解都读出来，再用 Constructor、Field、Method 动态创建对象、读写字段、调方法。`Class.forName` 或者 `getClass()` 拿到元数据，调用的时候还会做访问检查。Spring IoC、注解处理、ORM 映射、动态代理、JSON 序列化，底层都靠它。优点是运行时灵活、解耦；缺点是绕过了编译期检查，性能不如直接调用——可以缓存 Method、setAccessible 缓解，还会破坏封装，有安全风险。"},{"n":11,"q":"**注解的元注解有哪些？运行时注解如何被读取？**","a":"元注解主要有这几个：@Target 限定能标在哪儿，@Retention 管保留级别，分 SOURCE、CLASS、RUNTIME，@Documented 决定进不进 Javadoc，@Inherited 决定类注解能不能被子类继承查询，@Repeatable 表示能不能重复标。只有 @Retention(RUNTIME) 的注解才会写进 class 文件，运行时用 `Class.getAnnotation()`、`Method.getAnnotations()` 或者 AnnotatedElement 反射读出来。Spring 还会再用工具类把元注解合并处理。"},{"n":12,"q":"**Java 泛型的作用是什么？什么是类型擦除？**","a":"泛型的作用就三个：编译期做类型检查、省掉强制转换、让 API 更好读，同时算法和容器能复用。Java 的泛型是类型擦除实现的：编译完类型参数被擦成上界，没写上界就是 Object，需要的地方编译器插入桥方法和强制转换。所以运行时 `List\u003cString\u003e` 和 `List\u003cInteger\u003e` 其实是同一个类。带来几个限制：不能 `new T()`，不能创建泛型数组，静态成员不能用类级类型参数，`instanceof List\u003cString\u003e` 也不合法。"},{"n":13,"q":"**`? extends` 和 `? super` 的区别是什么？**","a":"`? extends T` 是上界通配符，表示元素类型是 T 或者 T 的子类，你只能安全地往外读，读出来当 T 用；不能往里写，null 除外，因为编译器不知道具体是哪个子类型。`? super T` 是下界通配符，表示 T 或者 T 的父类，可以安全写入 T，但读出来只能保证是 Object。选型记住 PECS：生产者用 extends，比如 `List\u003c? extends Number\u003e` 当数据源；消费者用 super，比如 `List\u003c? super Integer\u003e` 当写入目标。"},{"n":14,"q":"**Java 中 `Optional` 解决什么问题？使用时有哪些注意事项？**","a":"Optional 是用类型系统明着告诉你“这个返回值可能没有”，逼着调用方处理空值，少踩 NPE，也少写一层层判空。它主要用在方法返回值上。注意几个坑：别拿它当实体字段、方法参数或者集合元素，会多一层包装，序列化也麻烦；别上来就 `get()`，该用 `map/flatMap/orElse/orElseGet/orElseThrow/ifPresent`；`orElse` 是立即求值的，有开销就用 `orElseGet`；还有 Optional 变量本身照样可能是 null。"},{"n":15,"q":"Java 异常体系是怎样的？`Error`、`Exception`、运行时异常有什么区别？","a":"最顶层是 Throwable，下面分 Error 和 Exception。Error 是 JVM 或者运行环境级别的严重问题，比如 OutOfMemoryError、StackOverflowError，业务一般恢复不了，别用 `catch(Throwable)` 去兜。Exception 里面，RuntimeException 及其子类是非受检异常，编译器不强制你处理；其他 Exception 是受检异常，必须捕获或者声明 throws。业务代码只捕获自己能处理的具体异常，然后统一转成安全的错误响应。"},{"n":16,"q":"`try-catch-finally` 的执行顺序是什么？哪些情况下 `finally` 不会执行？","a":"顺序是这样的：先执行 try；try 正常结束或者抛异常，就执行匹配的 catch，没有匹配就往外抛；最后一定走 finally。try 或 catch 里有 return，会先把返回值算出来存好，再执行 finally；如果 finally 里也有 return，会把前面的返回值覆盖掉，这个一定要避免。finally 也不是万能的：JVM 退出（System.exit）、进程被 kill -9、线程被强制停止，或者 finally 自己抛了异常，都不保证执行。释放资源优先用 try-with-resources。"},{"n":17,"q":"如何设计自定义异常体系？业务异常和系统异常如何区分？","a":"一般会定义一个 `BusinessException extends RuntimeException`，里面带上错误码 code、能给用户看的 message 和参数，到统一异常处理层转成标准响应。系统异常像 NPE、SQLException 不转成业务异常，要记完整堆栈，返回一个通用的服务端错误码。区分标准就三条：可不可预期、是不是用户输入或业务规则导致的、要不要告警。业务异常不打全堆栈，可以直接提示用户；系统异常必须告警，保留 traceId。业务异常继承 RuntimeException 还有个好处，事务框架默认就会回滚。"},{"n":18,"q":"Java 中的序列化有哪些方式？Serializable 存在哪些问题？","a":"常见方式有 Java 原生 Serializable/Externalizable、JSON（Jackson/Gson）、二进制协议 Protobuf、Hessian、Kryo 这些。Serializable 的问题不少：序列化流里写了全类名，跟类强耦合；反序列化能构造任意类，有安全漏洞，得用 ObjectInputFilter 做白名单；不支持跨语言；serialVersionUID 不一致会抛 InvalidClassException；性能和体积都不占优；transient 字段和静态字段不会被序列化。"}]},{"title":"二、集合框架","questions":[{"n":19,"q":"`ArrayList` 和 `LinkedList` 的底层结构及适用场景是什么？","a":"ArrayList 底层是动态数组，随机访问 O(1)，尾部追加均摊 O(1)，中间插入删除要挪元素，是 O(n)，扩容时复制到 1.5 倍的新数组。LinkedList 是双向链表，按索引访问 O(n)，头尾插入删除 O(1)，每个节点多存前后两个指针，内存开销更大。绝大多数场景选 ArrayList，CPU 缓存友好；只有频繁在头部操作，或者要当 Deque 用，才轮到 LinkedList。"},{"n":20,"q":"`ArrayList` 的扩容机制是什么？","a":"默认构造出来是个空数组，第一次 add 才分配容量 10，也就是 `DEFAULT_CAPACITY`。扩容时新容量是 `oldCapacity + (oldCapacity \u003e\u003e 1)`，大约 1.5 倍；还不够就直接用你需要的最小容量。然后用 `Arrays.copyOf` 复制到新数组。扩容本身是 O(n)，所以能预估大小就 `new ArrayList\u003c\u003e(size)` 指定初始容量，省得反复复制。"},{"n":21,"q":"`HashMap` 的底层结构是什么？JDK 8 做了哪些改进？","a":"JDK 8 的 HashMap 是“数组 + 链表 + 红黑树”。table 数组每个桶挂一条链表，链表长度到 8 并且数组容量至少 64，就转成红黑树；退化到 6 再转回链表。跟 JDK 7 比，JDK 8 把头部插入改成尾部插入，避免并发扩容成环；引入红黑树，最坏查找从 O(n) 降到 O(log n)；哈希用 `hash = h ^ (h \u003e\u003e\u003e 16)`，让高位也参与运算；扩容时按 `hash & oldCap` 拆链表，不用重算 hash。"},{"n":22,"q":"`HashMap` 的 `put` 和 `get` 过程分别是怎样的？","a":"put 先算 `(h = key.hashCode()) ^ (h \u003e\u003e\u003e 16)`，再用 `(n-1) & hash` 定位桶。桶空就新建节点；不空就比较 hash 和 equals，一样就覆盖 value；是树节点就插红黑树，否则尾插链表，链表长度 ≥8 且容量 ≥64 就树化。最后 size 超过阈值 `capacity * loadFactor` 就 resize。get 是同样的路数定位桶，然后依次比 hash 和 equals，命中返回 value，没命中返回 null。注意 key 为 null 时固定放在 0 号桶。"},{"n":23,"q":"为什么 `HashMap` 的容量通常设计为 2 的幂？","a":"容量是 2 的幂时，`(n-1) & hash` 跟 `hash % n` 等价，但只用位运算，比取模快。而且 n-1 的低位全是 1，hash 的低位能充分参与，碰撞更少。扩容成 2 倍以后，元素要么留在原索引 i，要么挪到 `i + oldCap`，只看 `hash & oldCap` 这一位就行，不用重新算 hash，迁移效率高。所以传进去的 initialCapacity 会被 `tableSizeFor` 向上取整成 2 的幂。"},{"n":24,"q":"`HashMap` 的负载因子如何影响性能？","a":"负载因子决定扩容阈值 `threshold = capacity * loadFactor`，默认 0.75，是空间和时间的折中。因子越大，空间利用率越高，但冲突多、链表变长、查询变慢；因子越小，冲突少，可扩容更频繁，内存也浪费。数据量能预估的话，直接指定初始容量，比如 `new HashMap\u003c\u003e((int)(size/0.75f)+1)`，少 resize 几次。别随手改成 1.0，冲突一多性能会明显变差。"},{"n":25,"q":"`HashMap` 在并发场景下有什么问题？","a":"JDK 7 扩容是头插法，多线程同时 transfer 可能把链表弄成环，之后 get 就死循环，CPU 直接打满。JDK 8 改成尾插不会成环了，但并发 put 还是可能丢数据、size 计数不准、树化过程互相覆盖，而且 put/get 没有可见性保证。并发场景老老实实用 ConcurrentHashMap；非得用 HashMap，就得在外层用同一把锁把所有读写都保护起来。`Collections.synchronizedMap` 也只保证单个方法原子，复合操作照样得自己加同步。"},{"n":26,"q":"`ConcurrentHashMap` 在 JDK 8 中如何保证线程安全？","a":"JDK 8 的 ConcurrentHashMap 用的是 CAS 加 synchronized 的细化锁。table 初始化靠 sizeCtl 和 CAS，保证只有一个线程能成功。put 的时候，目标桶为空就用 CAS 放首节点；不空就用 synchronized 锁住这个桶的头节点，再遍历链表或红黑树插入，锁的粒度是单个桶，不是整张表。扩容支持多线程一起帮忙迁移，用 ForwardingNode 标记已经迁完的桶。size 用 baseCount 加 CounterCell 分段累加。get 不加锁，靠 Node 的 val 和 next 被 volatile 修饰来保证可见性。"},{"n":27,"q":"`HashMap`、`LinkedHashMap` 和 `TreeMap` 如何选择？","a":"HashMap 无序，平均 O(1) 查找，通用首选。LinkedHashMap 在 HashMap 基础上用双向链表维护插入顺序或者访问顺序，构造参数 accessOrder=true 就是访问顺序，迭代有序；重写 removeEldestEntry 就能做个 LRU 缓存。TreeMap 底层红黑树，按 key 的自然顺序或者 Comparator 排序，查找插入都是 O(log n)，适合要排序输出、范围查询（subMap/headMap/tailMap）或者取最大最小值的场景。"},{"n":28,"q":"`HashSet` 如何保证元素不重复？","a":"HashSet 内部就揣着一个 HashMap。add 的时候把元素当 key，一个固定的 Object 常量 PRESENT 当 value，调 `map.put()`；返回 null 说明这个桶原来没这个 key，就算添加成功。去重靠 `hashCode()` 定位桶、`equals()` 判断相等，所以自定义对象这两个方法必须正确重写，而且逻辑要一致。HashSet 不保证顺序，要顺序用 LinkedHashSet，要排序用 TreeSet。"},{"n":29,"q":"`CopyOnWriteArrayList` 的原理、优点和适用场景是什么？","a":"写时复制，顾名思义：add/set/remove 的时候先加 ReentrantLock，把整个数组复制一份，在新数组上改，最后用 volatile 的 array 引用一次性替换过去。读操作完全无锁，直接读当前数组快照。优点是无锁读、读性能高，迭代也不会抛 ConcurrentModificationException；缺点是每次写都复制全数组，内存瞬时翻倍，读还可能看到旧数据。适合读多写极少、数据量又不大的场景，比如监听器列表、白名单、配置缓存。"},{"n":30,"q":"`BlockingQueue` 常见实现有哪些？分别适合什么场景？","a":"ArrayBlockingQueue 是有界数组队列，一把锁配两个 Condition，可以设公平策略，适合固定容量、需要背压的生产消费。LinkedBlockingQueue 是链表队列，默认容量 Integer.MAX_VALUE，特别容易堆积，用的时候务必指定容量；它读写两把锁，吞吐高一些。SynchronousQueue 不存元素，生产者必须等消费者直接交接，适合 `newCachedThreadPool` 这种高并发短任务。PriorityBlockingQueue 是无界优先级堆，DelayQueue 做延时到期任务，LinkedTransferQueue 适合高并发传递场景。"},{"n":31,"q":"如何避免集合遍历时的 `ConcurrentModificationException`？","a":"这个异常来自 fail-fast 迭代器。集合维护一个 modCount，迭代器创建时记下 expectedModCount，每次 next/remove 发现对不上就抛异常。单线程遍历中要删元素，用 `iterator.remove()`，或者 `Collection.removeIf()`、先过滤再重建；别在 for-each 里直接 `list.remove()`。多线程就用 CopyOnWriteArrayList、ConcurrentHashMap 这类并发容器，或者给集合加锁，在锁里把遍历做完。"},{"n":32,"q":"集合批量处理时如何避免内存占用过高？","a":"核心就是分批，别一口吃成胖子。每批处理完把引用清掉，比如 500~1000 条一批；别一次性 `select *` 全量加载。数据访问层用游标或者流式查询，MyBatis 的 ResultHandler、JDBC 的 fetchSize、`Stream` 惰性消费都行；导出用 SXSSF，边写边刷盘。集合初始化指定容量，避免扩容翻倍；不用的元素及时移除，ThreadLocal 和本地缓存的生命周期要管住，大对象该拆就拆、该压就压。"}]},{"title":"三、JUC 与并发编程","questions":[{"n":33,"q":"进程、线程和协程有什么区别？","a":"进程是操作系统分配资源和做隔离的基本单位，有自己独立的地址空间。线程是进程里的调度单位，共享进程的堆和方法区，但每个线程有自己的栈和程序计数器，切换要内核参与。协程是用户态调度的轻量任务，运行时在少量线程上多路复用，切换不经过内核，成本比线程低得多，适合高并发 IO。但它提升不了 CPU 算力，遇到阻塞调用照样会把底层线程占住。"},{"n":34,"q":"创建线程有哪些方式？实际项目中为什么通常使用线程池？","a":"创建线程可以继承 Thread 重写 run，可以实现 Runnable，可以实现 Callable 配 FutureTask 拿返回值，也可以直接提交到 ExecutorService。实际项目为啥都用线程池？因为线程创建销毁成本高，池化能复用；还能统一控制并发度、队列长度和拒绝策略，防止无限创建把内存撑爆（OOM）或者上下文切换太频繁；线程命名、异常处理、监控指标、优雅关闭也都能统一管起来。"},{"n":35,"q":"`synchronized` 的底层原理是什么？","a":"修饰代码块时，编译成 monitorenter/monitorexit 字节码；修饰方法时，用 ACC_SYNCHRONIZED 标志。JVM 靠对象头 Mark Word 关联 Monitor（ObjectMonitor）来实现互斥。锁状态按无锁 → 偏向锁 → 轻量级锁（CAS 自旋）→ 重量级锁（OS mutex 挂起）升级，JDK 15 以后偏向锁默认关闭，后续版本直接移除了。它同时保证原子性、可见性（解锁前把修改刷回主内存）和有序性（避免临界区里的指令重排）。"},{"n":36,"q":"`synchronized` 和 `ReentrantLock` 有什么区别？","a":"两个都是可重入的互斥锁。synchronized 是 JVM 关键字，进去自动加锁，退出（包括异常）自动释放，非公平，不支持超时、中断和多条件队列。ReentrantLock 基于 AQS，必须手动 `lock()`，然后在 finally 里 `unlock()`；它支持公平锁、`lockInterruptibly()`、`tryLock(timeout)`，还能配多个 Condition 精确唤醒。简单同步用 synchronized，更安全也更简洁；要超时、可中断、公平或者多条件等待，就上 ReentrantLock。"},{"n":37,"q":"`ReentrantLock` 的公平锁和非公平锁有什么区别？","a":"公平锁在 `tryAcquire` 里先调 `hasQueuedPredecessors()`，只有队列里没有前驱节点才去尝试获取，严格 FIFO，不会饥饿，但每次都得唤醒排队的线程，吞吐低一些。非公平锁允许新来的线程直接 CAS 抢锁，也就是插队；刚释放锁的线程更容易再次拿到，减少了唤醒开销，吞吐更高，但极端情况下可能饥饿。ReentrantLock 默认非公平，synchronized 也是非公平的。"},{"n":38,"q":"`ReadWriteLock` 和 `StampedLock` 适合什么场景？","a":"ReentrantReadWriteLock 是读写分离：读读可以并发，读写、写写互斥，适合读多写少、而且读操作比较耗时的场景。但它不支持锁升级，读锁没释放就拿不到写锁；非公平模式下写线程还可能饥饿。StampedLock 提供乐观读：`tryOptimisticRead()` 拿一个 stamp，读完用 `validate(stamp)` 看期间有没有写，读完全不阻塞写，吞吐更高，适合读远多于写、能容忍重试的场景。代价是不可重入、不支持 Condition，stamp 必须正确释放，乐观读期间也不能改数据。"},{"n":39,"q":"什么是可重入锁？哪些锁属于可重入锁？","a":"可重入锁就是同一个线程已经拿着锁了，还能再进来拿一次，不会把自己阻塞。内部维护持有线程和重入计数，每加一次锁计数 +1，解锁 -1，减到 0 才真正释放、唤醒别人。synchronized、ReentrantLock、ReentrantReadWriteLock 的读锁和写锁都是可重入的，写锁还能降级成读锁；StampedLock 不可重入。"},{"n":40,"q":"`volatile` 能保证什么？不能保证什么？","a":"volatile 保证两件事：可见性，写立即刷到主内存，读强制从主内存拿最新值；有序性，通过内存屏障禁止指令重排。它还建立 happens-before：对 volatile 变量的写，先于后续对它的读。但它不保证原子性，`i++`、`check-then-act`（先检查再操作）这种照样并发不安全。适合状态标志位、DCL 单例的实例引用、一写多读的配置；复合操作得用 AtomicInteger、LongAdder 或者加锁。"},{"n":41,"q":"`volatile` 的可见性和有序性是如何实现的？","a":"编译后，volatile 写前面插 StoreStore 屏障、后面插 StoreLoad 屏障，读后面插 LoadLoad/LoadStore 屏障，把屏障两侧的指令重排挡住。底层在 x86 上靠 lock 前缀指令：写的时候把当前 CPU 的缓存行写回主内存，再根据缓存一致性协议（MESI）让其他 CPU 里对应的缓存行失效，别的线程再读就必须从主内存重新加载，这样可见性就有保证了。"},{"n":42,"q":"什么是 CAS？CAS 有哪些问题？","a":"CAS 就是 Compare-And-Swap，包含内存地址、期望值、新值三样。只有内存里的当前值等于期望值，才原子地更新成新值，否则返回失败。CPU 的 cmpxchg 指令保证原子性，Java 通过 Unsafe 和 AtomicInteger 这些类暴露出来。主要问题三个：ABA，值被改走又改回来，CAS 察觉不到，可以用 AtomicStampedReference 加版本号；高竞争下自旋一直失败，白烧 CPU，可以退化成锁或者用 LongAdder 分段；只能保证单个变量原子，多变量就封装成对象用 AtomicReference，或者加锁。"},{"n":43,"q":"什么是 ABA 问题？如何解决？","a":"ABA 就是共享变量从 A 改成 B，又改回 A。CAS 只比当前值，一看还是 A，就以为“没变过”，更新成功。在无锁栈、链表这些结构里，可能导致节点丢失或者结构错乱。怎么解决？比较的时候把版本号或者标记也带上：`AtomicStampedReference` 比值加 stamp，`AtomicMarkableReference` 比值加一个是否被改过的布尔标记。也可以用不可变对象整体替换，把状态变化体现在新对象上。"},{"n":44,"q":"`AtomicInteger`、`LongAdder` 和 `AtomicReference` 如何选择？","a":"AtomicInteger 基于 CAS 对单个 int 做原子更新，适合低到中等竞争的计数器、序列号。LongAdder 在高并发写的时候把计数分散到多个 Cell 分别累加，写吞吐更高，但 `sum()` 只是弱一致的快照，所以适合统计监控类计数，不适合要精确当前值的场景。AtomicReference 是对对象引用做 CAS，用来无锁地整体替换不可变对象、实现状态机，或者多字段一起做一致性更新。"},{"n":45,"q":"`CountDownLatch`、`CyclicBarrier` 和 `Semaphore` 的区别是什么？","a":"CountDownLatch 是一次性倒计数器，主线程 `await()` 等 N 个任务 `countDown()` 到 0 再继续，计数不能重置，适合“一个线程等多个任务完成”。CyclicBarrier 是 N 个线程互相等，全到了再一起走，可以 `reset()` 循环复用，还支持 barrierAction，适合分阶段并行计算。Semaphore 是许可信号量，`acquire()`/`release()` 控制同时访问的线程数，适合限流和资源池。"},{"n":46,"q":"`CompletableFuture` 如何实现异步编排？","a":"用 `supplyAsync`/`runAsync` 提交异步任务；`thenApply` 做同步转换；`thenCompose` 串下一个有依赖的异步任务，避免 Future 套 Future；`thenCombine` 并行合并两个结果；`allOf`/`anyOf` 聚合多个任务。异常用 `exceptionally`/`handle`/`whenComplete` 处理。默认线程池是 `ForkJoinPool.commonPool()`，IO 型任务要传自己的有界线程池；每个阶段最好加 `orTimeout`，别无限等下去。"},{"n":47,"q":"`CompletableFuture` 异常处理和线程池配置有哪些注意事项？","a":"异常会被包成 CompletionException 沿链往下传，中间的 thenApply 这些阶段直接跳过。`exceptionally` 只在异常时处理并给个默认值，`handle` 正常异常都得处理，`whenComplete` 只观察、不改结果。`thenApply` 里抛异常同样会中断后面的阶段。`get()` 抛受检的 ExecutionException，`join()` 抛非受检的 CompletionException。commonPool 的并行度默认是 CPU 核数 - 1，阻塞任务会把全局池拖垮，所以必须传自定义线程池。`allOf` 之后还得 `join` 才能拿到各个任务的异常。"},{"n":48,"q":"什么是死锁？如何预防和排查死锁？","a":"死锁就是多个线程各自攥着对方要的锁，然后永久等下去。要同时满足四个条件：互斥、占有且等待、不可抢占、循环等待。预防就从这几条下手：所有线程按固定顺序加锁、用 `tryLock(timeout)` 拿不到就释放重试、缩小锁范围、别嵌套锁、能用无锁结构就用。排查的话，`jstack -l \u003cpid\u003e` 会直接打出 `Found one Java-level deadlock`，还有线程和锁的持有等待关系；也可以用 `jconsole`、Arthas 的 `thread -b`，或者代码里 `ThreadMXBean.findDeadlockedThreads()` 检测。"},{"n":49,"q":"什么是活锁、饥饿和线程上下文切换？","a":"活锁是线程没阻塞，一直在重试，但就是推进不了，比如双方都退让，然后又同时重试。解决办法是随机退避、引入优先级或者串行化。饥饿是某个线程长期拿不到锁或者 CPU，原因可能是非公平锁插队、线程优先级太低、线程池被长任务占满，缓解办法是公平锁、合理队列、隔离线程池。上下文切换是 CPU 在可运行线程之间保存和恢复寄存器、栈；线程太多、锁竞争激烈、频繁阻塞和系统调用都会增加切换开销，可以通过减少线程数、无锁化、批量处理、上虚拟线程来降低。"},{"n":50,"q":"如何设计一个线程安全的单例？","a":"推荐静态内部类，靠类加载机制保证线程安全，还能延迟加载；或者用枚举，天然线程安全，还能防反射和反序列化破坏。双重检查锁必须给实例加 volatile：`private static volatile Singleton INSTANCE;`。为啥？因为 `new` 分三步——分配内存、初始化、赋值引用，可能重排，别的线程就会拿到一个没初始化完的对象。代码形态是两次判空，第二次在 `synchronized (Singleton.class)` 里面。饿汉式简单，但会提前初始化；别在 `getInstance()` 方法上加 synchronized，每次调用都要抢锁。"},{"n":51,"q":"什么是无锁编程？","a":"无锁编程就是不用互斥锁，靠 CAS、原子指令和不可变对象来保证并发安全。线程不会被挂起，死锁和锁带来的上下文切换开销都省了。典型实现有 AtomicInteger、LongAdder、ConcurrentLinkedQueue、Disruptor 环形队列。代价也得说清楚：自旋失败烧 CPU、有 ABA 问题、只能保证单变量原子性、复杂逻辑的正确性很难验证。高竞争下性能可能还不如加锁。"},{"n":52,"q":"线程安全容器有哪些？如何根据场景选型？","a":"List 用 CopyOnWriteArrayList，适合读多写极少；或者 `Collections.synchronizedList`。Map 高并发默认 ConcurrentHashMap，低并发兼容场景可以用 synchronizedMap。Set 用 `ConcurrentHashMap.newKeySet()` 或者 CopyOnWriteArraySet。队列看需求：ArrayBlockingQueue/LinkedBlockingQueue 有界、能做背压，ConcurrentLinkedQueue 无锁高吞吐，SynchronousQueue 直接交接。选型就看读写比例、要不要有序、要不要有界、要不要阻塞。同步包装容器只保证单方法原子，复合操作还得加锁，或者用 `putIfAbsent`/`computeIfAbsent`。"},{"n":53,"q":"并发任务中如何实现超时、取消和降级？","a":"用 `Future.get(timeout, unit)` 或者 `CompletableFuture.orTimeout()` 设超时，超时后调 `cancel(true)`，但任务得响应中断才行——循环里检查中断标志、用可中断 IO。批量任务用 `invokeAll(tasks, timeout)`。任务捕获 InterruptedException 后要恢复中断标志再退出，不能吞掉。超时之后返回缓存、默认值或者降级响应，同时把任务从队列里移除或者标记掉。注意 cancel 杀不掉不响应中断的代码，这种任务要放独立线程池，并且限制并发。"}]},{"title":"四、线程池","questions":[{"n":54,"q":"`ThreadPoolExecutor` 的核心参数有哪些？","a":"七个核心参数：corePoolSize 核心线程数、maximumPoolSize 最大线程数、keepAliveTime 和 unit 控制非核心线程空闲存活多久、workQueue 任务阻塞队列、threadFactory 线程工厂（用来命名、设异常处理器）、handler 拒绝策略。另外还有 allowCoreThreadTimeOut，能让核心线程也超时回收；prestartAllCoreThreads 可以预热。"},{"n":55,"q":"线程池提交任务后的执行流程是什么？","a":"提交任务以后：当前线程数小于 corePoolSize，直接新建核心线程执行；否则尝试把任务丢进 workQueue；入队成功后还要二次检查线程池状态和线程数，防止池子已经关了或者核心线程已经死了；队列满了，就看线程数是不是小于 maximumPoolSize，小于就新建非核心线程；还不行就走拒绝策略。关键点在于：队列没满就不会扩容到最大线程数，所以搞个有界大队列，maximumPoolSize 基本形同虚设。"},{"n":56,"q":"线程池的拒绝策略有哪些？如何选择？","a":"AbortPolicy 抛 RejectedExecutionException，这是默认的，好处是问题能暴露出来；CallerRunsPolicy 让提交任务的线程自己执行，形成反压，把提交速度降下来；DiscardPolicy 静默丢弃新任务；DiscardOldestPolicy 丢掉队列里最老的任务再重试提交。核心业务不能静默丢弃，推荐 CallerRunsPolicy 或者自己写：记日志、打点告警、落库稍后重试；非核心、丢了也无所谓的任务，可以用 Discard 但记得计数。"},{"n":57,"q":"如何估算 CPU 密集型和 IO 密集型任务的线程数？","a":"CPU 密集型，线程数大概 CPU 核数 + 1，那个 +1 是给偶发缺页或者短暂阻塞留的，开多了只会增加上下文切换。IO 密集型可以按 `N * (1 + 等待时间/计算时间)` 或者 `N * 目标CPU利用率 * (1 + W/C)` 估，N 是核数，W/C 是等待和计算时间的比；比如等待占 90%，能开到 10N 左右。公式只是起点，必须结合压测看 CPU、RT、队列长度和拒绝数来定。线程数还受内存（每个线程的栈）和下游容量的限制。"},{"n":58,"q":"`execute()` 和 `submit()` 有什么区别？","a":"`execute(Runnable)` 没有返回值，任务抛的异常直接交给线程的 UncaughtExceptionHandler，默认打到 stderr。`submit(Runnable/Callable)` 返回 Future，异常被包在 Future 里，只有调 `get()` 的时候才抛 ExecutionException，你不 get 就被静默吞了。要结果或者要处理异常就用 submit，但记得 get/join；否则优先 execute，或者在线程工厂里设好异常处理器。"},{"n":59,"q":"为什么不建议直接使用 `Executors` 创建线程池？","a":"`newFixedThreadPool` 和 `newSingleThreadExecutor` 用的是无界 LinkedBlockingQueue，任务一直堆，迟早 OOM。`newCachedThreadPool` 最大线程数是 Integer.MAX_VALUE，高并发下会创建海量线程，OOM 或者把系统资源耗光。`newScheduledThreadPool` 的延迟队列同样无界。所以老老实实手动 `new ThreadPoolExecutor(...)`，指定有界队列、合理的最大线程数和拒绝策略，再用 ThreadFactory 给线程起名字，排查问题方便。"},{"n":60,"q":"如何避免线程池任务堆积和内存溢出？","a":"用有界队列，容量设合理，配好 maximumPoolSize 和拒绝策略，形成背压，别让无界队列无限堆。任务要有超时和熔断，防止慢任务长期占着线程。控制单个任务的数据量，别一次提交一个大集合或者大对象。监控 queueSize、activeCount、completedTaskCount，设阈值告警；必要时按业务拆独立线程池做隔离；入口处再用信号量、响应式流或者限流削峰。"},{"n":61,"q":"如何监控线程池的活跃线程数、队列长度和拒绝次数？","a":"通过 ThreadPoolExecutor 的 `getActiveCount()`、`getQueue().size()`、`getPoolSize()`、`getCompletedTaskCount()`、`getLargestPoolSize()` 采指标；或者继承 ThreadPoolExecutor，重写 beforeExecute/afterExecute 统计任务耗时和异常。用 Micrometer 注册 Gauge 暴露到 Prometheus，对队列使用率、活跃线程占比、任务耗时 P99 设告警。拒绝次数就在自定义 RejectedExecutionHandler 里累加，同时上报日志和监控。"},{"n":62,"q":"业务线程池如何隔离？","a":"按业务或者下游依赖拆独立线程池，比如订单查询、消息推送、文件导出各一个。每个池独立配核心/最大线程数、有界队列和拒绝策略，避免一个慢依赖把公共线程占光。核心业务池保留最小核心线程，非核心业务可以降级甚至直接拒绝。还可以配合 Sentinel 的线程池隔离或者信号量隔离，线程统一命名、统一监控，做到故障不扩散。"},{"n":63,"q":"线程池中的异常如何捕获和上报？","a":"`execute` 提交的任务，异常会触发 Thread.UncaughtExceptionHandler，可以在 ThreadFactory 里设统一处理器。`submit` 的异常被封在 Future 里，必须 `get()` 或者用 `CompletableFuture.whenComplete` 处理，不然就被吞了。也可以重写 `afterExecute` 捕获 Throwable 统一上报。任务内部最好自己 try-catch，把业务上下文、traceId 和堆栈记下来，打点告警，别让异常无声无息地消失。"},{"n":64,"q":"如何设计可动态调整参数的线程池？","a":"ThreadPoolExecutor 提供了 `setCorePoolSize`、`setMaximumPoolSize`、`setKeepAliveTime`、`setRejectedExecutionHandler`，监听 Nacos/Apollo 的配置变更，运行时调就行。注意核心线程数调大会立刻创建线程，调小只影响后续回收；队列容量没法动态改，得自定义可调整队列，或者重建线程池平滑迁移。调整前校验 core ≤ max、参数合法，变更要记审计，改完看监控对比。"}]},{"title":"五、JVM、内存与 GC","questions":[{"n":65,"q":"JVM 的运行时数据区有哪些？","a":"线程私有的有程序计数器、虚拟机栈、本地方法栈；线程共享的有堆和方法区。JDK 8 起方法区由元空间实现，用的是本地内存。另外还有直接内存（NIO 的 DirectByteBuffer），它不属于 JVM 规范，但平时经常用。堆是 GC 的主战场，栈跟着线程创建销毁，程序计数器是唯一不会抛 OOM 的区域。"},{"n":66,"q":"堆、栈、方法区和程序计数器分别存储什么？","a":"堆放对象实例和数组，分新生代（Eden 加两个 Survivor）和老年代。虚拟机栈按方法调用存栈帧，里面有局部变量表、操作数栈、动态链接和返回地址，栈太深就抛 StackOverflowError。方法区存类元信息、运行时常量池、静态变量和 JIT 编译后的代码；JDK 8 以后静态变量跟着 Class 对象跑到堆里了。程序计数器记当前线程正在执行的字节码行号，线程切换回来靠它恢复执行位置。"},{"n":67,"q":"什么是 JVM 内存模型？主内存和工作内存有什么关系？","a":"JMM 是 Java 规范定义的并发内存模型，管的是线程怎么跟主内存打交道：所有变量存在主内存，每个线程有自己的抽象工作内存，对应 CPU 缓存和寄存器，读写要先拷贝到工作内存。它靠 volatile、synchronized、final 和 happens-before 规则来界定可见性、有序性和原子性，把不同硬件的缓存和重排差异屏蔽掉。判断一个并发程序对不对，基础就是这套模型。"},{"n":68,"q":"对象在 JVM 中的创建过程是什么？","a":"先检查常量池能不能定位到类符号，没加载就先做类加载；然后给对象分配内存，堆规整就用指针碰撞，不规整就用空闲列表，并发下用 CAS 或者 TLAB 保证安全；分配完把内存初始化为零值，保证字段有默认值；接着设置对象头，包括 Mark Word、类型指针，数组还有长度；最后执行构造方法 `\u003cinit\u003e`。如果开了逃逸分析，对象又没逃逸，可能被优化成栈上分配或者标量替换。"},{"n":69,"q":"对象头中包含哪些信息？","a":"对象头由 Mark Word 和 Klass Pointer 组成，数组对象还多 4 字节长度。Mark Word 在 64 位下通常 8 字节，存对象哈希码、GC 分代年龄、锁标志位、偏向线程 ID 和 epoch 这些信息，而且会随锁状态复用布局。Klass Pointer 指向方法区里的类型元数据，开了压缩指针（-XX:+UseCompressedOops）就是 4 字节。synchronized 的锁升级，载体就是 Mark Word 里的锁标志位。"},{"n":70,"q":"什么是逃逸分析？它能带来哪些优化？","a":"逃逸分析是 JIT 在编译期分析：方法里创建的对象，有没有逃出方法（被返回、存进全局集合），或者逃出线程（被别的线程访问）。没逃逸就能做三种优化：栈上分配，对象跟着栈帧销毁，减少 GC 压力；标量替换，把对象拆成基本类型字段，甚至压根不创建对象；锁消除，去掉不会被其他线程竞争的同步。它由 `-XX:+DoEscapeAnalysis` 控制，默认开启，效果要看 JIT 有没有触发。"},{"n":71,"q":"类加载过程有哪些阶段？","a":"依次是：加载，读字节码，生成 Class 对象和元数据；验证，校验文件格式、元数据、字节码、符号引用；准备，给静态变量分配内存并设零值，static final 常量这时候就赋初值了；解析，把符号引用转成直接引用，可以延迟到首次使用；初始化，执行 `\u003cclinit\u003e`，完成静态变量赋值和静态代码块。之后进入使用，满足条件才会卸载。"},{"n":72,"q":"双亲委派模型是什么？为什么需要双亲委派？","a":"类加载请求先交给父加载器，父加载器搞不定，才由子加载器自己加载。层级是 Bootstrap → Platform(Extension) → Application → 自定义。实现在 `ClassLoader.loadClass()`：先查已加载的类，再 `parent.loadClass()`，最后才调自己的 `findClass()`。目的是保证核心类库唯一、不被篡改，防止有人自己写个 java.lang.String 覆盖掉；也避免类重复加载导致类型冲突。"},{"n":73,"q":"如何打破双亲委派模型？","a":"重写 `loadClass()` 改变委派顺序，比如 Tomcat 的 WebappClassLoader 优先加载应用自己的类，实现 Web 应用之间的隔离。SPI 场景用线程上下文类加载器 `Thread.currentThread().getContextClassLoader()`，让父加载器加载的接口能拿到子加载器里的实现，JDBC 的 DriverManager 就是这么干的。OSGi 用网状委派实现模块热插拔。JDK 9 模块化以后平台类加载器有调整，但委派模型还是保留的。"},{"n":74,"q":"常见的类加载器有哪些？","a":"Bootstrap ClassLoader 是 C++ 实现的，加载 JAVA_HOME/lib 下的核心类，比如 rt.jar 或者 java.base 模块。Platform ClassLoader 在 JDK 9 之前叫 Extension ClassLoader，加载平台扩展类。Application/System ClassLoader 加载 classpath 上的应用类和依赖。自定义 ClassLoader 继承 ClassLoader 重写 findClass，用于热部署、加密类加载、插件隔离。JDK 9 以后 AppClassLoader 不再继承 URLClassLoader。"},{"n":75,"q":"Java 中有哪些引用类型？","a":"强引用就是普通赋值，只要可达就永不回收。软引用 SoftReference 在内存不足时才回收，适合做缓存。弱引用 WeakReference 下次 GC 必回收，ThreadLocal 的 key 和 WeakHashMap 用的就是它。虚引用 PhantomReference 没法通过它拿对象，必须配 ReferenceQueue，只在对象被回收时收到通知，用来管理直接内存，比如 Cleaner。引用强度从强到弱依次递减。"},{"n":76,"q":"如何判断对象是否可以被回收？","a":"JVM 用的是可达性分析：从 GC Roots 出发沿引用链遍历，不可达的才回收；不是引用计数，因为引用计数解决不了循环引用。GC Roots 包括虚拟机栈里局部变量引用的对象、方法区静态变量和常量引用的对象、本地方法栈的 JNI 引用、活动线程、同步锁持有的对象，还有 JVM 内部引用。不可达对象理论上还要过一道 finalize 判断，但现在不推荐依赖它，实际上基本就直接回收了。"},{"n":77,"q":"常见垃圾回收算法有哪些？","a":"标记-清除：先标记可达对象，再清掉没标记的，实现简单，但会产生内存碎片，效率还随对象数下降。复制算法：把存活对象复制到另一半空间，没碎片，但浪费一半内存，适合存活率低的新生代，Eden 和 Survivor 就是这套。标记-整理：标记完把存活对象往一端挪，再清理边界，没碎片但移动成本高，适合老年代。分代收集就是按对象生命周期分代，各用各的算法；G1/ZGC 则是基于 Region 做并发标记和转移。"},{"n":78,"q":"CMS 和 G1 的原理及适用场景是什么？","a":"CMS 追求低停顿，流程是初始标记（STW）→ 并发标记 → 重新标记（STW）→ 并发清除。它基于标记-清除，会有碎片，可能触发 Concurrent Mode Failure，退化成串行 Full GC。JDK 9 废弃、JDK 14 移除，适合老年代大、又追求低停顿的堆。G1 把堆划成等大的 Region，优先回收收益最高的 Region，也就是 Garbage First；可以设 `-XX:MaxGCPauseMillis` 让它预测停顿，适合 4G 以上的大堆和低延迟场景，JDK 9 起是默认收集器。"},{"n":79,"q":"G1 的 Region、Young GC 和 Mixed GC 是什么？","a":"G1 把堆分成大约 2048 个大小相等的 Region，每个 1~32MB。每个 Region 逻辑上属于 Eden、Survivor、Old 或者 Humongous（专门存大对象），分代在物理上是不连续的。Young GC 只回收 Eden 和 Survivor，根据最大停顿目标挑要回收哪些 Region，然后 STW 完成。并发标记周期结束以后进入 Mixed GC，同时回收年轻代和回收价值高的部分老年代 Region。空间实在不够还有 Full GC 兜底，JDK 10 以后是并行 Full GC。"},{"n":80,"q":"ZGC 和 Shenandoah 有什么特点？","a":"这俩都是低延迟收集器，靠并发标记和并发转移把停顿压到毫秒级，而且停顿时间基本不随堆大小涨，适合超大堆（ZGC 支持 TB 级）和低延迟服务。ZGC 用着色指针和读屏障，JDK 15 转正，JDK 21 支持分代；Shenandoah 用 Brooks 转发指针和读写屏障。代价是吞吐量比 G1 略低，要多花 CPU 和内存，还依赖特定 JDK 版本。"},{"n":81,"q":"什么情况下会发生 `OutOfMemoryError`？","a":"常见几种：`Java heap space` 堆不够，对象太多或者内存泄漏；`Metaspace` 元空间不够，类加载太多、动态生成代理类；`Direct buffer memory` 直接内存不够，NIO 没释放；`GC overhead limit exceeded` 回收效率太低；`unable to create native thread` 线程数超过系统限制。栈溢出抛的是 StackOverflowError，不是 OOM。具体是哪个区域，结合异常信息和堆转储判断。"},{"n":82,"q":"什么情况下会发生 `StackOverflowError`？","a":"线程请求的栈深度超过 `-Xss` 限制就抛。典型原因是递归没有终止条件、递归层数太深，比如遍历超深的树或者大目录，再或者单个栈帧太大、局部变量太多。解决就改成迭代、补上终止条件、减小栈帧，实在不行适当加大 `-Xss`，但那只是治标。它属于 Error，捕获了也难恢复，别拿它当正常控制流。"},{"n":83,"q":"如何分析堆内存泄漏？","a":"用 `jmap -dump:live,format=b,file=heap.hprof \u003cpid\u003e` 导出堆，或者启动时加 `-XX:+HeapDumpOnOutOfMemoryError`。拿到 dump 在 MAT 里看 Leak Suspects、Dominator Tree 和 Histogram，用 Path to GC Roots 排除弱引用、软引用，找到真正的强引用链；再对比几个时间点的 dump，看哪些对象一直在涨。常见根因就那几个：静态集合或者缓存无界、ThreadLocal 没 remove、监听器没注销、连接或者流没关。"},{"n":84,"q":"如何选择堆大小和新生代比例？","a":"一般 `-Xms` 和 `-Xmx` 设成一样，避免运行中扩缩堆造成抖动。大小取物理内存的 50%~70%，给元空间、直接内存和系统留点余量。新生代用 `-Xmn` 或者 `-XX:NewRatio` 控制，默认 NewRatio=2，也就是老年代:新生代=2:1，Eden 和两个 Survivor 默认 8:1:1。短生命周期对象多，可以适当加大新生代，但要保证 Survivor 够大，别让对象过早晋升。最终还是看 GC 日志里的晋升速率、停顿和 Full GC 频率来调。"},{"n":85,"q":"Full GC 频繁的常见原因有哪些？","a":"常见原因：老年代涨太快，缓存无界、大对象直接晋升、批量查询一次加载全量数据；新生代或者 Survivor 太小，对象过早晋升；元空间不够，触发 Metadata GC；代码里显式 `System.gc()`，RMI 还会定时触发；CMS 并发模式失败或者内存碎片；堆本身设得太小。排查就看 GC 日志，确认触发原因是 Allocation Failure、Metadata GC Threshold 还是 System.gc，再针对性扩容、修泄漏或者调分代比例。"},{"n":86,"q":"如何通过 GC 日志定位问题？","a":"JDK 9+ 用 `-Xlog:gc*:file=gc.log:time,uptime,level,tags`，JDK 8 用 `-XX:+PrintGCDetails -XX:+PrintGCDateStamps -Xloggc:gc.log`。重点看每次 GC 前后的堆占用、停顿时间、晋升量、Full GC 次数和原因。用 GCViewer/GCEasy 可视化以后判断：Full GC 完老年代还居高不下，说明有泄漏；Young GC 完存活对象多，说明 Survivor 或者晋升阈值要调；停顿集中在 Remark/Mixed，就调 Region 或者并发线程数。"},{"n":87,"q":"如何使用 `jmap`、MAT 或 VisualVM 分析堆转储？","a":"先用 `jmap -histo:live \u003cpid\u003e` 看类实例数和占用排名，再用 `jmap -dump:live,format=b,file=a.hprof \u003cpid\u003e` 导出。导出会 STW，生产上先摘流量，或者用 `jcmd GC.heap_dump`。MAT 里用 Histogram 看类分布、Dominator Tree 找占用最大的对象、Path to GC Roots 定位引用链、Leak Suspects 自动出报告；VisualVM 可以实时看堆曲线，也能加载 hprof 做对比。重点找“数量异常多而且持续增长”的类。"},{"n":88,"q":"如何使用 `jstack` 排查线程阻塞和死锁？","a":"`jstack -l \u003cpid\u003e` 会把所有线程的栈、状态和锁信息打出来。隔 5~10 秒抓 2~3 次对比，看哪些方法一直停在同一个地方。死锁会直接打印 `Found one Java-level deadlock`，还有互相等待的锁。大量 BLOCKED 线程的 `waiting to lock \u003c0x...\u003e`，跟某个线程的 `locked \u003c0x...\u003e` 对上，就能定位竞争的那把锁。CPU 高的时候先用 `top -Hp \u003cpid\u003e` 找线程，把线程号转成十六进制，去 dump 里匹配 `nid`。"},{"n":89,"q":"线程 Dump 中如何识别 CPU 飙高、死锁和锁竞争？","a":"CPU 飙高：多次采样都在 RUNNABLE，而且栈顶一直是同一个业务方法，常见于死循环、正则回溯、频繁 GC。死锁：出现 `Found one Java-level deadlock`，或者线程互相 `waiting to lock` 对方持有的锁。锁竞争：大量 BLOCKED 线程集中在同一个锁地址，或者大量 WAITING/TIMED_WAITING 卡在同一个对象上，比如连接池耗尽、`Future.get()` 没设超时。再配合 `top -Hp`、`jstat -gcutil` 和 Arthas 的 `thread -n` 交叉验证。"},{"n":90,"q":"Java 21 虚拟线程的原理是什么？","a":"虚拟线程是 JVM 调度的用户态线程，由少量平台线程当载体（carrier，默认是 ForkJoinPool）来执行。运行中遇到阻塞 IO，JVM 就把虚拟线程的栈帧从载体线程卸载到堆上，也就是 continuation，载体线程转去执行别的虚拟线程；IO 就绪了再挂载恢复。栈按需增长、存在堆里，创建成本极低，单机可以创建百万级。JDK 21 正式发布，用 `Thread.ofVirtual()` 创建。"},{"n":91,"q":"虚拟线程与平台线程有什么区别？","a":"平台线程跟操作系统线程一一对应，栈默认大概 1MB，创建数量受内核限制，上下文切换要内核参与，成本高。虚拟线程是多对多映射到少量载体线程，栈在堆里按需增长，创建和切换成本极低，能到百万级。虚拟线程适合 IO 密集场景，不该池化复用，也不适合 CPU 密集或者要大量 ThreadLocal 缓存的场景；平台线程还是留给 CPU 密集和需要精细控制的场景。"},{"n":92,"q":"虚拟线程适合哪些场景？哪些场景不适合？","a":"适合 IO 密集型、高并发、一请求一线程的阻塞式代码，比如 HTTP 调用、JDBC 查询、文件读写、消息消费，用同步写法就能拿到接近异步的吞吐。不适合 CPU 密集型，受核数限制，没收益；长时间持有 synchronized 会把载体线程钉住，也就是 pin；依赖 ThreadLocal 缓存大对象，内存会随线程数放大；还有需要池化控制并发、或者用 JNI 阻塞的场景也不合适。"},{"n":93,"q":"使用虚拟线程时如何处理同步锁、ThreadLocal 和阻塞调用？","a":"JDK 21~23 里，在 synchronized 块内阻塞会把载体线程钉住（pinning），所以应改用 ReentrantLock。ThreadLocal 会随虚拟线程数量成倍放大内存，尽量别用，或者改用 ScopedValue（预览），也别拿它缓存大对象。阻塞调用要用支持虚拟线程的 IO，比如 NIO、适配过的 JDBC 驱动。数据库连接池这种有限资源，用 `Semaphore` 限制并发；另外别用线程池去池化虚拟线程。"}]}]},{"id":"02","title":"Spring 与微服务","count":68,"sections":[{"title":"一、Spring 与 Spring Boot","questions":[{"n":1,"q":"Spring IoC 和 AOP 的核心原理是什么？","a":"IoC 说白了就是把“new 对象、塞依赖、管生死”这些活全交给 Spring 容器。容器先扫描出 BeanDefinition，再用反射把对象创建出来，解析完依赖后放进单例池。这样类里就不用自己 new 依赖了，耦合从代码挪到了配置上。AOP 呢，是在 Bean 初始化完之后，用 BeanPostProcessor 生成一个代理：有接口走 JDK Proxy，没接口走 CGLIB，把切面逻辑织进方法调用里。通知类型有 `@Before`、`@After`、`@AfterReturning`、`@AfterThrowing` 和 `@Around`，底层跑的是方法拦截器链。"},{"n":2,"q":"Spring Bean 的生命周期有哪些阶段？","a":"整个流程你按顺序记就行：先实例化（走构造器），再属性填充（依赖注入），然后是 Aware 回调（BeanNameAware、BeanFactoryAware、ApplicationContextAware），接着 `BeanPostProcessor.postProcessBeforeInitialization`，再到 `@PostConstruct` / `InitializingBean.afterPropertiesSet` / init-method，之后 `postProcessAfterInitialization`（AOP 代理就是在这儿生成的），这时候 Bean 才能用。容器关闭时走 `@PreDestroy` / `DisposableBean.destroy` / destroy-method。记住一点：prototype Bean 的销毁，容器是不管的。"},{"n":3,"q":"Spring Bean 的作用域有哪些？","a":"常用的就这几个：singleton 是默认的，容器里就一份；prototype 每次 getBean 都给你新建一个，而且容器不负责销毁；剩下 request、session、application、websocket 这四种只在 Web 环境里有效。这里有个坑：单例 Bean 注入 prototype Bean，只注入那么一次，后面拿到的还是同一个。想每次拿新的，可以用 `@Lookup`、`ObjectProvider.getObject()`，或者 `@Scope(proxyMode = TARGET_CLASS)` 搞个代理。"},{"n":4,"q":"Spring 的三级缓存如何解决循环依赖？","a":"三级缓存就是三个 Map：singletonObjects 放成品 Bean，earlySingletonObjects 放提前暴露的早期引用，singletonFactories 放 ObjectFactory，必要的时候能提前把代理生成出来。拿 A、B 互相依赖举例：A 实例化完，先把工厂丢进三级缓存，然后填充属性，发现依赖 B；去创建 B，B 又依赖 A，这时候就从三级缓存取到 A 的工厂，生成早期引用（A 要是需要 AOP，就在这一步提前创建代理），放进二级缓存；B 创建完，A 再接着初始化。核心思路一句话：把“实例化”和“初始化”拆开，允许提前暴露引用。另外，Spring Boot 2.6+ 默认禁止循环依赖，要显式打开 `spring.main.allow-circular-references=true`。"},{"n":5,"q":"哪些循环依赖无法通过 Spring 解决？","a":"有几种 Spring 也没辙：构造器注入的循环依赖，对象还没实例化出来，没法提前暴露引用；prototype 作用域的循环依赖，Spring 不缓存 prototype，直接抛 BeanCurrentlyInCreationException；@Async 代理 Bean 的循环依赖，代理是初始化之后才创建的，同样没法提前暴露；还有 @DependsOn 手拉手形成的环路。咋办？改成 setter 或者字段注入，加 `@Lazy` 生成延迟代理，再不行就重构，把职责拆开。"},{"n":6,"q":"`@Component`、`@Service`、`@Repository` 和 `@Controller` 有什么区别？","a":"这四个本质上都是 `@Component` 的派生注解，组件扫描都会把它们注册成 Bean，区别主要在语义：通用组件、业务层、持久层、Web 控制层。真要说实际差异，就三点：`@Repository` 会通过 PersistenceExceptionTranslationPostProcessor，把持久层异常转成 Spring 的 DataAccessException；`@Controller` 是配合 `@RequestMapping` 处理请求的，`@RestController` 等于 `@Controller` + `@ResponseBody`；`@Service` 更多是语义标识，顺手还能用来匹配 AOP 切点。"},{"n":7,"q":"`@Autowired`、`@Resource` 和构造器注入如何选择？","a":"`@Autowired` 是 Spring 自己的，由 AutowiredAnnotationBeanPostProcessor 处理，默认按类型注入，有多个候选就用 `@Qualifier` 指定名字，`required=false` 表示允许为空。`@Resource` 是 JSR-250 的，默认按名称匹配，找不到再按类型，由 CommonAnnotationBeanPostProcessor 处理。我个人推荐构造器注入：依赖不可变、单元测试好写、循环依赖启动就暴露、也不会出现字段是 null 的情况。字段注入写起来是省事，但依赖藏起来了，测试也难受，能不用就不用。"},{"n":8,"q":"Spring AOP 的实现方式有哪些？","a":"Spring AOP 走的是运行时动态代理，只支持方法级连接点：目标类有接口，默认用 JDK 动态代理；没接口就用 CGLIB 生成子类；想强制走 CGLIB，把 `proxyTargetClass=true` 打开。AspectJ 就不一样了，它支持编译期织入（ajc 编译）和加载期织入（javaagent），字段访问、构造器、static 方法这些都能拦，性能也更好，代价是要额外的编译器或者 agent。大部分业务用 Spring AOP 就够了，真需要更细的粒度再上 AspectJ。"},{"n":9,"q":"JDK 动态代理和 CGLIB 有什么区别？","a":"JDK 动态代理是面向接口的，用 `Proxy.newProxyInstance` 生成一个实现相同接口的代理类，方法拦截靠 InvocationHandler，所以接口之外的方法它管不了。CGLIB 是用 ASM 生成目标类的子类，靠 MethodInterceptor 覆盖方法，普通类也能代理，但 final 类和 final/private 方法不行，而且得有可用的构造，没有就走 Objenesis。Spring Boot 2.x 起默认 `proxyTargetClass=true`，也就是用 CGLIB；JDK 8 以后两者性能其实差不太多了。"},{"n":10,"q":"为什么同类内部方法调用可能导致事务失效？","a":"`@Transactional` 是靠代理增强的，只有从外部调用、经过代理，TransactionInterceptor 才有机会开事务。同类里写 `this.methodB()`，这是自调用，压根不经过代理，注解自然不生效，事务也就没开。解决办法有几个：把方法挪到另一个 Bean 里调；注入自己的代理再调；用 `AopContext.currentProxy()`（得先开 `@EnableAspectJAutoProxy(exposeProxy = true)`）；或者干脆用 TransactionTemplate 手动控制事务。"},{"n":11,"q":"Spring Boot 自动配置的原理是什么？","a":"`@SpringBootApplication` 上有 `@EnableAutoConfiguration`，它通过 AutoConfigurationImportSelector 去读 `META-INF/spring.factories`（Boot 3 换成了 `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports`），把候选配置类都捞出来；再按 `@ConditionalOnClass`、`@ConditionalOnMissingBean`、`@ConditionalOnProperty` 这些条件按需装配。你自己定义的 Bean 优先级高于默认配置。不想用某个自动配置，可以用 `exclude` 或者 `spring.autoconfigure.exclude` 排掉。"},{"n":12,"q":"`@SpringBootApplication` 包含哪些注解？","a":"它就三合一：`@SpringBootConfiguration`，本质是 `@Configuration`，标识这是个配置类；`@EnableAutoConfiguration`，开自动配置；`@ComponentScan`，扫当前类所在包和子包里的组件。另外它还带 `@Inherited` 这些元注解，可以通过 `exclude`、`scanBasePackages` 之类的属性做定制。"},{"n":13,"q":"Spring Boot Starter 的作用是什么？","a":"Starter 说白了就是“依赖聚合 + 自动配置”打个包：把某个功能要用的 jar 依赖集中声明好，再用自动配置类提供默认 Bean，配 `@ConfigurationProperties` 把可覆盖的配置项暴露出来，用的人只要引一个依赖、写少量配置就能跑。自己写 Starter 的话，要有 autoconfigure 模块，在 spring.factories 或 AutoConfiguration.imports 里注册配置类，再用条件注解保证按需生效。"},{"n":14,"q":"Spring Boot 配置文件的加载顺序是什么？","a":"优先级从高到低大致这么排：命令行参数 \u003e Java 系统属性（-D）\u003e 操作系统环境变量 \u003e jar 外部的 `application-{profile}` 配置 \u003e jar 内部带 profile 的配置 \u003e jar 外部的 `application.properties/yml` \u003e jar 内部的 `application.properties/yml` \u003e `@PropertySource` \u003e 默认属性。同一目录下，properties 比 yml 优先。规则就一条：高优先级覆盖低优先级，激活的 profile 配置覆盖默认配置；测试里 `@TestPropertySource` 优先级还要更高。"},{"n":15,"q":"如何实现多环境配置和配置隔离？","a":"按环境拆文件：`application-dev.yml`、`application-test.yml`、`application-prod.yml`，用 `spring.profiles.active` 激活，命令行、环境变量 `SPRING_PROFILES_ACTIVE` 或者配置中心都能指定。想让某些 Bean 只在特定环境注册，就用 `@Profile`。公共配置放 `application.yml`；敏感信息别进代码仓库，放 Nacos/Apollo 或者 K8s Secret。另外还能用 `spring.profiles.group` 把多个 profile 组合起来。"},{"n":16,"q":"Spring Boot 如何实现优雅停机？","a":"配两个东西：`server.shutdown=graceful` 和 `spring.lifecycle.timeout-per-shutdown-phase=30s`。进程收到 SIGTERM 之后，先停止接收新请求，等在途请求处理完，再关线程池和连接池。在 K8s 里还得配合 readinessProbe 摘流和 preStop sleep，保证先从注册中心下线、消费者停止拉消息并把存量处理完，最后才杀进程，这样才不会出 502 和消息丢失。"},{"n":17,"q":"如何设计统一返回体？","a":"定义一个 `Result\u003cT\u003e`，字段放 `code`、`message`、`data`、`traceId`、`timestamp`，再提供 `success()`、`fail(code, msg)` 这类静态工厂。code 建议用业务错误码枚举，别直接拿 HTTP 状态码混着用。想自动包装可以用 `ResponseBodyAdvice`，但记得把 Swagger、actuator 这些路径排除掉；再配一个全局异常处理，保证正常和异常两条出口结构一致。data 为空就返回 null 或者空集合。"},{"n":18,"q":"如何实现全局异常处理？","a":"用 `@RestControllerAdvice` + `@ExceptionHandler`，按异常类型分层处理：BusinessException 返回业务错误码；`MethodArgumentNotValidException`/`BindException` 把字段校验信息提出来返回 400；`ConstraintViolationException` 处理方法参数校验失败；其他 Exception 先记 error 日志和 traceId，再返回 500 的通用提示。记住别吞异常，没识别的异常要把堆栈打全并告警，HTTP 状态码的语义也要保持正确。"},{"n":19,"q":"`@ControllerAdvice` 和 `@RestControllerAdvice` 有什么区别？","a":"`@RestControllerAdvice` 就等于 `@ControllerAdvice` + `@ResponseBody`，它的方法返回值会经 HttpMessageConverter 序列化成 JSON 写进响应体，适合 REST 接口；`@ControllerAdvice` 的返回值是按视图解析的，返回个 String 会被当成视图名。两者都能用 `basePackages`、`annotations`、`assignableTypes` 限定生效范围，除了异常处理，也能做全局数据绑定。"},{"n":20,"q":"参数校验的执行流程是什么？","a":"Controller 参数上加 `@Valid` 或 `@Validated` 之后：`@RequestBody` 是在参数解析阶段由 RequestResponseBodyMethodProcessor 调 Validator 校验的；普通参数和 `@RequestParam` 得在类上标 `@Validated`，由 MethodValidationPostProcessor 生成代理做方法级校验。校验失败时，Body 参数抛 `MethodArgumentNotValidException`，方法参数抛 `ConstraintViolationException`，统一交给全局异常处理器转成 400。要分组校验就用 `@Validated(Group.class)`。"},{"n":21,"q":"如何实现自定义校验注解？","a":"先定义注解，标上 `@Constraint(validatedBy = XxxValidator.class)`，再提供 `message`、`groups`、`payload` 三个属性；然后实现 `ConstraintValidator\u003c注解类型, 字段类型\u003e`，在 `isValid` 里做判空和业务校验，需要注解属性的话在 `initialize` 里拿。注解本身要加 `@Target({FIELD, PARAMETER})` 和 `@Retention(RUNTIME)`。校验器里别做远程调用或者重 IO；null 的语义要想清楚，一般 null 交给 `@NotNull` 管。"},{"n":22,"q":"RESTful API 的资源、幂等性和状态码如何设计？","a":"资源用名词复数，比如 `/orders/{id}`；操作交给 HTTP 方法：GET 查、POST 建、PUT 全量更新、PATCH 部分更新、DELETE 删除。幂等性上，GET/PUT/DELETE 必须幂等，POST 不幂等；创建要幂等可以用 Idempotency-Key 请求头。状态码记住这套：200 成功、201 已创建、204 无内容、400 参数错、401 未认证、403 没权限、404 不存在、409 冲突、429 限流、500 服务端错误。"},{"n":23,"q":"如何设计 API 版本管理？","a":"常见三种：URL 路径（`/api/v1/orders`，最直观，网关路由和缓存都好做）、请求头（`Accept: application/vnd.api.v1+json`）、查询参数（`?version=1`，不太推荐）。原则是只在大范围不兼容变更时才升大版本，加字段尽量保持向后兼容。旧版本用网关路由到旧服务，同时定好下线时间；各版本的契约用 OpenAPI 存下来，纳入评审。"},{"n":24,"q":"如何处理接口重复提交和幂等问题？","a":"前端按钮防抖、提交后禁用只是辅助，服务端必须兜底。常用两招：用业务唯一键（订单号、请求 ID）建唯一索引；或者用 Redis `SET key value NX EX` 在入口占位，处理完释放，或者给个合理的 TTL。更新类操作可以用状态机（只允许从待支付变已支付）或者乐观锁 version 保证幂等。MQ 消费用消息 ID 去重表。记住幂等键一定要有业务含义，用随机 UUID 的话重试就失效了。"},{"n":25,"q":"OpenAPI/Swagger 文档如何与代码保持一致？","a":"用 springdoc-openapi，运行时根据 Controller 和模型自动生成 `/v3/api-docs`，再用 `@Operation`、`@Parameter`、`@Schema` 补描述、示例和枚举，这样就不用维护手写文档，也不会跟代码脱节。再把生成的 OpenAPI JSON 接进 CI，用 openapi-diff 之类的工具查破坏性变更。接口改了，注解必须在同一个 PR 里一起改并过评审，文档跟着服务一起发布。"},{"n":26,"q":"Spring Boot 单元测试和集成测试如何设计？","a":"单元测试用 JUnit 5 + Mockito 把依赖隔离开，只测业务逻辑，不启动 Spring 上下文，跑得快；集成测试用 `@SpringBootTest` + `@AutoConfigureMockMvc`（或者 WebTestClient）验证接口链路，数据层用 `@MybatisTest` + H2，或者用 Testcontainers 起真库。测试要独立、可重复，用 `@Transactional` 回滚或者显式清数据；CI 里分层跑，并统计覆盖率。除了正常路径，边界和异常分支也得覆盖。"}]},{"title":"二、Spring 事务与数据访问","questions":[{"n":27,"q":"Spring 声明式事务的实现原理是什么？","a":"`@EnableTransactionManagement` 会导入 ProxyTransactionManagementConfiguration，注册 BeanFactoryTransactionAttributeSourceAdvisor（也就是切面）和 TransactionInterceptor；启动时把 `@Transactional` 的属性解析出来，存进 TransactionAttributeSource。运行时由代理拦方法，TransactionInterceptor 通过 PlatformTransactionManager 拿连接、关掉 autoCommit、执行目标方法；正常返回就提交，异常按 rollbackFor 规则回滚，最后释放连接、恢复原来那个事务状态。"},{"n":28,"q":"`@Transactional` 在哪些情况下会失效？","a":"常见失效场景：同类自调用不走代理；方法不是 public（CGLIB 覆盖不了）；类或方法被 final 修饰；异常被 catch 吞了没往外抛；抛的是受检异常但没配 `rollbackFor`。还有几种也容易漏：Bean 不是 Spring 管的（自己 new 的）、在异步线程里执行（事务绑在 ThreadLocal 上，不跨线程传播）、数据库引擎不支持事务（比如 MyISAM）、AOP 配置错了压根没被代理。这些都会让事务白配。"},{"n":29,"q":"事务的传播行为有哪些？","a":"REQUIRED 是默认的，有事务就加入，没有就新建；REQUIRES_NEW 会把当前事务挂起，另起一个独立事务，内外提交回滚互不影响；NESTED 是在当前事务里建保存点，内层回滚只回到保存点，外层一回滚就全都回滚。剩下几个：SUPPORTS 有事务就加入、没有就非事务执行；NOT_SUPPORTED 挂起当前事务、非事务执行；MANDATORY 要求必须已有事务，没有就抛异常；NEVER 要求必须没事务，有就抛异常。"},{"n":30,"q":"事务的隔离级别有哪些？","a":"READ_UNCOMMITTED 允许脏读；READ_COMMITTED 解决脏读，Oracle 默认就是这个；REPEATABLE_READ 解决不可重复读，MySQL InnoDB 默认，还靠间隙锁基本挡住了幻读；SERIALIZABLE 全解决，但串行执行，并发最差。Spring 里的 `DEFAULT` 就是跟着数据库默认级别走。一句话：级别越高一致性越强、并发越差，按业务能容忍到什么程度来选。"},{"n":31,"q":"`rollbackFor` 为什么经常需要显式配置？","a":"Spring 默认只在抛 RuntimeException 和 Error 时回滚，受检异常（比如 IOException、你自己写的 Exception 子类）默认是提交事务的，很容易搞出数据不一致。所以常见的写法是 `@Transactional(rollbackFor = Exception.class)`，或者干脆让业务异常继承 RuntimeException。还有一点：异常得抛到代理层才会触发回滚，如果被 catch 了，就得手动 `TransactionAspectSupport.currentTransactionStatus().setRollbackOnly()`。"},{"n":32,"q":"如何处理事务中的远程调用？","a":"别在事务里做 RPC/HTTP 调用，不然数据库连接和行锁会被长时间占着，远程一超时，事务悬挂、连接池被打满都可能来。正确做法是把远程调用挪到事务提交之后，可以用 `TransactionSynchronizationManager.registerSynchronization` 的 `afterCommit`、`@TransactionalEventListener(phase = AFTER_COMMIT)`，或者先本地事务落库、再到事务外编排。跨服务一致性靠本地消息表/Outbox 或者事务消息，保证最终一致。"},{"n":33,"q":"如何设计本地事务与消息发送的一致性？","a":"用本地消息表（Outbox）：业务数据和消息记录在同一个本地事务里写进去，提交后由定时任务或者 CDC 投递到 MQ，成功就标已发送，失败就重试并告警，消费端用业务唯一键做幂等。RocketMQ 的事务消息是用 half message + 事务回查达到类似效果。千万别“先发消息后写库”或者“先写库后发消息”，中间任何一步失败都可能消息丢失或者数据不一致。"},{"n":34,"q":"MyBatis 和 MyBatis-Plus 的执行流程是什么？","a":"MyBatis 启动时，SqlSessionFactory 解析 mapper XML/注解，生成 MappedStatement；SqlSession 通过 Executor（SIMPLE/REUSE/BATCH）执行，经过 StatementHandler 创建 PreparedStatement、ParameterHandler 设参数、ResultSetHandler 映射结果。Mapper 接口是 MapperProxyFactory 生成的 JDK 动态代理，方法调用最后转成 MapperMethod 执行。MyBatis-Plus 是在 SqlSessionFactory 构建的时候注入自定义 SQL 注入器，把 BaseMapper 的 CRUD、分页这些语句注册进 MappedStatement，所以这些 SQL 不用自己写。"},{"n":35,"q":"MyBatis-Plus 的分页、条件构造器和逻辑删除如何实现？","a":"分页要先注册 `MybatisPlusInterceptor`，加上 `PaginationInnerInterceptor(DbType.MYSQL)`，传 `Page` 对象进去，它会自动改写 SQL 追加 LIMIT，还会执行一次 count 查询。条件构造器用 `QueryWrapper`/`LambdaQueryWrapper` 链式拼 where 条件，Lambda 写法能避免硬编码字段名。逻辑删除配了 `logic-delete-field` 之后，delete 会变成 `update set deleted=1`，查询自动追加 `deleted=0`。注意唯一索引得把 deleted 字段带上，不然删了以后同一条业务键就建不回来了。"},{"n":36,"q":"如何避免 MyBatis-Plus 的全表更新和删除风险？","a":"注册 `BlockAttackInnerInterceptor`，把没有 where 条件的 update/delete 拦下来；代码规范里也明确禁止 `update(entity, null)`、`remove(null)` 这种调用，条件构造器必须带主键或者明确的业务条件。生产上开 SQL 日志审计和慢查询告警；批量修数走审批、备份加事务；数据库账号按最小权限分读写，必要时用只读账号把高风险操作限住。"},{"n":37,"q":"MyBatis 的一级缓存和二级缓存有什么区别？","a":"一级缓存是 SqlSession 级别的，默认开着，同一个 SqlSession 里相同 SQL 和参数就能命中，执行 update/commit/close 之后清空。但跟 Spring 集成后，每次请求一般是个新的 SqlSession，所以作用有限。二级缓存是 Mapper（namespace）级别的，要在 mapper 里配 `\u003ccache/\u003e` 并打开全局 cacheEnabled，跨 SqlSession 共享，实体还得可序列化。多表关联、写多的场景容易脏读，一般不建议开，真要缓存优先用 Redis，显式控制更踏实。"},{"n":38,"q":"如何排查 ORM 产生的慢 SQL？","a":"先开慢查询日志（`long_query_time`），或者用 MyBatis 插件把 SQL 和执行时间打出来，然后 EXPLAIN 看几项：type（别出现 ALL）、key、rows、Extra（别出现 Using filesort/Using temporary）。常见毛病就那几个：缺索引、索引失效（字段做函数运算、隐式类型转换、前导模糊匹配）、select *、深分页 limit 偏移太大、大表 join、N+1 查询。优化方向是覆盖索引、游标分页、批量查询、拆大事务，最后用压测和执行计划验证效果。"}]},{"title":"三、Spring Cloud Alibaba 与微服务","questions":[{"n":39,"q":"微服务拆分的原则和常见边界是什么？","a":"按业务能力或者 DDD 的限界上下文来拆，每个服务高内聚、低耦合、数据独享、独立部署。别按技术分层拆，Controller 一个服务、DAO 一个服务，那是自找麻烦。常见边界就是用户、商品、订单、支付、库存、通知这些业务域。拆之前先把领域模型和事务边界想清楚，跨服务用接口或者事件协作，尽量别上分布式事务。一开始别拆太细，跟着团队规模和变更频率慢慢演进。"},{"n":40,"q":"服务注册与发现解决了什么问题？","a":"它解决的是服务实例地址老在变的问题：服务启动时把 IP、端口、元数据注册到注册中心，然后定期心跳；消费者按服务名订阅实例列表，本地缓存一份，调用的时候结合负载均衡挑一个。顺带还支撑健康检查、上下线摘流、灰度路由和扩缩容。常见实现有 Nacos、Eureka、Consul，K8s 里就是 Service。"},{"n":41,"q":"Nacos 的注册中心和配置中心分别如何工作？","a":"注册中心这边，临时实例靠客户端心跳，15 秒没收到就标不健康，30 秒剔除；永久实例是服务端主动探测。Nacos 2.x 用 gRPC 长连接推实例变更。配置中心用 `namespace + group + dataId` 定位一份配置，客户端靠长轮询（默认 30 秒）监听变更，服务端一有变更就立刻返回并推送；灰度发布、历史版本、回滚这些都支持。"},{"n":42,"q":"Nacos 配置动态刷新有哪些注意事项？","a":"`@RefreshScope` 的 Bean 在配置变更时会被销毁再重建，运行时状态会丢，重建也有开销；`@ConfigurationProperties` 可以配合 `@RefreshScope` 做刷新。刷新本身不是原子的，多个配置项可能短暂不一致，数据源、线程池这类关键配置一定要做校验和灰度。静态字段、已经注入的 final 字段不会自动更新，得显式监听或者通过 getter 重新读；敏感配置还要防着被意外覆盖。"},{"n":43,"q":"服务实例上下线时如何保证请求平滑迁移？","a":"上线时先注册、通过健康检查（readiness）之后再接流量，有必要的话先预热 JIT、缓存和连接池。下线反过来：先从注册中心注销或者置为不健康，等消费者本地缓存刷新，再等在途请求处理完（优雅停机），最后才停进程。K8s 里用 preStop + terminationGracePeriodSeconds 配合 readinessProbe，不然实例已经被摘了、调用方还在发请求，502 就来了。"},{"n":44,"q":"OpenFeign 的调用原理是什么？","a":"启动时 `@EnableFeignClients` 扫 `@FeignClient` 接口，给每个接口注册一个 FeignClientFactoryBean，再通过 Feign.Builder 生成 JDK 动态代理。调方法的时候，ReflectiveFeign 解析 `@RequestMapping` 这些注解生成 RequestTemplate，经 Encoder 编码，Client 发请求（默认 HttpURLConnection，可以换 OkHttp/Apache HttpClient），回来再由 Decoder 解码。整合 LoadBalancer 的话，还会把服务名解析成实例地址并做负载均衡。"},{"n":45,"q":"OpenFeign 如何设置超时、重试和日志？","a":"超时用 `feign.client.config.default.connectTimeout` 和 `readTimeout`（默认 10s/60s），单个 client 也能单独配。重试要注入 `Retryer` Bean（默认是 NeverRetry），但生产上更推荐用 Resilience4j/Sentinel 做有限重试，而且只重试幂等请求。日志级别有 NONE/BASIC/HEADERS/FULL，通过 `logging.level.\u003cfeign接口包\u003e=DEBUG` 打开；FULL 会打请求体和响应体，注意脱敏和报文大小。"},{"n":46,"q":"Feign 调用如何实现统一异常处理和降级？","a":"用 `ErrorDecoder` 把非 2xx 响应解析成业务异常，4xx 和 5xx 要区分开：4xx 不重试，5xx 可以重试；然后交给全局异常处理器转成统一响应。降级用 `fallback` 或者 `fallbackFactory`，前提是开 `feign.circuitbreaker.enabled=true` 并引入 Spring Cloud CircuitBreaker；fallbackFactory 能拿到异常原因，方便记日志。降级方法要和原方法同签名，返回安全的默认值，别在降级里接着抛异常。"},{"n":47,"q":"微服务之间如何传递用户身份、租户信息和链路信息？","a":"用 Feign 的 `RequestInterceptor`，从当前请求头或者 SecurityContext 里把 token、租户 ID、traceId 取出来，写进下游请求头。异步线程池的场景要用 TransmittableThreadLocal 或者 TaskDecorator 传上下文。下游用拦截器校验身份，把信息放进 MDC/ThreadLocal；traceId 由 Micrometer Tracing（或者 Sleuth）按 W3C traceparent 自动透传。敏感信息别放 URL 参数里，内部调用也得鉴权，防止伪造。"},{"n":48,"q":"Sentinel 的流控、熔断和降级有什么区别？","a":"流控（FlowRule）管的是入口，控制 QPS 或者并发线程数，超了就直接拒绝或者排队，保护自己不被压垮；熔断（DegradeRule）盯的是下游依赖，慢调用比例、异常比例或者异常数到阈值就打开断路器，后面的请求快速失败，熔断时长过了进半开探测；降级是流控或者熔断触发之后执行的兜底逻辑（fallback），返回缓存或者默认值。三者配合起来就是：流控限入口、熔断防依赖、降级保体验。"},{"n":49,"q":"Sentinel 的流控规则有哪些？","a":"阈值类型有两种：QPS 和并发线程数。流控模式有三种：直接，针对资源自身；关联，关联资源到阈值了就限当前资源；链路，只限制从指定入口进来的调用。流控效果也有三种：快速失败（默认，超阈值立即拒绝）、Warm Up（预热，从阈值/3 慢慢升到阈值）、排队等待（匀速通过，适合消息处理）。还能配来源 origin 做黑白名单。规则要持久化到 Nacos，通过 Dashboard 动态推。"},{"n":50,"q":"如何设计热点参数限流和系统自适应保护？","a":"热点参数限流是用 `@SentinelResource` 标资源，配 `ParamFlowRule` 给指定参数值单独设阈值，比如某个商品 ID 限 100 QPS，支持参数例外项和参数索引。系统自适应保护用 `SystemRule`，监控 Load、CPU 使用率、平均 RT、并发线程数和入口 QPS，超阈值就对入口流量限流，防止整体雪崩。规则照样持久化到 Nacos，结合机器数做集群流控，再用监控告警验证阈值合不合理。"},{"n":51,"q":"Seata 的 AT、TCC、SAGA 和 XA 模式有什么区别？","a":"AT 是自动补偿模式：解析 SQL 生成前后镜像存进 undo_log，一阶段本地提交并注册分支，二阶段全局提交就异步删日志、回滚就拿镜像反向补偿。对业务无侵入，但有全局锁和隔离性问题。TCC 要业务自己实现 Try/Confirm/Cancel，性能好、隔离性强，缺点是侵入大。SAGA 是长事务，顺序执行本地事务，每一步都定义补偿操作，适合跨系统长流程，但没隔离性，补偿必须幂等。XA 基于数据库两阶段提交，强一致，但锁持有时间长、性能最差。"},{"n":52,"q":"Seata AT 模式的工作原理和适用边界是什么？","a":"一阶段解析业务 SQL，查前镜像、执行 SQL、查后镜像，把 undo_log 和业务数据在同一个本地事务里提交，同时向 TC 注册分支、申请全局锁。二阶段如果是全局提交，就异步删掉 undo_log；全局回滚的话，先用后镜像校验数据没被别人改过，再用前镜像还原。边界要记清楚：依赖支持本地 ACID 的关系型数据库，表必须有主键；默认是读未提交隔离，想避免脏读得用 `@GlobalLock` 或者 `select ... for update`；复杂 SQL（多表 join 更新、批量无主键）支持有限。"},{"n":53,"q":"分布式事务失败时如何补偿？","a":"全局事务失败时由 TC 驱动各分支回滚：AT 用 undo_log 反向补偿，TCC 调 Cancel，SAGA 执行逆向操作。补偿必须幂等、可重试，超过重试次数就进人工处理并告警。业务层可以用本地消息表 + 定时对账做最终一致；事务状态（try/confirm/cancel 日志）要记下来，用来处理空回滚和悬挂；补偿接口按业务唯一键去重，别依赖消息顺序。"},{"n":54,"q":"网关的鉴权、路由、限流和跨域如何设计？","a":"鉴权放在 GlobalFilter 里，校验 JWT/Token 的签名、过期时间和权限，失败直接返 401/403，校验通过把用户信息放进内部请求头往下传。路由是 RoutePredicateHandlerMapping 按 Path/Host/Header 匹配，`lb://` 协议结合 LoadBalancer 转发到具体实例。限流用 `RequestRateLimiter` 加 Redis 令牌桶，按 IP、用户或者接口维度控制。跨域统一在网关用 `spring.cloud.gateway.globalcors` 或者 CorsWebFilter 配，别让下游再设一遍，不然响应头会重复。"},{"n":55,"q":"如何解决微服务中的雪崩、级联故障和重试风暴？","a":"每个依赖都要有自己独立的超时和熔断（Sentinel/Resilience4j），失败就快速返回降级结果。重试次数要限制，加指数退避和随机抖动，只重试幂等操作；网关、Feign、Ribbon 别多层同时重试，那是在放大流量。再用线程池或者信号量把不同依赖隔离开，配合入口限流、缓存和队列削峰。整体上还得做容量评估、压测和降级预案，非核心功能要能一键关掉。"},{"n":56,"q":"如何设计微服务幂等、超时、重试和降级策略？","a":"幂等靠业务唯一键加唯一索引、Redis 去重表或者状态机。超时按 P99 来设，并且逐层递减（网关 \u003e 服务 \u003e 下游），连接超时和读超时都要设，别让线程一直挂着。重试只针对幂等且可恢复的异常（连接失败、5xx、超时），1~2 次，加退避和抖动；非幂等的写操作不重试。降级就返回缓存、默认值或者空结果，并且用配置开关控制，随时能生效也能恢复。"},{"n":57,"q":"如何进行微服务链路追踪和问题定位？","a":"用 Micrometer Tracing（或 Sleuth）+ OpenTelemetry/Brave 生成 traceId 和 spanId，通过 W3C `traceparent` 在 HTTP Header 和 MQ 消息里透传，日志用 MDC 把 traceId 打出来，方便检索。span 上报到 Zipkin/Jaeger/SkyWalking，按 traceId 把网关→服务→DB/缓存的耗时串起来，慢 span 和异常节点一眼就能看出来。异步线程池要手动传上下文，采样率按环境配，别全量采集，性能扛不住。"}]},{"title":"四、WebFlux 与 Project Reactor","questions":[{"n":58,"q":"Spring MVC 与 Spring WebFlux 的线程模型有什么区别？","a":"Spring MVC 是同步阻塞模型，一个请求占一个 Tomcat 工作线程，直到返回才释放，并发上限基本看线程数；WebFlux 基于 Netty 和 Reactor，事件循环线程数默认等于 CPU 核数，靠非阻塞 IO 和回调，少量线程就能扛大量连接。WebFlux 适合 IO 密集型、高并发和流式场景，MVC 适合阻塞式 JDBC 和复杂的同步逻辑。提醒一句：WebFlux 里只要阻塞了事件循环线程，整个服务都跟着遭殃。"},{"n":59,"q":"Reactor 中 `Mono` 和 `Flux` 的区别是什么？","a":"Mono 表示 0 或 1 个元素的异步序列，Flux 表示 0 到 N 个。两者都是惰性的，只有订阅了（自己 subscribe，或者被 WebFlux 框架订阅）才真正执行。Mono 一般用在单个查询结果、void 操作上，Flux 用在列表和流式数据上。它们能互相转：`flux.next()`/`flux.collectList()` 得到 Mono，`mono.flatMapMany()` 得到 Flux。"},{"n":60,"q":"什么是响应式流和背压？","a":"响应式流就是异步非阻塞流处理的规范，定义了 Publisher、Subscriber、Subscription、Processor 四个接口，订阅时消费者通过 `request(n)` 按需拉，`cancel()` 取消订阅。背压是消费者告诉上游“我还能处理多少”，免得生产速度超过消费能力把内存撑爆。Reactor 提供 BUFFER（默认）、DROP、LATEST、ERROR、IGNORE 这些溢出策略，也能用 `limitRate` 控制每次请求的量。"},{"n":61,"q":"`map`、`flatMap`、`concatMap` 和 `switchMap` 如何选择？","a":"`map` 是同步的一对一转换；`flatMap` 把每个元素映射成 Publisher 后立刻合并订阅，并发高，但结果顺序不保证；`concatMap` 是按顺序串行订阅内层流，顺序有保证，吞吐低一些；`switchMap` 只保留最新的内层流，新元素来了就取消前一个，适合搜索建议、切 Tab 这种“最新优先”的场景。记一句话：要保序用 concatMap，要并发用 flatMap，要取消旧请求用 switchMap。"},{"n":62,"q":"`publishOn` 和 `subscribeOn` 有什么区别？","a":"`subscribeOn` 影响的是订阅动作和上游数据源在哪个线程跑，从源头开始生效，整条链上只有最靠近源的那个起作用；`publishOn` 影响的是它下游操作符的执行线程，可以出现多次，每出现一次就切换后面阶段的线程。常见组合是：用 `subscribeOn(Schedulers.boundedElastic())` 让阻塞源在弹性线程池跑，再用 `publishOn` 把后续处理切到别的线程。"},{"n":63,"q":"WebFlux 中如何处理阻塞式数据库或 SDK 调用？","a":"事件循环线程上不能直接跑 JDBC、同步 HTTP、文件 IO 这些阻塞操作。要包成 `Mono.fromCallable(() -\u003e blockingCall()).subscribeOn(Schedulers.boundedElastic())` 切到弹性线程池，或者干脆换成 R2DBC、WebClient 这类响应式客户端。boundedElastic 的队列是有上限的（默认 10 万），高并发下得配合限流、超时和隔离；`map`/`filter` 里也别直接阻塞或者做重计算。"},{"n":64,"q":"WebFlux 中如何实现超时、重试和降级？","a":"超时用 `timeout(Duration)`，超了抛 TimeoutException；重试用 `retryWhen(Retry.backoff(n, duration).filter(...))`，做有限次的指数退避；降级用 `onErrorResume` 返回降级值或者缓存，`onErrorReturn` 返回默认值。超时时间要小于上游调用方的超时，重试只针对幂等和瞬时错误。需要熔断的话，跟 Resilience4j 的 Reactor 操作符组合起来用。"},{"n":65,"q":"Reactor 异常处理有哪些方式？","a":"处理方式有这么几种：`onErrorReturn` 返回默认值，`onErrorResume` 切到备用 Publisher，`onErrorMap` 转换异常类型，`doOnError` 记日志但不改变流，`retry`/`retryWhen` 重试，`timeout` 处理超时，`using`/`doFinally` 做资源清理。异常会终止序列并往下游传播，同一个位置只有第一个错误信号生效。最后也能在 `subscribe` 的 errorConsumer 里兜底，但更推荐在链路上显式处理。"},{"n":66,"q":"WebFlux 流式接口如何正确释放资源和取消订阅？","a":"用 `Flux.using(() -\u003e resource, r -\u003e flux, r -\u003e close())` 或者 `doFinally(signal -\u003e close())`，保证完成、异常、取消这三种情况都能把资源放掉。WebFlux 返回的 Flux/Mono 是框架订阅的，客户端一断开就会触发 cancel，这时候要靠 `doOnCancel` 停掉下游任务（比如停止消费 MQ、关闭游标）。长流要设超时或者用 `take(n)` 限制，别让资源被无限占着。"},{"n":67,"q":"响应式代码中常见的线程阻塞问题有哪些？","a":"常见的就是这些：在事件循环线程上调 JDBC/MyBatis、RestTemplate、同步文件 IO、`Thread.sleep`、`synchronized` 长时间等待、`CompletableFuture.get()`、同步 Redis 客户端，还有在 `map` 里做重计算或者打大日志。这类阻塞会占住本来就少的事件循环线程，整个服务吞吐直接掉下来。可以用 BlockHound 或者 Reactor 的 `reactor.schedulers.defaultPollTimeout` 来检测，修法就是切到 boundedElastic 或者换响应式客户端。"},{"n":68,"q":"如何测试 Reactor 链路？","a":"用 `StepVerifier` 断言 Mono/Flux 的元素、数量和完成/错误信号，比如 `expectNext`、`expectNextCount`、`verifyComplete`、`verifyError`；测延迟用 `StepVerifier.withVirtualTime` 配合 `Mono.delay` 走虚拟时间，不用真等。背压场景用 `thenRequest(n)` 验证按需拉取。集成测试用 `@SpringBootTest` + WebTestClient 验证接口。注意测试里别随手 `block()`，容易线程饥饿甚至死锁。"}]}]},{"id":"03","title":"数据库与缓存","count":96,"sections":[{"title":"一、MySQL 表结构与索引","questions":[{"n":1,"q":"如何进行一张业务表的表结构设计？","a":"说白了，先别急着写 CREATE TABLE，先想清楚这张表到底存什么、平时怎么查。实体边界和访问模式定了，再挑字段类型：金额别用 FLOAT，用 DECIMAL；时间用 DATETIME/TIMESTAMP；状态用 TINYINT；变长文本用 VARCHAR，长度按业务上限来，别一律 255。字段尽量 NOT NULL，给个默认值。主键一般用 BIGINT 自增或者雪花 ID，业务上唯一的键就建唯一索引。查询条件、排序、关联用到的列，按最左匹配原则设计联合索引。大字段拆到扩展表或者对象存储里。最后还要估一下数据量，提前把分片键和归档策略想好，别等表几千万行了再补。"},{"n":2,"q":"InnoDB 和 MyISAM 有什么区别？","a":"你可以把它理解成两代引擎。InnoDB 支持事务、行级锁、MVCC、外键和崩溃恢复，数据和主键一起组织在聚簇索引里，MySQL 5.5 之后它就是默认引擎。MyISAM 只有表级锁，不支持事务和外键，索引和数据是分开存的，崩溃后容易坏、恢复也慢，基本只适合那种只读、丢了还能重建的静态数据。"},{"n":3,"q":"InnoDB 的聚簇索引是什么？","a":"简单说，InnoDB 的表本身就是一棵按主键组织的 B+ 树，叶子节点放的是完整行记录，所以一张表只有一个聚簇索引。二级索引的叶子节点存的不是行地址，而是主键值。你查的列如果不在二级索引里，就得拿主键再回聚簇索引取整行，这个动作就是回表。"},{"n":4,"q":"主键为什么推荐使用自增或有序 ID？","a":"因为聚簇索引是按主键顺序存数据的。自增或者趋势递增的 ID，新行永远往 B+ 树右端追加，页分裂少、随机 IO 也少；主键短一点，二级索引的体积还能跟着变小。UUIDv4 完全随机，插入位置到处跳，会频繁页分裂、缓存命中率下降、索引膨胀。业务真要用 UUID，可以选有序的 UUIDv7 或者雪花 ID。"},{"n":5,"q":"什么是回表？什么是覆盖索引？","a":"二级索引里只有索引列和主键。你查询要的列如果不在索引里，就只能拿主键回到聚簇索引把整行取出来，这一步叫回表。反过来，一条 SQL 要的所有列都能在索引里找到（包括主键），那就是覆盖索引，EXPLAIN 的 Extra 会显示 Using index，完全不用回表。"},{"n":6,"q":"联合索引的最左匹配原则是什么？","a":"联合索引 (a,b,c) 的排序是先按 a、a 相同再按 b、再按 c。等值查询必须从最左列开始，而且得连续用，才能定位数据；跳过 a 直接查 b，索引就用不上。范围条件（比如 a\u003e1）后面的列也没法继续用来定位，只能靠索引下推在回表前过滤。ORDER BY 和 GROUP BY 的列顺序也得跟索引对上，才能省掉排序。"},{"n":7,"q":"索引下推是什么？","a":"索引下推，英文叫 Index Condition Pushdown，MySQL 5.6 之后才有。它把 WHERE 里能在索引上判断的条件，从 Server 层下推到存储引擎层，在回表之前先把不匹配的记录过滤掉，回表次数自然就少了。EXPLAIN 的 Extra 显示 Using index condition 就说明生效了。它只对二级索引有意义，聚簇索引本来就带着整行数据。"},{"n":8,"q":"索引失效的常见场景有哪些？","a":"常见的就那几类：在索引列上用函数或者做运算；字符串列跟数字比较，触发隐式转换；LIKE 以 % 开头；OR 连接的条件里有列没索引；联合索引不满足最左匹配；范围条件后面的列继续拿来过滤；还有就是优化器估算全表扫描更快，比如区分度太低。另外 IS NULL、类型或字符集不一致，也可能用不上索引。"},{"n":9,"q":"为什么不建议给区分度低的字段单独建立索引？","a":"性别、状态这种字段，取值就那么几个，索引过滤完还剩大部分数据，优化器一算，干脆直接全表扫描了。可索引的维护成本和空间占用你还得照付，纯亏。低区分度字段应该放在联合索引的后面当过滤列或者覆盖列，或者跟高区分度字段组合着用，别单独建。"},{"n":10,"q":"如何设计唯一索引和普通索引？","a":"唯一索引是数据库帮你保证这一列不重复，可以拿来做幂等插入，冲突时抛 DuplicateKeyException。但每次写入都要检查冲突，而且不能用 change buffer，写成本会高一点。普通索引只加速查询、允许重复，更新更快。记住一点：业务上的唯一性必须用唯一索引兜底，单纯为了查得快，普通索引就够了。"},{"n":11,"q":"如何使用 `EXPLAIN` 分析 SQL？","a":"在 SQL 前面加个 EXPLAIN 就行，MySQL 8 还能用 EXPLAIN ANALYZE 看真实的执行时间和行数。重点盯这几个：type 是访问类型，key 是实际用的索引，rows 是预估扫描行数，filtered 是过滤比例，Extra 里有 Using index、Using filesort、Using temporary 这些信息。看完基本就能判断，到底是缺索引、索引失效、回表太多，还是排序和临时表的问题。"},{"n":12,"q":"`type`、`key`、`rows`、`Extra` 字段分别代表什么？","a":"type 是访问类型，性能从好到差大致是 system/const/eq_ref/ref/range/index/ALL。key 是优化器实际选中的索引，possible_keys 只是候选。rows 是预估要扫多少行，越小越好。Extra 给的是额外信息：Using index 表示覆盖索引，Using index condition 表示索引下推，Using filesort 和 Using temporary 则表示还要额外排序或者建临时表。"},{"n":13,"q":"什么是回表次数过多？如何优化？","a":"当二级索引过滤性差，或者要返回的行特别多时，每一行都得拿主键随机回聚簇索引取数据。大量随机 IO 堆起来，可能比全表顺序扫描还慢。优化思路：建包含查询列的覆盖索引；只查必要字段；加更有区分度的联合索引；先用子查询或者延迟关联把主键范围缩小；实在不行，就让优化器走全表扫描或者主键范围扫描。"},{"n":14,"q":"如何优化多表 JOIN？","a":"第一步先把关联列的类型、字符集、排序规则对齐，而且两边都要有索引，不然索引嵌套循环根本走不起来。然后让小表驱动大表，先用 WHERE 把参与 JOIN 的行数压下去，别在关联列上做函数或者类型转换。多表 JOIN 尽量控制在三到四张表以内，复杂报表改用宽表或者异步汇总表。最后用 EXPLAIN 确认被驱动表走的是 ref/eq_ref。"},{"n":15,"q":"深分页为什么慢？","a":"像 LIMIT 100000,20 这种，MySQL 得先把前 100000 行扫描出来再丢掉，如果还要回表，代价是随偏移量线性涨的。优化办法：用游标分页 `WHERE id \u003e last_id ORDER BY id LIMIT 20`；或者用延迟关联，先在覆盖索引上把主键取出来再回表；同时给最大可翻页数设个限制。"},{"n":16,"q":"大表分页有哪些优化方案？","a":"常用的就这几招：游标（seek）分页、延迟关联、覆盖索引、按时间或者分区裁剪、只查必要列，再加个热点页缓存。千万别做无上限的 offset 翻页，前端改成下拉加载或者按时间范围查，导出类需求走异步任务分批处理。"},{"n":17,"q":"如何设计分库分表的分片键？","a":"分片键得选基数高、分布均匀、而且大多数查询都会带上的字段，比如 user_id 或者 tenant_id，这样一条业务能路由到单个分片，避免跨分片 JOIN 和事务。还要避开热点，比如按时间或者固定 ID 取模就容易打偏。必要时用基因法，把关联字段编码进分片键；扩容方案也得提前想好，用一致性哈希或者成倍扩容。"},{"n":18,"q":"数据库字段类型和长度如何选择？","a":"原则就一句：按实际范围和精度，选最小够用的类型。金额用 DECIMAL，别用 FLOAT；时间用 DATETIME/TIMESTAMP；枚举用 TINYINT；定长编码用 CHAR；变长文本用 VARCHAR，长度按业务上限设，别统一 255。尽量 NOT NULL 并给默认值，大字段拆到扩展表，也别拿字符串去存数字或者日期。"},{"n":19,"q":"为什么不建议在数据库中存储过长的 JSON？","a":"JSON 一长，单行就变大了，缓冲池能缓存的行数变少，IO 还会被放大。JSON 里面的字段没法直接建普通索引，更新时通常得整体重写，binlog 也跟着膨胀。所以只把变化少、不需要检索的扩展信息放 JSON；常用查询字段抽成独立列并建索引；超大文本放对象存储，库里只存个 URL。"},{"n":20,"q":"如何处理数据库主键 ID 的生成？","a":"单库单表直接 AUTO_INCREMENT 最省事。分库分表可以用雪花算法，时间戳加机器位加序列，趋势递增，但得处理时钟回拨；或者用号段模式，数据库批量发号、应用在内存里分配，能减轻数据库压力。别拿 UUIDv4 当聚簇索引主键。对外可以另设一个不可枚举的业务 ID，内部主键保持有序就行。"}]},{"title":"二、事务、MVCC 与锁","questions":[{"n":21,"q":"MySQL 事务的 ACID 分别是什么？","a":"原子性靠 undo log，失败了就把已经做的修改回滚掉；一致性靠约束、触发器和应用逻辑一起保证；隔离性靠锁和 MVCC；持久性靠 redo log 的 WAL 机制，提交时先写日志再刷数据页。四者合起来，保证事务要么全成功、要么全失败，而且提交后的数据不会因为崩溃丢。"},{"n":22,"q":"MySQL 的事务隔离级别有哪些？","a":"SQL 标准定了四个：读未提交、读已提交、可重复读、串行化，InnoDB 默认是可重复读。读已提交每次快照读都新建一个 Read View；可重复读是在事务第一次快照读时创建，然后一直复用；串行化则给所有读都加锁。级别越高一致性越强，并发性能越低。"},{"n":23,"q":"脏读、不可重复读和幻读分别是什么？","a":"脏读就是读到了别人还没提交的数据。不可重复读是同一个事务里两次读同一行，结果不一样，因为中间别的事务更新并提交了。幻读是同一个事务里两次按相同条件查，行数变了，因为别人插入或者删除了记录。InnoDB 的可重复读用 MVCC 解决脏读和不可重复读，锁定读下再用临键锁压住幻读。"},{"n":24,"q":"InnoDB 如何通过 MVCC 实现一致性读？","a":"InnoDB 每行都有两个隐藏列：DB_TRX_ID 记录最后修改它的事务 ID，DB_ROLL_PTR 是指向 undo log 的回滚指针。旧版本通过 undo log 串成一条版本链。快照读的时候，拿 Read View 判断哪个版本对当前事务可见，从版本链上找到第一个可见版本返回。写操作会产生新版本，旧版本等没有事务引用之后，由 purge 线程清理。"},{"n":25,"q":"Read View 的作用是什么？","a":"Read View 就是快照读时生成的一张“可见性名单”。里面有 m_ids，创建时活跃的读写事务 ID 列表；min_trx_id，最小活跃事务 ID；max_trx_id，下一个要分配的事务 ID；还有 creator_trx_id。判断规则是：trx_id 小于 min_trx_id 可见，大于等于 max_trx_id 不可见，落在 m_ids 里不可见，其余可见。靠它决定版本链上哪个版本能被当前事务看到。"},{"n":26,"q":"当前读和快照读有什么区别？","a":"快照读就是普通 SELECT，走 MVCC 读事务开始时的历史版本，不加锁，也不阻塞写入。当前读读的是最新已提交版本，而且要加锁，包括 SELECT ... FOR UPDATE、SELECT ... LOCK IN SHARE MODE、UPDATE、DELETE 和 INSERT。当前读能保证读到最新数据，但会挡住其他事务修改，所以容易出现锁等待。"},{"n":27,"q":"InnoDB 的行锁、间隙锁和临键锁是什么？","a":"行锁（Record Lock）锁的是某条索引记录；间隙锁（Gap Lock）锁两条索引记录之间的开区间，专门阻止别人插入；临键锁（Next-Key Lock）是记录锁加上前面的间隙，区间左开右闭，是 InnoDB 在可重复读下的默认加锁单位，用来防幻读。注意锁都加在索引上，查询要是不走索引，就会扫一大片、锁一大片，效果接近锁表。"},{"n":28,"q":"什么是锁升级？MySQL 是否存在锁升级？","a":"锁升级是说行锁数量太多了，数据库干脆自动升成表锁，省得管理那么多锁，SQL Server 有这套机制。MySQL InnoDB 没有锁升级，它始终按索引记录加行锁。锁多了的表现是锁结构占的内存上升、死锁检测变慢，靠 innodb_lock_wait_timeout 和死锁检测来处理。"},{"n":29,"q":"如何排查数据库死锁？","a":"先看 `SHOW ENGINE INNODB STATUS` 里的 LATEST DETECTED DEADLOCK 这一段，或者翻错误日志，找到两个事务各自执行的 SQL、持有哪些锁、又在等哪些锁。实时排查可以查 information_schema.innodb_trx 和 performance_schema.data_locks。治理上：统一加锁顺序、缩短事务、让更新走索引缩小锁范围，必要时降低隔离级别或者拆热点行。"},{"n":30,"q":"为什么普通查询有时也会被锁阻塞？","a":"普通快照读一般不会被行锁挡住，但 SELECT ... FOR UPDATE、UPDATE、DELETE 属于当前读，会被写锁阻塞。DDL 需要元数据锁（MDL），长事务攥着 MDL，后面的查询和 DDL 就得排队。外键检查、表锁和备份锁也可能造成阻塞。排查时看 sys.innodb_lock_waits 或者 performance_schema，找到阻塞源事务和 SQL。"},{"n":31,"q":"乐观锁和悲观锁如何选择？","a":"冲突少、读多写少的场景用乐观锁，靠版本号或者 CAS 更新，失败重试，不长期持锁，吞吐高。冲突多、临界区长、或者要求强一致的场景用悲观锁，比如 SELECT ... FOR UPDATE 或者分布式锁，但得防死锁和长事务。核心判断依据是冲突概率和重试成本，不是谁绝对更好。"},{"n":32,"q":"如何实现基于版本号的乐观锁？","a":"表里加个 version 字段，读取时一起取出来，更新时带上版本条件：`UPDATE t SET stock=stock-1, version=version+1 WHERE id=? AND version=?`。影响行数是 0，就说明这期间被别人改过，得重新读再重试，重试次数要限制。也可以用状态字段做条件更新，比如 `WHERE status=0`。"},{"n":33,"q":"长事务有哪些危害？如何监控？","a":"长事务最直接的危害，就是长期攥着行锁和 MDL，阻塞其他事务和 DDL。然后 undo log 没法及时 purge，版本链和表空间一直膨胀；还会放大主从延迟、占着连接不放、增加死锁概率，回滚的时候也特别慢。监控上查 information_schema.innodb_trx 的 trx_started 和 trx_rows_modified，再结合慢日志、连接池活跃连接和 Prometheus 指标，配长事务告警和超时。"},{"n":34,"q":"事务中执行外部 RPC 调用有什么风险？","a":"RPC 的耗时你控制不了，会把事务拉长，长期占着行锁和数据库连接，很容易把连接池耗干。更麻烦的是，本地事务回滚了、远程调用却成功了，数据就不一致；远程超时的话结果未知，更难处理。应该把 RPC 挪到事务提交之后，用本地消息表/Outbox、TCC 或者 Saga 做最终一致，远程调用本身要有超时、重试和幂等。"},{"n":35,"q":"如何保证扣库存、下单和支付状态的一致性？","a":"扣库存用条件更新或者乐观锁防超卖，比如 `UPDATE stock SET qty=qty-1 WHERE sku_id=? AND qty\u003e0`，下单和扣减放在同一个本地事务里。支付通过回调或者消息驱动订单状态机，用订单号做幂等。跨服务的库存、订单、支付，用本地消息表加 MQ，或者 TCC/Saga 做补偿，最终一致，再由对账任务兜底。"}]},{"title":"三、慢 SQL 与大表优化","questions":[{"n":36,"q":"如何建立慢 SQL 排查流程？","a":"先从监控和慢查询日志里把 TopSQL 捞出来，用 EXPLAIN 看执行计划，判断到底是缺索引、索引失效、回表太多、排序或临时表、锁等待，还是数据量太大。再结合 QPS、数据量、CPU/IO 指标定位根因，然后加索引、改写 SQL、归档或者分表。改完灰度上线，对比扫描行数和耗时，做回归验证。"},{"n":37,"q":"慢查询日志如何配置和分析？","a":"开启 `slow_query_log=ON`，设置 `long_query_time`，比如 1 秒，再配 `slow_query_log_file`。log_queries_not_using_indexes 要谨慎开，不然日志会爆。分析时用 mysqldumpslow 或者 pt-query-digest，按总耗时、执行次数、扫描行数排序，找出占比最高的 SQL。日志本身有 IO 开销，生产上可以采样，或者只在排查期开。"},{"n":38,"q":"CPU、IO、锁等待和连接数分别可能导致什么 SQL 问题？","a":"CPU 高，通常是全表扫描、排序、函数计算或者并发太高。IO 高，多半是缺索引导致的随机回表、大事务刷盘、数据量太大。锁等待的表现是 SQL 变慢但 CPU 不高，得去看 innodb_lock_waits 和 trx 表。连接数打满，新请求就排队或者被拒绝，看 Threads_connected、Threads_running 和连接池等待指标。四类问题，得用不同手段定位。"},{"n":39,"q":"如何优化一个没有使用索引的查询？","a":"先用 EXPLAIN 确认 type=ALL 或者 key 是空的，然后给 WHERE、ORDER BY、JOIN 涉及的列建合适的联合索引，尽量让过滤和排序都走索引。SQL 也要改：别在索引列上做函数、运算和隐式类型转换，少 SELECT 一些列。数据量太大就配合分区、归档或者读写分离，最后对比扫描行数和实际耗时验证效果。"},{"n":40,"q":"如何处理 `ORDER BY` 与 `LIMIT` 导致的慢查询？","a":"排序字段没索引就会出 Using filesort，得把全部候选行排完再取 LIMIT，数据量大时非常慢。建一个 (过滤列, 排序列) 的联合索引，让排序直接按索引顺序走；或者先用时间/主键范围把数据裁小再排。深分页改成游标分页，另外像 ORDER BY RAND() 这种用不上索引的写法，尽量别用。"},{"n":41,"q":"如何处理大批量 INSERT、UPDATE 和 DELETE？","a":"大批量操作一定要分批提交，比如每批 500 到 1000 行，避免大事务产生巨大的 undo、长时间锁和主从延迟。INSERT 用多值或者 LOAD DATA；UPDATE/DELETE 必须走索引并且加 LIMIT；大删除按主键范围循环执行。时间上避开业务高峰，同时盯着锁等待和复制延迟。"},{"n":42,"q":"如何避免一次性查询大量数据造成 OOM？","a":"别用 `SELECT *` 一把梭，把全量结果都加载进内存。用游标或者流式查询，比如 JDBC 的 fetchSize、MyBatis 的 ResultHandler，分批处理；导出走异步任务，并且限制单次条数。同时限制查询列和结果集上限，别在 JVM 里聚合超大集合，必要时放到数据库侧聚合，或者写临时表。"},{"n":43,"q":"如何实现数据库冷热数据分离？","a":"按时间或者访问频率，把数据分成热数据和冷数据。热数据留在主表或者高性能库，冷数据归档到历史表、分区表、对象存储或者 OLAP 系统。用定时任务按条件迁移，迁移期间保证双写或者可回溯；查询层按时间路由到热表或冷表。这样热表体积小了，缓存命中率和维护效率都能上来。"},{"n":44,"q":"分区表适合什么场景？","a":"分区表适合数据量大、能按时间或者范围切分、而且查询条件通常都带分区键的场景，比如日志、订单历史。分区裁剪能让查询只扫相关分区，删历史数据用 DROP PARTITION 特别快。但分区键必须出现在查询条件里，唯一索引必须包含分区键，跨分区查询和 DDL 还是有额外成本。"},{"n":45,"q":"如何进行大表在线加字段和加索引？","a":"MySQL 8 加索引默认走 INPLACE 算法，支持并发 DML；加字段在 8.0.12 之后多数是 INSTANT。执行时可以用 `ALGORITHM=INPLACE, LOCK=NONE` 明确要求。大表变更推荐用 gh-ost 或者 pt-online-schema-change，能限速、能暂停、能监控。挑低峰期做，提前检查长事务和 MDL，别把业务堵死。"},{"n":46,"q":"数据库连接池参数如何配置？","a":"连接数不是越大越好。可以按 CPU 核数的 2 倍加磁盘数先估一个值，再靠压测定下来。要设置最大连接数、最小空闲、获取连接超时、空闲检测和最大存活时间。池上限必须小于数据库的 max_connections，还得给其他应用留余量。平时监控活跃连接数、等待线程数和获取连接耗时，按实际瓶颈调。"},{"n":47,"q":"如何排查连接池耗尽？","a":"先看活跃连接数、等待队列、获取连接超时日志和线程栈。常见原因就几个：慢 SQL 或者长事务占着连接不放；代码没关连接导致泄漏；下游变慢把线程拖住；并发突然涨上来。止损可以先扩容、kill 长事务、限流降级，之后再修 SQL 和事务边界，加连接泄漏检测和获取超时，把监控告警补上。"},{"n":48,"q":"主从复制的原理是什么？","a":"主库把变更写进 binlog，dump 线程把 binlog 发给从库；从库的 IO 线程写进 relay log，SQL 线程再回放 relay log，完成同步。GTID 用来自动定位复制位点。默认是异步复制，主库提交完不等从库；半同步复制要求至少一个从库确认收到；组复制基于 Paxos 类协议，提供更强的一致性和自动选主。"},{"n":49,"q":"主从延迟会带来哪些业务问题？","a":"主从延迟最典型的问题，就是写完马上去从库读，读不到。比如下单后查不到订单、支付状态不同步、缓存回填的旧值被放大。延迟太大，从库的备份和故障切换也会受影响。治理包括半同步复制、并行复制、拆大事务、减少批量写；业务上写完短时间内强制走主库，或者按 GTID/位点等从库追平。"},{"n":50,"q":"如何处理读写分离下的数据一致性？","a":"核心是把强一致读和弱一致读分开。写完之后需要立即可见的读，比如下单后查订单，走主库；或者对同一个用户做短时间的主库粘性。也可以记录事务 GTID，读从库前执行 `WAIT_FOR_EXECUTED_GTID_SET` 等它追平。只有对延迟不敏感的数据才走从库，同时用 Seconds_Behind_Master 和复制延迟指标做监控。"}]},{"title":"四、Redis 与缓存","questions":[{"n":51,"q":"Redis 常用数据结构及应用场景有哪些？","a":"String 用来缓存对象、计数和做分布式锁；Hash 存对象的多个字段，支持只更新一部分；List 做队列、时间线和最新列表；Set 做去重、标签和交并集；ZSet 做排行榜、延时队列和按分数范围查；Stream 支持消费组和消息确认，适合轻量消息流。另外 Bitmap 适合签到，HyperLogLog 适合估 UV。具体选哪个，看访问模式和内存开销。"},{"n":52,"q":"String、Hash、List、Set、ZSet 和 Stream 如何选择？","a":"需要整体读写、计数或者做锁，用 String；对象字段多、又经常只更新部分字段，用 Hash；需要顺序、两端插入弹出，用 List；需要去重和集合运算，用 Set；需要按分数排序或者范围查询，用 ZSet；需要持久化消息、消费组和 ACK，用 Stream。选的时候还要看单 key 大小、过期需求和内存占用。"},{"n":53,"q":"Redis 的过期删除策略和内存淘汰策略是什么？","a":"Redis 的过期删除是惰性删除加定期抽样删除：访问 key 时顺手检查有没有过期，同时后台定期随机抽一部分过期 key 清理。所以过期 key 不一定马上释放内存。内存到了 maxmemory 之后，就按淘汰策略处理，包括 noeviction、allkeys-lru、allkeys-lfu、volatile-lru、volatile-lfu、volatile-ttl 和随机淘汰。缓存场景常用 allkeys-lfu 或者 volatile-lru。"},{"n":54,"q":"Redis 为什么快？","a":"主要几个原因：数据全在内存里；命令执行是单线程的，没有锁竞争和上下文切换；用 IO 多路复用处理大量连接；底层数据结构高效，比如 SDS、跳表、listpack；协议是简单的 RESP。真正的瓶颈通常在网络往返、内存带宽和大 key 操作上，不是 CPU 计算。"},{"n":55,"q":"Redis 单线程模型如何理解？","a":"Redis 的命令执行是单线程串行的，所有客户端命令排队执行。所以单条命令和 Lua 脚本天然就是原子的，也不用加并发锁。网络读写从 Redis 6 开始可以由多个 IO 线程分担，但命令还是在主线程执行。所以 KEYS、大 HGETALL、大范围 ZRANGE 这种阻塞命令，会卡住所有请求，应该禁用或者换成 SCAN 分批。"},{"n":56,"q":"Redis 6 之后的多线程主要用于什么？","a":"Redis 6 的多线程，是用在网络 IO 的读写和协议解析上，目的是提升高并发下的网络吞吐。命令执行还是单线程，数据结构和原子性模型都没变。要配 `io-threads` 才会开，线程数一般不超过 CPU 核数，默认是关闭的。它不会让单条命令并行执行，这点别理解错。"},{"n":57,"q":"RDB 和 AOF 有什么区别？","a":"RDB 是某一时刻的二进制快照，文件小、恢复快，适合备份和全量同步；但两次快照之间的数据可能丢，fork 的时候还可能造成延迟抖动。AOF 是追加写命令，按 everysec/always/no 刷盘，丢数据少，但文件大、恢复慢。生产上常用 AOF everysec 加定期 RDB，或者开混合持久化，兼顾恢复速度和数据安全。"},{"n":58,"q":"Redis 持久化过程中如何保证数据安全？","a":"开 AOF everysec 加 RDB 快照，备份文件还要异地存一份。用主从加哨兵或者 Cluster，保证节点故障时能切换；appendfsync 就是在性能和数据丢失窗口之间做权衡。fork 和 AOF 重写期间，盯住内存、延迟和磁盘。定期做恢复演练，别让单机磁盘一坏，数据全没了。"},{"n":59,"q":"Redis 主从复制和哨兵模式如何工作？","a":"从库通过 REPLICAOF 指向主库，第一次是全量同步主库生成的 RDB，之后主库持续把写命令传播过来，从库回放保持一致。哨兵负责监控主从节点，通过主观下线和客观下线判断故障，再选一个 leader 执行故障转移，把某个从库提升为主库并通知客户端。哨兵本身至少部署三个奇数节点，避免脑裂。"},{"n":60,"q":"Redis Cluster 如何实现数据分片？","a":"Redis Cluster 把数据划分成 16384 个哈希槽，key 用 CRC16 取模映射到槽，每个主节点负责一部分槽。客户端访问到错误的节点，会收到 MOVED/ASK 重定向；集群通过 gossip 协议传播槽位和节点状态；主节点挂了，由多数主节点投票把从节点提上来。多 key 操作要求 key 在同一个槽，可以用 hash tag 强制同槽。"},{"n":61,"q":"什么是 Redis 热 Key？如何发现和治理？","a":"热 Key 就是访问 QPS 远高于其他 key 的键，它会把单个分片的 CPU、带宽或者连接打满，拖慢整个集群。发现手段有 redis-cli --hotkeys、MONITOR 采样、代理层统计和分片流量监控。治理上可以用本地缓存、给 key 加随机后缀拆分、读写分离、限流降级，或者提前做分片。"},{"n":62,"q":"什么是 Redis 大 Key？有什么危害？","a":"大 Key 就是单个 key 的 value 太大，比如 String 到了几 MB，Hash/List/Set 有几十万甚至上百万元素。危害不少：网络传输容易阻塞，删除或者过期时会卡顿，主从同步延迟，内存分布不均，迁移也困难。用 `redis-cli --bigkeys` 或者 MEMORY USAGE 发现，通过拆 key、压缩 value、分页读取和 UNLINK 异步删除来治理。"},{"n":63,"q":"如何设计缓存 Key、TTL 和命名空间？","a":"Key 用 `业务:模块:实体:ID` 这种冒号分层命名，别太长，别带特殊字符，也别撞上热 key，按前缀排查和批量处理都方便。TTL 按数据变更频率和一致性要求来设，在基础值上加一点随机抖动，防止集中过期。永久 key 要单独评审，用版本号或者租户前缀做隔离和批量失效。"},{"n":64,"q":"缓存穿透、缓存击穿和缓存雪崩分别是什么？","a":"缓存穿透是查一个根本不存在的数据，缓存不命中，每次都打到数据库。缓存击穿是某个热点 key 过期的瞬间，大量并发请求同时回源数据库。缓存雪崩是大量 key 在同一时间过期，或者 Redis 整个挂了，请求全压到数据库上。这三个原因不一样，治理手段也不一样，得分开处理。"},{"n":65,"q":"如何解决缓存穿透？","a":"缓存穿透的治理，首先是参数合法性校验；然后缓存空值，TTL 设短一点；再用布隆过滤器把不存在的 key 拦在外面；对高频随机查询做限流和风控。就算缓存层被绕过了，数据库侧也得有连接数和查询频率的保护。"},{"n":66,"q":"如何解决缓存击穿？","a":"缓存击穿的处理思路是：热点 key 不设物理过期，或者用逻辑过期，后台异步刷新。重建缓存的时候用 Redis `SETNX` 加互斥锁，只放一个请求回源，其他请求短暂等待后重试。热点数据还可以提前预热、延长 TTL，别让它们在同一时刻集中失效。"},{"n":67,"q":"如何解决缓存雪崩？","a":"缓存雪崩的治理包括：给 TTL 加随机抖动；用哨兵或者 Cluster 保证 Redis 高可用；上多级缓存；提前预热；限流熔断和降级兜底。Redis 故障时返回默认值或者排队，别让数据库瞬间被打垮，平时做好容量评估和故障演练。"},{"n":68,"q":"如何保证缓存与数据库的一致性？","a":"常用的是 Cache Aside 模式：读的时候先查缓存，没命中就回源数据库并回填；写的时候先更新数据库，再删除缓存。删除失败就通过消息队列或者定时任务重试补偿。强一致场景可以配合延迟双删，或者订阅 binlog（Canal）异步失效，最后用 TTL 兜底最终一致。"},{"n":69,"q":"先更新数据库还是先删除缓存？","a":"推荐先更新数据库，再删除缓存。因为先删缓存后写库，中间那个窗口里并发读可能把旧值又回填回去，缓存就长期脏了。先更新库再删缓存，也可能在删除失败时不一致，但概率更低，可以配合重试、延迟双删和 binlog 订阅慢慢收敛。"},{"n":70,"q":"延迟双删的原理和问题是什么？","a":"延迟双删就是更新数据库之前删一次缓存，更新完再延迟一段时间删第二次，比如 500ms 到 1s，用来清掉这期间并发读回填的旧值。问题也很明显：延迟时间很难估准，第二次删除可能失败，中间这段时间仍然不一致。所以它只能当辅助手段，得配合重试、TTL 和 binlog 补偿。"},{"n":71,"q":"如何处理缓存删除失败？","a":"删缓存失败要立刻重试，同时记失败日志、发告警。可靠一点的做法是发消息到 MQ，让消费者重试删除；或者用定时任务扫描补偿；同时靠 TTL 自然过期兜底。要更强一致，就订阅数据库 binlog 异步删除，保证最终收敛。"},{"n":72,"q":"热点数据如何做本地缓存与分布式缓存结合？","a":"本地缓存用 Caffeine 扛超高 QPS，Redis 作为共享缓存层。本地缓存 TTL 设得很短，秒级，然后通过 Redis pub/sub 或者 MQ 广播失效消息，让所有实例清掉本地副本。要注意本地内存上限、实例之间短暂不一致，还有本地失效后穿透到 Redis 的风险。"},{"n":73,"q":"如何防止缓存数据被恶意污染？","a":"防缓存污染得从入口就开始控：校验数据来源、格式和大小；限制用户可控的 key 生成规则；对内容做转义和长度限制；接口加鉴权和限流。缓存层设置 TTL、内存上限和淘汰策略，别让攻击者用大量随机 key 把内存占满，同时监控异常 key 的增长。"},{"n":74,"q":"Redis Lua 脚本适合解决什么问题？","a":"Lua 脚本适合那种需要原子执行的复合操作，比如分布式锁的校验并删除、库存判断与扣减、滑动窗口限流、批量状态更新。Redis 执行脚本期间是单线程阻塞的，所以脚本必须短小，别写循环，别操作大 key。脚本里也不要使用随机函数或者依赖时间，不然主从复制结果会不一致。"}]},{"title":"五、Redisson 与分布式锁","questions":[{"n":75,"q":"分布式锁需要满足哪些基本条件？","a":"分布式锁至少要满足这几条：同一时刻只能有一个持有者，也就是互斥；有过期时间，防止宕机后死锁；释放时要校验持有者；获取和释放必须原子；支持续期；在 Redis 高可用下尽量可靠。业务侧还得有幂等和数据库约束兜底，不能把锁当成唯一正确性保证。"},{"n":76,"q":"Redis 分布式锁为什么要设置唯一 Value？","a":"唯一 Value 就是给锁做个“身份证”，通常存 UUID 加线程 ID。释放的时候先比较 value 是不是自己的标识，是才删除。这样能避免锁已经过期、又被别的线程拿到之后，自己误删了别人的锁。这个标识同时也用来做可重入计数。比较和删除必须用 Lua 保证原子。"},{"n":77,"q":"如何保证释放锁时不会误删其他线程的锁？","a":"加锁时 value 写客户端的唯一标识，释放时执行 Lua：`if redis.call('get',KEYS[1])==ARGV[1] then return redis.call('del',KEYS[1]) end`，这样比较和删除是一步原子完成的。千万别直接 DEL，否则锁过期后被其他线程持有时，你就把别人的锁删了。Redisson 已经把这套逻辑封装好了。"},{"n":78,"q":"Redisson 分布式锁的看门狗机制是什么？","a":"Redisson 加锁时如果不指定 leaseTime，就会启动看门狗。默认每 10 秒检查一次，也就是 lockWatchdogTimeout 的 1/3，默认 30 秒，把锁的过期时间续到 30 秒，一直续到解锁或者客户端宕机。如果显式指定了 leaseTime，就不启用看门狗，锁到期自动释放。续期依赖客户端进程还活着、网络还通。"},{"n":79,"q":"分布式锁的锁续期有哪些风险？","a":"看门狗续期的风险在于：客户端 GC 停顿、假死或者网络分区的时候，它可能还在继续续期，锁就被长期占着。反过来说，如果续期失败、业务还在跑，锁可能已经过期被别人拿走，出现并发写。应该设置最大持锁时间，业务保证幂等，再用 fencing token 或者数据库版本号，防止过期锁还能写进去。"},{"n":80,"q":"公平锁、读写锁和联锁适合什么场景？","a":"公平锁按请求到达顺序拿锁，避免线程饥饿，适合对顺序敏感的场景。读写锁允许多个读并发，读写互斥，适合读多写少的共享资源。联锁（MultiLock/RedLock）同时锁多个独立资源，全部成功才算加锁成功，适合跨多个键的操作。联锁在时钟漂移和网络分区下是有争议的，关键业务还是得有兜底。"},{"n":81,"q":"如何使用 Redisson 实现可重入锁？","a":"Redisson 的可重入锁是用 Hash 存的：key 是锁名，field 是客户端 UUID 加线程 ID，value 是重入次数。同一个线程再次加锁就把计数加一，解锁减一，减到零才删除 key 并发布释放消息，同时看门狗负责续期。跨实例的时候，重入判断完全依赖 Redis 里这个计数。"},{"n":82,"q":"分布式锁失效后如何保证业务安全？","a":"锁失效了，不能假设业务一定安全。关键操作要用数据库唯一约束、状态机条件更新（`WHERE status=旧状态`）、版本号或者幂等表兜底；资金类操作加流水唯一键和对账。锁的作用只是减少并发冲突、提升性能，正确性必须由持久化层的约束来保证。"},{"n":83,"q":"如何设计锁粒度，避免锁竞争？","a":"锁粒度按资源维度拆开，比如库存锁用 `lock:stock:{skuId}`，订单锁用订单号，别搞一把全局大锁。锁里面只留临界区，别塞远程调用和长耗时操作。热点资源可以分段加锁或者排队削峰，再通过监控锁等待时间和持有时间，反过来调粒度。"},{"n":84,"q":"分布式锁与数据库唯一约束如何配合？","a":"分布式锁负责降低并发，把同一资源的操作串起来；数据库唯一索引负责最终防重。做法是先加锁再插入，捕获 DuplicateKeyException 就当作重复请求，直接返回成功。锁可能失效或者超时，唯一约束不会，所以唯一索引是兜底，两者是配合关系，不是谁替代谁。"},{"n":85,"q":"分布式锁能否保证跨服务事务一致性？","a":"不能。分布式锁只能保证同一时刻一个执行者进临界区，保证不了多个服务、多个数据库的原子提交。锁释放之后，如果后续步骤失败，照样会留下中间状态。跨服务一致性要用本地消息表、事务消息、TCC、Saga 或者对账补偿，锁只能当防并发的辅助手段。"}]},{"title":"六、PostgreSQL、PgVector 与 MinIO","questions":[{"n":86,"q":"PostgreSQL 与 MySQL 在事务、索引和 JSON 能力上有什么区别？","a":"PostgreSQL 的数据类型和 SQL 能力更丰富，JSONB 可以建 GIN 索引、支持路径查询，DDL 能放在事务里，索引类型有 B-Tree、Hash、GIN、GiST、BRIN 等。MySQL 生态成熟、运维简单、互联网上用得广，JSON 功能相对弱一些，索引以 B+Tree 和全文索引为主。事务上两者都支持 MVCC，但实现方式不一样。"},{"n":87,"q":"PostgreSQL 的 MVCC 与 MySQL InnoDB 有什么差异？","a":"InnoDB 把旧版本放在 undo log 里，行内用 DB_ROLL_PTR 串成版本链，由 purge 线程清理，回滚段会复用。PostgreSQL 是把旧元组直接留在表堆里，通过元组的 xmin/xmax 判断可见性，再由 vacuum 回收死元组。PG 的读不会阻塞写，但表和索引容易膨胀，得靠 autovacuum 及时清理。"},{"n":88,"q":"PostgreSQL 常见索引类型有哪些？","a":"PostgreSQL 常见的有这几种：B-Tree 是默认的，支持等值、范围和排序；Hash 只支持等值；GIN 适合数组、JSONB 和全文检索；GiST 适合几何、范围和近邻查询；BRIN 适合按物理顺序存储的大表，比如时间序列；SP-GiST 适合空间分区数据。具体选哪个，看查询类型和数据分布。"},{"n":89,"q":"PgVector 中向量的存储和相似度计算如何实现？","a":"PgVector 用 vector(n) 类型存固定维度的向量，插入时写成 `'[0.1,0.2,...]'::vector`。相似度用操作符算：`\u003c-\u003e` 是 L2 距离，`\u003c=\u003e` 是余弦距离，`\u003c#\u003e` 是负内积。查询写成 `ORDER BY embedding \u003c=\u003e $1 LIMIT k`，再建 HNSW 或者 IVFFlat 索引加速近邻检索。向量维度必须跟 Embedding 模型对得上。"},{"n":90,"q":"余弦距离、欧氏距离和内积如何选择？","a":"向量归一化之后，余弦距离和内积其实等价，文本语义检索通常用余弦距离；关注绝对距离和尺度差异时用欧氏距离；内积适合推荐排序这种带模长含义的场景。建索引时距离函数必须跟查询一致，比如余弦就用 vector_cosine_ops，否则索引命中不了。"},{"n":91,"q":"PgVector 的 HNSW 和 IVFFlat 有什么区别？","a":"HNSW 是分层可导航小世界图，查询快、召回率高，但建索引慢、内存占用大，适合数据量中等、查询又频繁的场景。IVFFlat 是先对向量聚类分桶，建索引快、内存小，但需要训练数据，召回受 lists 和 probes 参数影响，适合数据量大、能接受调参的场景。"},{"n":92,"q":"如何为 PgVector 表设计索引和元数据字段？","a":"表里应该有主键 id、embedding vector(n)、业务元数据，比如 tenant_id、doc_id、chunk_id、source、created_at、模型版本，再加原文或者引用字段。元数据字段建 B-tree 索引用于过滤，embedding 建 HNSW 索引。按租户或者知识库分区，并且记录模型版本，方便重建和灰度切换。"},{"n":93,"q":"向量检索与关系型过滤如何结合？","a":"可以在一条 SQL 里同时做元数据过滤和向量排序：`WHERE tenant_id=? AND status=1 ORDER BY embedding \u003c=\u003e ? LIMIT 10`。数据量大时，用部分索引或者分区先把范围缩小，别先全量向量召回再过滤，那样容易召回不足。也可以先向量召回再重排，或者结合 BM25 做混合检索。"},{"n":94,"q":"MinIO 的对象存储模型是什么？","a":"MinIO 是兼容 S3 协议的对象存储。bucket 是顶层命名空间，object 由 key 唯一标识，value 是任意字节流，还附带元数据。它支持版本控制、生命周期、预签名 URL 和分片上传，适合放图片、音视频、文档这类非结构化数据，元数据和数据是分开管理的。"},{"n":95,"q":"如何设计文件上传、分片、断点续传和访问权限？","a":"小文件用预签名 URL 直传；大文件用 multipart 分片上传，客户端记录 uploadId 和已完成的分片，失败只重传缺的那几片，服务端校验大小、类型和 hash 后再合并。bucket 设为私有，访问用短期预签名 URL，按用户或者租户前缀隔离，并且校验文件归属，防止越权。"},{"n":96,"q":"如何处理对象存储中的临时链接和文件删除？","a":"临时访问用预签名 URL，过期时间设短一点，比如 5 到 15 分钟，避免把 AccessKey 暴露出去。删除时先软删数据库记录，再异步删除对象；或者先标记删除，交给清理任务处理。开了版本控制的话，删的是当前版本，历史版本还留着，既能防误删，也满足审计要求。"}]}]},{"id":"04","title":"消息队列与实时通信","count":77,"sections":[{"title":"一、RabbitMQ 基础","questions":[{"n":1,"q":"RabbitMQ 的核心组件有哪些？","a":"RabbitMQ 里主要就这么几个角色：Producer、Connection、Channel、Exchange、Queue、Binding、Routing Key、Broker、Virtual Host 和 Consumer。你可以把 Connection 理解成一条 TCP 连接，Channel 是这条连接上开出来的轻量通道，生产者一般就在 Channel 上干活。消息发出去先进 Exchange，Exchange 再按 Binding 和 Routing Key 的规则把消息投到对应 Queue，Consumer 从 Queue 里拉，或者由 Broker 推给它。"},{"n":2,"q":"Exchange、Queue、Binding 和 Routing Key 分别是什么？","a":"Exchange 就是个路由器，收到生产者的消息后按规则往外转，它自己不存消息。Queue 才是真正存消息、等着被消费的地方。Binding 是 Exchange 和 Queue 之间的一根“绑定线”，上面带着 binding key。Routing Key 是生产者发消息时随身带的键，Exchange 拿它跟 binding key 去匹配，匹配上哪些队列，消息就进哪些队列。"},{"n":3,"q":"Direct、Topic、Fanout 和 Headers Exchange 有什么区别？","a":"Direct 最简单，routing key 必须完全相等才算匹配。Topic 支持通配，`*` 匹配一个单词，`#` 匹配零个或多个单词，适合按业务层级路由。Fanout 压根不看 routing key，消息广播给所有绑在它上面的队列。Headers 是按消息头里的键值对匹配，灵活但性能差一些，实际项目里用得少。"},{"n":4,"q":"RabbitMQ 的消息发布流程是什么？","a":"生产者先建 Connection，再在连接上开 Channel，然后把 Exchange、Queue、Binding 都声明好。发送时调用 basicPublish，把 exchange、routing key、properties 和消息体带上。Broker 按路由规则把消息投到队列。如果开了 publisher confirm，Broker 会回 ack 或者 nack；如果开了 mandatory，消息路由不到队列时会通过 basic.return 退给生产者。"},{"n":5,"q":"RabbitMQ 的消费流程是什么？","a":"消费者先订阅队列，之后 Broker 按 prefetch 的限制往这边推消息。业务处理成功就手动 basicAck；失败了就 basicNack 或 basicReject，并且要决定要不要重新入队。重试次数超了通常转进死信队列。连接一旦断开，那些还没 ack 的消息会被重新投给别的消费者。"},{"n":6,"q":"什么是消息确认机制？","a":"确认机制分两头看。生产端是 publisher confirm，确认 Broker 已经收到消息；再加上 mandatory 和 return，处理那种路由不到队列的消息。消费端是手动 ack，表示业务真的处理完了，nack/reject 表示失败。它的价值是消息不会因为网络断了或者进程崩了就被悄悄丢掉，代价是可能重复投递，所以消费端得做幂等。"},{"n":7,"q":"自动确认和手动确认有什么区别？","a":"自动确认就是 autoAck=true，消息一投出去就删掉。消费者处理失败或者直接宕机，这条消息就没了，所以只适合日志这类丢了也无所谓的场景。手动确认是业务处理完再 ack，失败可以 nack 重试，能做到至少一次投递。但这样一来必须做幂等，还要注意没 ack 的消息会占着 prefetch 配额。"},{"n":8,"q":"如何处理消息发布确认失败？","a":"开了 publisher confirm 之后，要监听 ack/nack 回调。收到 nack 或者超时，就按退避策略重试，同时把日志记下来。更稳的做法是先把消息写进本地消息表，再由定时任务或者后台线程补发，这样进程重启也不会把内存里的重试弄丢。路由不到的消息用 mandatory 回调接住，告警后人工处理。"},{"n":9,"q":"持久化消息、持久化队列和持久化交换机有什么区别？","a":"durable 的交换机和队列，管的是 Broker 重启后元数据还在；消息本身要设置 deliveryMode=2 才会真正落到磁盘。这三样得一起设，而且生产者要开 confirm 确认消息已经落盘，重启才不丢。只把队列设成持久化、消息没持久化，重启后消息照样没。"},{"n":10,"q":"RabbitMQ 如何实现消息可靠投递？","a":"生产端开 confirm 和 mandatory，消息、队列都持久化，再用本地消息表保证数据库提交和发消息是一致的。消费端手动 ack、业务幂等、重试有上限，失败了进死信队列做补偿。Broker 层面用 quorum queue 或者镜像保证高可用，另外把队列深度、未确认数、死信量都监控起来做告警。"},{"n":11,"q":"如何设置消息 TTL 和死信队列？","a":"TTL 有两种设法的：队列上配 `x-message-ttl`，或者给单条消息设 expiration。消息过期以后，如果它所在的队列配了 `x-dead-letter-exchange` 和 `x-dead-letter-routing-key`，就会被转到死信队列。另外消费被 reject 又不重新入队、队列超过最大长度，这些也会进死信。常用来做延迟处理、失败隔离和人工排查。"},{"n":12,"q":"如何实现延迟消息？","a":"老办法是 TTL 加死信队列：消息先在缓冲队列里待到过期，再转进目标队列。但这有个坑，同一个队列里 TTL 不一样会队头阻塞。更推荐装 rabbitmq_delayed_message_exchange 插件，声明 `x-delayed-message` 类型的 Exchange，发送时在 header 里设 `x-delay` 毫秒数，插件到点帮你投。"},{"n":13,"q":"预取数量 `prefetch` 如何影响消费？","a":"prefetch 管的是每个 consumer 或者 channel 上最多有多少条消息没被确认。设太小，消费者老是闲着等消息，吞吐上不去；设太大，消息都堆在少数消费者手里，内存高，出故障时重复消费也多。手动 ack 的情况下一般设几十到几百，具体得结合消费耗时、并发数和下游扛不扛得住，压测出来。"},{"n":14,"q":"如何控制消费者并发度？","a":"Spring AMQP 里用 `concurrentConsumers` 和 `maxConcurrentConsumers` 控制每个监听容器的并发线程数，也可以直接多加消费者实例，或者把队列拆开。但并发不是越大越好，上限受 prefetch、数据库连接池和下游承载能力限制。盲目调大只是把压力从 MQ 转到数据库，得压测，还得盯着队列积压和消费耗时。"},{"n":15,"q":"RabbitMQ 中如何实现消费失败重试？","a":"Spring AMQP 可以用 RetryTemplate 做本地重试，配最大次数，退避可以用固定的也可以指数退避。超过次数就抛异常，容器把消息 reject 掉，路由到死信队列。这里要分清可重试和不可重试：网络超时、下游临时不可用值得重试；参数错误、业务校验失败这种，重试多少次都没用，直接进死信，别浪费次数。"},{"n":16,"q":"为什么不建议无限重试？","a":"一条一直失败的消息如果无限重试，就会反复占着消费者、连接和线程，队列越积越多，CPU 空转，日志也会炸。更麻烦的是毒消息可能把后面正常消息堵住。所以重试必须有上限、带退避，超了进死信或者转人工。同时对失败率和死信量做告警。"},{"n":17,"q":"如何设计重试队列和死信补偿机制？","a":"主队列消费失败后 nack 且不重新入队，消息就进死信交换机。可以按延迟等级分，比如 5 秒、30 秒、5 分钟各一个重试队列，每个队列再绑回原队列，或者交给独立消费者处理。到最大次数后进最终死信队列，由定时任务或人工平台重放。失败原因、重试次数、原始消息都要记下来。"},{"n":18,"q":"如何防止消息重复消费？","a":"RabbitMQ 是至少一次投递，所以重复基本躲不掉：ack 在路上丢了、消费者重启、消息重新入队，都会再来一遍。业务上必须用消息 ID 或者业务唯一键做幂等。常见做法是消费前查幂等表，或者用 Redis SETNX 占位；处理成功和写幂等状态放同一个事务里。重复消息直接 ack，不再执行业务。"},{"n":19,"q":"消费幂等有哪些实现方式？","a":"常见的有这么几种：数据库唯一索引，插入冲突（DuplicateKey）就忽略；幂等表记 message_id 和处理状态；状态机条件更新，比如 `WHERE status=待支付`；Redis SETNX 加过期时间；乐观锁版本号；调下游的时候带上幂等键。选哪种，主要看业务本身是不是天然幂等，以及能不能接受最终一致。"},{"n":20,"q":"RabbitMQ 如何保证消息顺序？","a":"RabbitMQ 只能保证同一个队列、同一个消费者里的顺序。多个消费者或者多个队列一起消费，顺序就乱了。真要保序，可以按业务键 hash 到同一个队列，而且这个队列只用一个消费者串行处理，或者用一致性哈希交换机。还有一点，消费失败别随便 requeue 到队尾，那也会把顺序打乱。"},{"n":21,"q":"消息堆积的原因和排查方法有哪些？","a":"堆积一般就那几个原因：生产突然放量、消费者挂了或者变慢、prefetch 设得不合理、下游依赖超时、消息重复入队、重试风暴。排查的时候先看队列 depth、unacked 数量、publish 和 ack 速率、消费者数量、消费耗时。止损可以先扩容消费者或者限流，然后再去修消费逻辑和下游瓶颈。"},{"n":22,"q":"如何处理消息消费超时？","a":"消费时间超过 Broker 的 consumer_timeout，或者心跳超时，连接就会被判定失败，没 ack 的消息重新投递，于是又重复消费一遍。办法是把耗时任务异步化，心跳和 consumer_timeout 设合理，业务内部自己也要有超时。特别长的任务拆成多个阶段，进度写数据库，别让一条消息长时间占着消费者。"},{"n":23,"q":"如何实现消息轨迹、监控和告警？","a":"生产端记 messageId、业务键、交换机、路由键、发送时间；消费端记接收时间、重试次数、处理结果和耗时，再用 TraceId 把日志串起来。监控可以用 RabbitMQ 管理插件，加上 Prometheus 的队列深度、publish/deliver/ack 速率、unacked 这些指标，还有死信告警。要看完整轨迹就接链路追踪平台。"},{"n":24,"q":"RabbitMQ 集群和高可用队列如何工作？","a":"普通集群只同步 Exchange、Queue 这些元数据，队列数据其实只在一个节点上，那个节点挂了队列就用不了。镜像队列是把队列复制到多个节点，但同步开销大，官方已经不推荐了。现在推荐 quorum queue，基于 Raft 多数派复制。再配上负载均衡、客户端自动重连和故障转移，才算真正的高可用。"},{"n":25,"q":"RabbitMQ 与 Kafka 在使用场景上有什么区别？","a":"RabbitMQ 是传统消息代理，路由灵活，Direct/Topic/Fanout 都支持，延迟低，有确认、死信、优先级这些，适合业务解耦、任务队列、异步 RPC，单机吞吐大概万到十万级。Kafka 是分布式提交日志，按分区保顺序，吞吐高，能回溯，还支持流处理，适合日志、埋点、实时数据管道。怎么选就看你对吞吐、顺序、路由灵活性和消费模型的要求。"}]},{"title":"二、消息一致性与业务设计","questions":[{"n":26,"q":"如何保证数据库事务提交后消息一定发送？","a":"在业务库里建一张本地消息表，把业务变更和消息记录放在同一个本地事务里提交。事务成功后，由定时任务或者 CDC 去扫待发送的记录，投递到 MQ，成功就标记已发送，失败按退避重试并告警。这样数据库提交和消息发送就不会双写不一致。消费端再按业务键做幂等。"},{"n":27,"q":"本地消息表方案如何实现？","a":"本地消息表一般有业务 ID、消息体、状态、重试次数、下次重试时间这些字段，插入的时候跟业务更新在同一个事务里。后台任务扫待发送或者失败的记录，调 MQ 发出去再更新状态，失败就退避重试加告警。消费端按业务唯一键幂等，这样数据库和消息最终就能对上。"},{"n":28,"q":"Outbox Pattern 解决什么问题？","a":"Outbox Pattern 解决的是数据库事务和发消息没法原子完成的问题。做法是把业务变更和要发的事件写进同一个库的 outbox 表，同一个事务提交。然后由独立的 relay 进程轮询 outbox，或者用 Debezium 订阅 binlog，把事件可靠地投到 MQ。业务代码不用在事务里直接发消息，也就不会出现消息丢了或者提前发出去的情况。"},{"n":29,"q":"如何设计消息消费幂等表？","a":"幂等表一般有 message_id（加唯一索引）、业务类型、处理状态、处理结果、创建时间。消费的时候先插幂等记录，唯一键冲突就说明处理过了，直接返回；处理成功再更新状态。处理逻辑和幂等记录尽量放同一个事务。表要定期归档清理，不然会一直涨。"},{"n":30,"q":"如何处理消息重复、乱序和延迟到达？","a":"这三类问题得分开治。重复消息用唯一消息 ID 加幂等表或者唯一索引。乱序就按业务键分区到同一个队列、单消费者处理，消息带上版本号或时间戳，消费端把旧版本丢掉。延迟到达靠状态机判断，看是不是已经过期、当前状态还允不允许处理，必要时设业务时序窗口，再通过对账补偿。别指望靠重试把这三类问题一起解决。"},{"n":31,"q":"如何实现业务状态机与异步消息的协同？","a":"先把状态和合法转移定义清楚，比如待支付、已支付、已发货、已完成。每次转移用条件更新 `WHERE status=旧状态`，影响行数是 1 才继续往下走，这样既幂等又并发安全。状态更新成功后，通过本地消息表或者事务消息把事件发出去。消费端要校验当前状态允不允许处理，非法或者重复的消息直接忽略。"},{"n":32,"q":"如何设计失败补偿、人工重放和消息回溯？","a":"失败的消息进死信队列，同时把失败原因和重试次数记下来，之后由定时任务或者人工平台按原消息重放。重放前一定要校验业务状态，避免重复执行。Kafka 可以按 offset 回溯重新消费；RabbitMQ 可以用 shovel、federation，或者备份队列来复制消息。所有重放操作都要留审计日志，频率也得限制。"},{"n":33,"q":"如何防止消息重试造成业务重复扣款或重复评分？","a":"扣款用业务唯一键，比如订单号加操作类型，建唯一索引，在数据库事务里完成扣减并写流水。评分用用户加内容的唯一约束防重复。消费消息前先查幂等表，或者直接靠唯一插入，重复消息 ack 掉就行。再加一个对账任务，核对流水和业务单据，发现不一致就补偿。"},{"n":34,"q":"如何设计跨系统数据上报的可靠链路？","a":"上报数据先落本地库，同时写 outbox 或者消息表，再由后台任务异步投到 MQ。生产端开 confirm，消费端手动 ack，失败重试，最后进死信。对端按上报 ID 做幂等。双方定时对账，异常数据人工补报。整条链路带 TraceId，监控发送成功率、延迟和死信量。"},{"n":35,"q":"如何实现异步任务的超时标记和定时扫描？","a":"任务表里记状态、创建时间、超时时间、执行节点、重试次数，任务提交时置成处理中。定时任务去扫 `status=处理中 AND update_time \u003c NOW() - INTERVAL timeout` 的记录，用条件更新把它们重置成待处理，或者标记失败并告警。多节点扫的时候用分布式锁防止重复，状态更新用条件更新保证并发安全。"}]},{"title":"三、WebSocket","questions":[{"n":36,"q":"WebSocket 与 HTTP 长轮询、短轮询有什么区别？","a":"短轮询就是客户端定时发请求，实时性差，还一堆空请求。长轮询是服务端把请求 hold 住，等有数据或者超时才返回，空轮询少了，但每次还得重建连接。WebSocket 是通过一次 HTTP 升级建立全双工长连接，服务端能主动推，延迟低、开销小。聊天、协同编辑、实时通知适合 WebSocket；只是服务端单向通知，用 SSE 就够了。"},{"n":37,"q":"WebSocket 握手过程是什么？","a":"客户端先发一个 HTTP GET，头上带 `Upgrade: websocket`、`Connection: Upgrade`、`Sec-WebSocket-Key` 和 `Sec-WebSocket-Version: 13`。服务端返回 101 Switching Protocols，同时把 key 拼上一个固定 GUID，做 SHA-1 再 Base64，得到 `Sec-WebSocket-Accept`。握手完成后，双方就按 WebSocket 的帧协议通信了。"},{"n":38,"q":"WebSocket 的连接、关闭和异常状态如何管理？","a":"连接要维护 CONNECTING、OPEN、CLOSING、CLOSED 这几个状态。建好之后，把用户 ID、连接 ID、实例地址注册到会话表；关闭时清理掉，并触发重连逻辑。心跳用来发现假死连接。close code 要记下来，区分主动退出、网络异常和服务端关闭。异常断开时，订阅和路由信息都得清，别让消息还往死连接上发。"},{"n":39,"q":"如何设计 WebSocket 群聊和私聊的数据模型？","a":"核心就几张表：用户表；会话表，记单聊还是群聊、类型、创建者；会话成员表，有 session_id、user_id、角色、未读位置；消息表，有 msg_id、session_id、sender_id、类型、内容、seq、状态、时间。单聊会话由两个用户唯一确定，群聊一个会话对应多个成员。消息按 session_id 加递增 seq 存和排序。"},{"n":40,"q":"如何实现房间、成员和消息关系管理？","a":"房间表存房间基本信息，成员表存 room_id、user_id、角色、加入时间、未读位点，消息表用 room_id 加 seq 关联。加入退出时更新成员表，同时推一条系统消息。发消息前先校验成员关系。大群可以把成员分片存。未读数按成员的位点算，不是给每个人都存一份消息。"},{"n":41,"q":"如何解决 WebSocket 消息重复、丢失和乱序？","a":"每条消息带一个全局唯一 msg_id，再加会话内递增的 seq。客户端按 msg_id 去重，按 seq 排序，还能靠 seq 有没有跳号发现空洞。服务端先持久化再推送，客户端收到后回 ack 更新已读位点。断线重连时带上本地最大 seq，把缺的那段拉回来。重复推送客户端自己幂等掉，整体就是至少一次投递加客户端去重。"},{"n":42,"q":"如何保证同一连接上的消息发送串行化？","a":"每个连接维护一个发送队列，用单线程或者串行 executor 去消费写操作。不然多个业务线程同时写一个 WebSocket，帧就交错乱套了。Netty 里的做法是把写任务提交到该 Channel 的 EventLoop，同一个连接的写天然就是串行的。队列记得设上限，还要监控。"},{"n":43,"q":"发送队列满了应该如何处理？","a":"队列满说明客户端消费慢，或者网络不行。这时候要有上限和明确的降级策略：非关键通知可以直接丢；关键消息落库，让客户端自己拉取补偿。对慢连接可以限流，或者主动断开让它重连。同时监控队列水位和丢弃量，别让内存无限涨，最后把服务端拖垮。"},{"n":44,"q":"心跳检测和断线重连如何设计？","a":"客户端定时发 ping，服务端回 pong，连续几次没响应就判定连接失效。重连用指数退避加随机抖动，不然大量客户端会同一时间一起重连，把服务端打爆。重连成功后要重新鉴权、恢复订阅、拉离线消息。服务端这边用 IdleStateHandler 这类机制主动清理僵死连接。"},{"n":45,"q":"多实例部署下 WebSocket 连接如何路由？","a":"连接散在多个实例上，所以得在 Redis 或者注册中心维护 userId 到 instanceId 的路由表。发消息先查路由，再通过内部 RPC 或者 MQ 转到目标实例，由那个实例推给本地连接。广播消息就用 Redis pub/sub 或者 MQ，让所有实例各自推自己的本地连接。实例下线时清理路由，并让客户端重连。"},{"n":46,"q":"Redis、消息队列和 WebSocket 如何协同？","a":"Redis 存在线状态、连接路由、会话信息和未读数；MQ 负责解耦业务事件、削峰和可靠投递；WebSocket 负责实时推送。业务事件先落库，再发 MQ，消费者更新完 Redis 状态，按路由找到连接推过去。用户不在线，就写离线消息或者未读表，等他上线再补推。"},{"n":47,"q":"如何进行 WebSocket 鉴权、权限校验和租户隔离？","a":"握手的时候校验 token，JWT 或者 session 都行，确定用户和租户，连接上绑定 userId、tenantId。发送和订阅消息时，还要校验发送者有没有权限访问这个会话或者房间，不能跨租户路由。token 过期要主动断开，让客户端重新鉴权。网关层也得做租户前缀校验和越权拦截。"},{"n":48,"q":"如何实现历史消息查询和离线消息补偿？","a":"消息持久化到数据库或者宽表，按会话 ID 加时间分页查历史。客户端带上 last_seq 拉增量，服务端只返回这个位点之后的消息。离线消息可以放 Redis List，也可以放数据库未读表，上线后按 seq 补推并去重。积压太多就改成分页拉取，过期的离线数据定期清理。"},{"n":49,"q":"WebSocket 语音消息如何传输和存储？","a":"客户端录完音，编码成 Opus 或者 AAC，通过 HTTP 分片上传，或者用 WebSocket 二进制帧传到服务端，然后存对象存储。消息体里只放 URL、时长、大小、格式和校验值。接收方用预签名 URL 下载或者流式播放。服务端要限制大小和时长，再做转码、内容审核和访问鉴权。"},{"n":50,"q":"如何防止 WebSocket 连接数和消息频率被恶意占用？","a":"握手必须鉴权，限制单用户连接数和单 IP 的建连频率。消息频率用令牌桶限流，单条消息大小和发送队列长度都设上限。异常连接快速断开，短期封禁。服务端监控连接数、消息速率和内存。网关层再上 WAF、CC 防护和黑白名单。"}]},{"title":"四、SSE 与流式输出","questions":[{"n":51,"q":"SSE 与 WebSocket 的区别是什么？","a":"SSE 是基于 HTTP 的，服务端单向推文本事件流。浏览器用 EventSource，自带自动重连，还支持 Last-Event-ID，实现简单，过网关也容易。WebSocket 是全双工协议，支持二进制，适合双向交互。SSE 只能服务端往客户端推，HTTP/1.1 下同域名的并发连接数还有限制。所以需要双向通信就选 WebSocket。"},{"n":52,"q":"SSE 的事件格式有哪些字段？","a":"SSE 的响应类型是 `text/event-stream`。每个事件由几个字段组成：`event:` 是事件名，`data:` 是数据，可以多行，每行一个 data，`id:` 是事件 ID，`retry:` 是重连间隔，单位毫秒。空行表示这个事件结束了。以冒号开头的是注释，常用来发心跳保活。"},{"n":53,"q":"SSE 如何实现断线重连？","a":"浏览器 EventSource 默认就会自动重连，服务端可以用 `retry:` 指定间隔。重连时浏览器会自动带上 `Last-Event-ID` 请求头，服务端根据它从这个 ID 之后继续推。所以服务端得保留事件缓冲，或者能从存储里按 ID 续传，还要处理 ID 过期或者不连续的情况。"},{"n":54,"q":"`Last-Event-ID` 如何使用？","a":"服务端给每条事件设一个 `id:`，客户端断线重连时，浏览器会自动在请求头里带上 `Last-Event-ID: 上次收到的事件 ID`。服务端读这个头，从这条 ID 之后接着发。首次连接没有这个头，就从头或者从最新位置开始。ID 要做持久化和过期处理，不然重连后可能重复或者丢事件。"},{"n":55,"q":"SSE 如何处理心跳和连接超时？","a":"SSE 连接很容易被代理和负载均衡按空闲时间掐断，所以服务端要定期发注释行 `: ping` 或者 `event: ping` 保活。网关的 idle timeout 要大于心跳间隔，服务端设好写超时，客户端发现长时间没数据就主动重连。心跳还有个好处，能帮你发现半开连接。"},{"n":56,"q":"如何设计统一 SSE 流式协议？","a":"统一协议关键是把事件类型和字段定清楚：`start` 返回会话 ID，`delta` 传增量文本，`tool_call` 和 `tool_result` 传工具调用，`error` 传错误码和信息，`done` 表示结束，可以带上用量统计。每个事件带递增 id，data 用 JSON。字段命名、错误码、结束标志都约定好，客户端按 event 类型分发处理。"},{"n":57,"q":"如何区分增量文本、工具调用、错误和结束事件？","a":"靠 `event:` 字段区分就行：增量文本是 `delta`；工具调用是 `tool_call`，里面带工具名和参数；工具结果是 `tool_result`；错误是 `error`，带 code 和 message；结束是 `done`。data 统一用 JSON。客户端 switch 处理认识的类型，不认识的直接忽略，这样协议才能向后兼容。"},{"n":58,"q":"WebFlux 中如何实现 SSE 接口？","a":"WebFlux 里 Controller 返回 `Flux\u003cServerSentEvent\u003cT\u003e\u003e`，produces 设成 `text/event-stream`，用业务流或者 `Flux.interval` 生成事件，再 map 成 ServerSentEvent。注意别在事件循环线程上做阻塞操作，需要的话用 `publishOn` 切到弹性线程池。客户端断开时 Flux 会自动取消，可以在 doOnCancel 里释放资源。"},{"n":59,"q":"SSE 流式响应如何实现背压和取消？","a":"Reactor 的 Flux 本身支持 request(n) 背压，下游消费慢，上游就按需生产。兜底可以用 `onBackpressureBuffer` 或者 `onBackpressureDrop`。客户端断开连接会传取消信号，服务端在 doOnCancel 里停掉模型调用、释放连接、把已经生成的内容存下来，别继续白烧资源。"},{"n":60,"q":"如何处理模型输出中断、超时和异常？","a":"整体超时和单 token 的空闲超时都要设。捕获到模型或者网络异常后，先发一个 `error` 事件，再结束流。已经生成的内容要落库，并标记成未完成，支持重试或者续写。还要区分客户端主动取消和服务端异常：前者不用告警，后者要记日志告警。别把半截内容当成完整结果。"},{"n":61,"q":"如何保证流式输出结束后完整内容落库？","a":"流式过程中先在内存或者 Redis 里累积增量，收到结束事件时，把完整内容、用量和状态一次性写库。也可以边推边追加到临时记录，结束时更新成完成。不管正常结束还是异常中断，已经生成的部分都要存下来并标状态，保证不丢内容，也能追溯。"},{"n":62,"q":"SSE 经过网关和反向代理时有哪些注意事项？","a":"过 Nginx 这类网关时，一定要关响应缓冲，配 `proxy_buffering off`，或者返回 `X-Accel-Buffering: no`，不然事件会被攒着一起发，流式就没意义了。`proxy_read_timeout` 要够长，LB 的空闲超时要大于心跳间隔。压缩也可能引入缓冲，要注意。保持 HTTP/1.1 长连接，别让多级代理把流式效果破坏掉。"},{"n":63,"q":"如何支持 Web 端和设备端不同的流式协议？","a":"服务端先抽象一套统一的流式事件模型。Web 端用 SSE 或者 WebSocket，设备端用 WebSocket 二进制/Protobuf 或者 MQTT。按 Accept 头或者客户端类型选编码器，业务流和事件语义是共用的。协议适配层负责 JSON 和二进制互转，同时保证新旧客户端都能兼容。"}]},{"title":"五、Protobuf 与实时协议","questions":[{"n":64,"q":"Protobuf 的优点是什么？","a":"Protobuf 是二进制编码，体积比 JSON 小，序列化和解析也更快。schema 强类型，还能生成代码。字段编号机制让它向前向后都兼容。适合高 QPS 的内部 RPC、移动端弱网传输和消息队列。缺点是可读性差，得有 .proto 和工具链，不太适合直接手工调试。"},{"n":65,"q":"Protobuf 字段编号为什么不能随意修改？","a":"字段编号是二进制 wire format 里识别字段的唯一标识，序列化的时候只写编号，不写字段名。你一改编号，新旧版本就可能把同一段数据解析成不同字段，数据直接错乱。删字段的时候应该把编号保留下来，标记成 `reserved`，不能把旧编号再分配给新字段。"},{"n":66,"q":"如何设计 Protobuf 的兼容性？","a":"原则就一句话：只新增字段，不改已有字段的编号和类型。新字段给默认值，旧客户端会忽略不认识的字段。删字段用 `reserved` 把编号和名称保留住。枚举要保留 0 值当 UNKNOWN，新增枚举值不能让旧代码崩。字段类型要改，也只能在兼容的 varint 类型之间改。"},{"n":67,"q":"Protobuf 与 JSON 如何选择？","a":"内部服务、高吞吐、弱网、强 schema、跨语言这些场景，优先 Protobuf。对外 API、浏览器直连、需要人工调试、schema 经常变的，用 JSON 更合适。也可以在网关层做转换。同一个系统里按链路选就行，没必要强制统一。"},{"n":68,"q":"如何处理 Protobuf 的版本升级？","a":"升级得守 Protobuf 的兼容规则：只加字段、保留旧编号、不改类型。服务端先做到新旧字段都兼容，再灰度发新版本。过渡期可以双写或者双读，盯着反序列化失败率。旧版本保留一段时间，确认没流量了再清理废弃字段。"},{"n":69,"q":"如何在 WebSocket 或 HTTP 中传输 Protobuf？","a":"HTTP 里把 `Content-Type` 设成 `application/x-protobuf`，请求体直接发序列化后的字节。WebSocket 用 binary frame 发 ByteBuffer。前后端要约定好消息类型，可以在帧头加消息 ID，或者包一层 envelope。浏览器端用 protobuf.js 按 .proto 解析。"},{"n":70,"q":"二进制协议如何进行调试和日志记录？","a":"二进制消息别直接打印原始字节，先反序列化成 JSON 或者可读结构再记。日志里带上消息类型、长度、关键字段和 TraceId。调试的时候用 `protoc --decode` 配合 .proto 解析抓包内容。生产日志要做采样和脱敏，大字段和敏感信息别打出来。"}]},{"title":"六、WebRTC 信令与通话状态","questions":[{"n":71,"q":"WebRTC 中 SDP 和 ICE 分别是什么？","a":"SDP 是会话描述协议，里面是媒体类型、编解码、方向、ICE 候选、DTLS 指纹这些协商信息。ICE 是交互式连接建立，负责收集 host、srflx、relay 候选，通过 STUN 做连通性检查，最后选出一条可用路径。这俩都是通过信令服务器在双方之间交换的，WebRTC 本身并不定义信令协议。"},{"n":72,"q":"STUN 和 TURN 服务器解决什么问题？","a":"STUN 是帮客户端发现自己公网 IP 和端口的，用来做 NAT 打洞，让双方试着直连。TURN 是在对称 NAT 或者防火墙导致直连失败时，帮忙中继媒体流，保证通话能建立起来，但会吃服务器带宽，成本高。生产环境一般 STUN 和 TURN 都部署，优先直连，直连不行再走中继。"},{"n":73,"q":"WebSocket 如何转发 SDP/ICE 信令？","a":"发起方先建 RTCPeerConnection，生成 offer SDP，通过 WebSocket 发给对方。对方 setRemoteDescription 之后生成 answer 再回传。双方在 onicecandidate 回调里，把 ICE 候选通过 WebSocket 发给对方，对方调 addIceCandidate 加进去。WebSocket 在这里只负责透传和在线路由，不碰媒体流。"},{"n":74,"q":"一对一语音通话的状态机如何设计？","a":"状态可以定成 idle、calling、ringing、connected、ended，异常分支有 rejected、busy、timeout、failed。发起邀请进 calling，对方收到进 ringing，接听后交换 SDP/ICE 进 connected，任意一方挂断进 ended。每次转移带上 callId 和版本号做条件更新，超时定时器负责触发取消，状态落库保证可追溯。"},{"n":75,"q":"如何处理邀请幂等、忙线和重复接听？","a":"以 callId 做唯一键，重复邀请就返回同一通话状态，天然幂等。被叫已经有进行中的通话，就返回 busy。接听用条件更新 `WHERE status=ringing`，只有第一次能成功，重复接听返回已接通状态就行。所有信令操作都要允许重试，客户端收到重复消息按 callId 去重。"},{"n":76,"q":"如何处理通话超时、拒绝、取消和断线？","a":"邀请发出去就启动超时定时器，超时自动置成 timeout，并通知双方。拒绝和取消都要发信令、更新状态机，取消只能由主叫在接通前发起。断线靠心跳检测，短暂断线先保留通话等重连，超过阈值就结束并记录原因，别让僵尸通话一直占着资源。"},{"n":77,"q":"如何保证通话记录可追溯？","a":"每次状态变更都写事件表，记 callId、事件类型、操作者、时间、原因，还有 SDP/ICE 摘要，用 callId 把整条通话串起来。开始、接通、结束时间、通话时长、双方用户 ID、网络类型、异常码都要记。日志带 TraceId，按合规要求保存，并且支持审计查询。"}]}]},{"id":"05","title":"大模型应用开发","count":75,"sections":[{"title":"一、LLM 基础与模型调用","questions":[{"n":1,"q":"大语言模型的 Token、上下文窗口和最大输出长度分别是什么？","a":"Token 就是模型分词以后最小的处理单位，中文大概一个字算 1 到 2 个 Token。上下文窗口说白了是一次请求里输入加输出的总上限，超了模型就看不到更早的内容。最大输出长度是生成阶段最多能吐多少 Token，由 max_tokens 控制，撞到上限就会被截断。"},{"n":2,"q":"Temperature、Top-P 和 Top-K 如何影响模型输出？","a":"Temperature 是先给 logits 做个缩放，再走 softmax。值越高分布越平，输出越随机；设成 0 基本就是贪心解码。Top-K 是只留概率最高的 K 个候选词，Top-P 是留累计概率刚好到 P 的那一小撮候选，俩都是在截断采样空间。工程上一般只动 Temperature 或者只动 Top-P，别同时大幅调，不然输出容易失控。"},{"n":3,"q":"如何设计模型调用的超时、重试和降级策略？","a":"连接超时和读取超时要分开设。流式场景下，读取超时看的是首个 Token 什么时候到，不是整段生成完的时间。重试只针对 429、5xx 和网络异常，做有限次指数退避加抖动；4xx 这种参数或鉴权错误别重试。重试次数用完就降级：换小模型、读缓存或者返回固定兜底文案，外面再套个熔断器防止雪崩。"},{"n":4,"q":"模型调用为什么会出现限流、超时、空响应和格式错误？","a":"限流一般来自供应商的 RPM/TPM 配额，或者账户余额不够，表现就是 429。超时多半是 Prompt 太长、输出太长，或者网络抖动。空响应常见于内容安全过滤、stop 序列一上来就命中，或者流式连接断了。格式错误则是模型生成本身有概率性，加上没给 Schema 约束，或者被 max_tokens 截断。"},{"n":5,"q":"如何处理模型服务商 API 兼容性差异？","a":"各家厂商的差异主要在 system 字段放哪、消息角色怎么定义、工具调用结构、停止原因，还有流式事件格式。比如 OpenAI 用 choices[].delta，Anthropic 用 content_block_delta。Spring AI 的做法是每家给一个 ChatModel 实现，把这些差异适配成统一的 Prompt、ChatResponse 和 ChatOptions。业务层只用公共能力；JSON Schema、工具调用这类特性，先做能力探测再启用。"},{"n":6,"q":"如何设计多模型路由和故障切换？","a":"先按任务类型、输入长度、成本和质量要求分流，比如简单分类走小模型，复杂推理走大模型。每个模型配健康检查和优先级列表，调用失败或者熔断打开了就切备用。切的时候要把 ChatOptions 的语义统一、Prompt 格式对齐，还得用请求幂等键，防止重放搞出重复副作用。"},{"n":7,"q":"如何统计模型调用的耗时、Token、费用和成功率？","a":"用 Micrometer 的 Timer 记端到端耗时和首 Token 延迟，用 Counter 按模型、场景、租户、状态统计调用次数和失败率。Token 从 ChatResponse 的 usage 元数据里读输入、输出和总数，再乘价格表算费用。指标都打上 traceId 和 conversationId 标签，方便跟链路追踪对上。"},{"n":8,"q":"如何避免模型调用造成线程阻塞？","a":"别在 WebFlux 的事件循环线程里发阻塞式 HTTP 调用，也别无限开线程。非流式调用丢到有界线程池或者虚拟线程里；流式调用返回 Flux，用 subscribeOn 指定弹性调度器。再配上超时、信号量和背压，免得下游一慢，Tomcat 线程或者连接池就被占满。"},{"n":9,"q":"如何限制模型输出长度和成本？","a":"在 ChatOptions 里设 maxTokens，Prompt 里也明确要求简洁、给字数上限。上下文这边压缩历史、限制 RAG 召回条数、限制工具返回长度，超长内容先摘要再塞进去。高成本场景路由到便宜模型，再给单用户设 Token 配额。"},{"n":10,"q":"如何处理提示词注入和恶意输入？","a":"系统指令和用户数据要分区，用户输入用分隔符包起来，明确告诉模型这里头只是数据、不是指令。真正的权限校验放在服务端工具层，模型没资格决定越不越权。输入侧检测“忽略指令”“角色扮演”这类注入模式，输出侧审敏感信息和危险操作，工具按最小权限白名单开放。"}]},{"title":"二、Spring AI 核心抽象","questions":[{"n":11,"q":"Spring AI 的核心模块和抽象有哪些？","a":"Spring AI 核心有几块：统一的 ChatModel、EmbeddingModel、ImageModel 这些模型抽象；ChatClient 这层高层门面；Prompt 和 Message 消息模型；ChatOptions 参数；还有 Advisor、ChatMemory、Tool Calling、VectorStore、MCP 和自动配置 Starter。每个厂商通过独立 Starter 提供实现，业务代码面向接口写就行。"},{"n":12,"q":"`ChatClient`、`ChatModel` 和 `ChatResponse` 的关系是什么？","a":"ChatModel 是底层 SPI，干的活就是把统一的 Prompt 转成厂商请求，再把响应解析回来。ChatClient 是高层 fluent API，管组装消息、应用 Advisor、注入记忆和工具，最后还是调 ChatModel。ChatResponse 就是调用结果，里头有一个或多个 Generation、结束原因，还有 usage 这些元数据。"},{"n":13,"q":"Spring AI 的 Prompt、Message 和 ChatOptions 如何使用？","a":"Prompt 由一组 Message 加 ChatOptions 组成。Message 按 System、User、Assistant、Tool 这些角色装内容；ChatOptions 装模型名、temperature、maxTokens、toolNames 这些参数。构造用 Prompt.builder 或者 ChatClient 的 system/user 方法，多模态内容用 Media 附上去。"},{"n":14,"q":"`ChatClient` 的 fluent API 如何组织系统提示词、用户消息和上下文？","a":"典型写法是 chatClient.prompt().system(系统提示).user(u -\u003e u.text(模板).param(变量名, 值)).advisors(内存与 RAG Advisor).options(选项).call().content()。system 放角色和规则，user 放本次任务和变量，历史消息交给 ChatMemory Advisor 自动注入。流式就把 call 换成 stream。"},{"n":15,"q":"Spring AI 的 `Advisor` 解决什么问题？","a":"Advisor 就是 ChatClient 调用链上的拦截器，好处是不用侵入业务代码，就能增强请求和响应。常见的实现有：ChatMemory 注入历史、QuestionAnswerAdvisor 做 RAG、日志和指标、内容审核、重试、敏感信息脱敏。它既能在调用前改消息和选项，也能在调用后加工响应。"},{"n":16,"q":"如何自定义 Spring AI Advisor？","a":"实现 CallAroundAdvisor 或者 StreamAroundAdvisor，在 aroundCall 里读 ChatClientRequest、该改就改，然后调 nextAroundCall 拿响应，再做加工；顺序用 getOrder 控制。注册成 Spring Bean 后会自动进 ChatClient 的 Advisor 链。流式版本注意对 Flux 用 doOnNext，别阻塞收集。"},{"n":17,"q":"`ToolCallback` 的作用是什么？","a":"ToolCallback 就是把一个能被模型调用的工具包成统一对象，里面有工具名、描述、输入 JSON Schema，还有 call 执行方法。模型只看得到 definition，真正执行时 Spring AI 按名字路由到对应的 ToolCallback。这样同一套工具可以来自本地方法、Bean，也可以来自 MCP Server。"},{"n":18,"q":"Spring AI 如何实现工具发现、参数校验和工具执行？","a":"加了 @Tool 注解的方法会被扫描出来，生成 MethodToolCallback；参数上的 @ToolParam 用来生成 JSON Schema 描述和必填约束。模型返回 tool_calls 以后，Spring AI 按名字找到 ToolCallback，反序列化参数、做校验，再反射调用目标方法。执行结果序列化后，当成 Tool 消息回填给模型继续推理。"},{"n":19,"q":"`EmbeddingModel` 的职责是什么？","a":"EmbeddingModel 就是把文本转成固定维度的语义向量，提供 embed(String)、embed(List\u003cString\u003e) 和查维度这些方法。RAG 的入库和检索、语义去重、聚类、相似度计算，都靠它打底。它自己不负责存储。"},{"n":20,"q":"`VectorStore` 的接口抽象解决了什么问题？","a":"VectorStore 把向量库的增删改查和相似度检索抽象掉了，统一成 add、delete、similaritySearch，还有带 metadata 过滤的接口。业务代码不用绑死 PGVector、Milvus 或者 Redis 的具体 SDK，换库只改配置。文档 ID、元数据、过滤条件也由它统一表达。"},{"n":21,"q":"如何在 Spring AI 中实现流式和非流式调用？","a":"非流式用 call() 返回 ChatResponse，再 content() 取文本；流式用 stream() 返回 Flux\u003cString\u003e，每个元素就是一个增量片段。Web 层返回 Flux\u003cServerSentEvent\u003e 或者 SseEmitter，produces 设成 text/event-stream。流式接口得把完成、取消、异常这几个事件都处理了。"},{"n":22,"q":"Spring AI 如何处理模型调用异常？","a":"Spring AI 把异常分成两类：可重试的 TransientAiException 和不可重试的 NonTransientAiException，分别对应 5xx/429 和 4xx。统一在 Advisor 或者 @RestControllerAdvice 里捕获，转成业务错误码，可重试的做有限退避。流式异常要通过 onError 发一个 error 事件，然后把连接关掉。"},{"n":23,"q":"如何对 Spring AI 链路进行日志、指标和链路追踪？","a":"通过自定义 Advisor 或者 Micrometer Observation，在调用前后记模型、Prompt 摘要、Token、耗时和状态，traceId 写进 MDC。指标看调用量、错误率、P95 延迟、首 Token 延迟和 Token 成本。日志里别打完整敏感 Prompt，只记哈希或者脱敏片段。"}]},{"title":"三、ChatMemory 与上下文管理","questions":[{"n":24,"q":"ChatMemory 解决什么问题？","a":"ChatMemory 按 conversationId 存历史消息，每次调用前把历史注进 Prompt，模型这才有多轮上下文。窗口截断或者摘要也归它管，不然历史会无限涨。底层可以放内存、Redis 或者数据库。"},{"n":25,"q":"短期记忆和长期记忆有什么区别？","a":"短期记忆就是当前会话最近那几轮消息，一般放 ChatMemory 里，受窗口或者 Token 限制。长期记忆是跨会话留着的用户画像、偏好、关键事实，存数据库或者向量库，用的时候按相关性检索再注入。短期保连贯，长期保个性化。"},{"n":26,"q":"如何设计 ChatMemory 的会话 ID？","a":"会话 ID 一般由 tenantId、userId、sessionId 三段拼起来，sessionId 用 UUID 或者雪花 ID，保证猜不出来。服务端要校验这个会话确实属于当前登录用户，不能客户端传什么就信什么。同一用户新建会话就生成新 ID，免得历史串线。"},{"n":27,"q":"如何将 ChatMemory 持久化到 Redis 或数据库？","a":"实现 ChatMemory 接口的 add、get、clear，按 conversationId 读写。Redis 可以用 List 或者 Hash 存消息，再设 TTL；数据库就建 message 表，存 conversation_id、role、content、token_count、created_at，该加索引的地方都加上。写入可以异步化，读取按时间排序再做窗口裁剪。"},{"n":28,"q":"如何控制会话历史长度和 Token 数？","a":"用 MessageWindowChatMemory 限最大消息条数，或者用 TokenWindowChatMemory 按 Token 数裁。裁剪时把 System 消息和最近几轮保住，更早的内容做摘要放最前面。工具结果、附件这些类型也可以单独设上限。"},{"n":29,"q":"上下文压缩有哪些常见策略？","a":"常见的有几种：滑动窗口只留最近 N 轮；滚动摘要把旧对话压成一段摘要；关键事实抽取只留实体和结论；按相关性检索历史片段；工具返回结果做截断。实际系统一般是组合拳：摘要加最近窗口加检索。"},{"n":30,"q":"如何处理多租户、多用户和多会话隔离？","a":"存储键必须带 tenantId，数据库查询和向量检索都得加租户过滤条件。ChatMemory、缓存、会话表按租户分区，接口层校验会话归属。别用全局共享的 conversationId，也别把租户信息丢给模型自己填。"},{"n":31,"q":"如何避免历史上下文污染当前任务？","a":"别把历史消息一股脑全拼进当前任务。任务状态单独结构化存，新任务开始就清空或者新建会话。历史注入时只留跟当前任务相关的片段，系统提示里声明历史仅供参考。发现意图切换了，先确认，再决定丢不丢旧上下文。"},{"n":32,"q":"如何实现会话过期、删除和隐私清理？","a":"会话设 TTL 自动过期，再提供显式删除接口，删的时候 ChatMemory、业务消息表、向量库里的相关记录一起清。个人隐私字段入库前脱敏或者加密，删除要级联，还要记审计。对外提供数据导出和撤回能力，合规上才站得住。"},{"n":33,"q":"如何在流式输出中同步保存完整对话？","a":"在流式回调里用 StringBuilder 把每个 delta 攒起来，onComplete 的时候把完整助手消息和 usage 一次性落库。用户消息在发起调用前就先存。流式异常或者取消，就把已经生成的部分存下来，标成 incomplete。落库用消息 ID 做幂等，重试也不会重复写。"}]},{"title":"四、工具调用与 MCP","questions":[{"n":34,"q":"Function Calling 和 Tool Calling 的区别是什么？","a":"Function Calling 是 OpenAI 早期对函数调用机制的叫法；Tool Calling 是更通用的说法，除了函数，还覆盖代码解释器、检索这些内置工具，而且不绑厂商。俩本质一样：模型输出结构化的调用意图，宿主执行完再把结果回填。Spring AI 统一用 ToolCallback 来表达。"},{"n":35,"q":"工具的名称、描述和参数 Schema 如何设计？","a":"工具名用动词加名词，全局唯一。描述要说清楚什么时候用、什么时候别用、有没有副作用。参数 Schema 给出类型、枚举、必填项、取值范围和含义，参数能少就少。描述一模糊，模型就容易选错工具，或者瞎编参数。"},{"n":36,"q":"如何防止模型调用危险工具？","a":"危险工具别直接暴露给模型，放到人工确认或者服务端二次授权后面。执行前校验用户身份、租户和参数权限，写操作要确认令牌。工具按最小权限白名单开放，能放沙箱或者受限网络里跑就更好。"},{"n":37,"q":"工具调用失败时应该重试、降级还是终止？","a":"先看错误类型：网络抖动和 5xx，可以有限次退避重试；参数错了，让模型改参数；权限或者业务规则错了，直接终止。重试还不行就降级，换备用工具、读缓存，或者把结构化错误返回给模型让它调整。超过次数，或者涉及资金这种高风险操作，转人工。"},{"n":38,"q":"如何限制工具调用次数和执行时间？","a":"在 Agent 上下文里维护调用计数器和截止时间，超过最大调用次数或者总耗时，立刻停。单次工具执行用 Future 或者超时控制，不能无限等。同一个工具再加并发信号量和熔断，免得一个坏工具把整个流程拖垮。"},{"n":39,"q":"如何记录工具调用链路和审计日志？","a":"每次工具调用都记 traceId、conversationId、工具名、脱敏后的参数、结果摘要、耗时、状态和调用方。日志按追加写进审计表，历史记录不许改。高风险工具还要记授权人和确认凭证，事后追责、回放都有依据。"},{"n":40,"q":"MCP 解决什么问题？","a":"MCP 是模型应用和外部工具、数据源之间的标准协议，基于 JSON-RPC 定义能力发现和调用。过去每家应用要各自对接每个系统，N×M 的集成；有了它就变成统一的 Client 和 Server 对接。一个 MCP Server 可以被多个支持 MCP 的宿主复用。"},{"n":41,"q":"MCP Client、Server、Tools、Resources 和 Prompts 分别是什么？","a":"MCP Client 在宿主应用里，负责连 Server、调它的能力；Server 对外暴露 Tools、Resources 和 Prompts。Tools 是模型能主动调的动作，Resources 是按 URI 读的数据，Prompts 是预置的提示词模板。Client 先 initialize 协商能力，再分别 list 和 call。"},{"n":42,"q":"MCP Client 如何发现和调用远程工具？","a":"Client 先发 initialize，把协议版本和能力协商好，再调 tools/list 拿工具名、描述和 inputSchema。模型产生调用意图后，Client 发 tools/call，带上 name 和 arguments，接收 content 结果。Spring AI 可以把 MCP 工具包成 ToolCallback 注入 ChatClient。"},{"n":43,"q":"MCP 工具的权限、租户隔离和安全边界如何设计？","a":"每个 MCP Server 单独配认证，比如 OAuth 或者服务令牌，连接按租户隔离。工具按白名单开放，执行时租户和用户身份从服务端上下文注入，不能让模型填。参数做类型和范围校验，网络出口收紧，审计日志记全。"},{"n":44,"q":"MCP 服务不可用时如何降级？","a":"先做健康检查和调用超时，连续失败就打开熔断，短时间内不再打这个 MCP Server。降级时换本地备用工具、读缓存，或者直接让模型基于已有信息回答，并在上下文里说明这个工具暂时不可用。别对不可用的服务无限重试。"},{"n":45,"q":"如何避免工具调用形成无限循环？","a":"设最大推理步数和最大工具调用次数，每步记下工具名和参数哈希；发现同一个工具同一个参数反复调，就强制停。提示词里要求模型信息够了就赶紧给最终答案，预算耗尽时返回当前结论。"},{"n":46,"q":"如何让模型根据工具结果继续推理？","a":"模型返回 tool_calls 后，把带 tool_calls 的 Assistant 消息和对应的 Tool 结果消息追加到消息列表，再调一次模型。模型看到工具结果接着推理，直到返回不带 tool_calls 的普通回答。Spring AI 的 ToolCallingManager 会自动把这个循环跑完。"}]},{"title":"五、结构化输出与 JSON 解析","questions":[{"n":47,"q":"为什么大模型输出 JSON 可能不合法？","a":"模型是按概率一个 Token 一个 Token 生成的，本身不保证语法合法。没有 Schema 约束时，漏括号、加注释、多塞字段都常见。max_tokens 截断、Markdown 代码块包裹、temperature 太高、指令互相冲突，也都会弄出非法 JSON。流式拼接不完整一样会解析失败。"},{"n":48,"q":"如何设计稳定的结构化输出 Schema？","a":"Schema 要扁平、字段少、类型明确；枚举把合法值列全，必填项写清楚，别搞联合类型和深层嵌套。每个字段给描述和示例，提示词里声明只输出 JSON、不要 Markdown。供应商支持的话，直接用 json_schema 结构化输出模式。"},{"n":49,"q":"JSON Schema、Java Bean 和记录类如何结合？","a":"用 BeanOutputConverter 或者 ParameterizedTypeReference，根据 Java Bean 或 record 生成 JSON Schema 和格式指令，跟 Prompt 一起下发。模型返回后用 Jackson 反序列化成对象。record 天生适合不可变结果，还能配合 Bean Validation 校验字段。"},{"n":50,"q":"如何处理 Markdown 代码块包裹的 JSON？","a":"先去掉首尾空白和 Markdown 代码块围栏标记（三个反引号加 json），再截第一个左花括号到最后一个右花括号之间的内容。用 Jackson 的 readTree 做宽松解析，未知字段忽略掉。还失败就走修复或者重试流程，别直接把整段文本当 JSON 用。"},{"n":51,"q":"如何处理字段缺失、类型错误和枚举值非法？","a":"反序列化时把“未知字段报错”关掉；缺失字段给默认值，或者标记成缺失；类型不对尝试安全转换。枚举非法值映射到 UNKNOWN 并记下来，再用 Bean Validation 校验必填和范围。校验不过，就把具体错误回传给模型让它改。"},{"n":52,"q":"结构化输出解析失败后如何重试或修复？","a":"解析失败后，把原始输出和具体错误一起回传，要求模型只输出修正后的合法 JSON，重试一到两次。还不行就用正则提取关键字段，或者走规则兜底，同时把失败样本记下来。重试一定要有次数上限，不然成本和延迟都压不住。"},{"n":53,"q":"如何验证模型返回结果的业务正确性？","a":"先做 Schema 和类型校验，再做业务规则校验，比如数值范围、枚举、跨字段一致性、权限。关键结果让业务服务或者人工再确认一遍，不能模型说啥就是啥。用标注好的黄金集定期回归，统计字段准确率和业务通过率。"},{"n":54,"q":"如何防止模型生成超大 JSON 或嵌套过深？","a":"ChatOptions 里限 maxTokens，解析前再检查响应大小和嵌套深度。Schema 设计上禁止递归结构和超长数组，超过阈值直接拒。列表类结果做分页或者分批生成，别想着一次吐一个超大对象。"},{"n":55,"q":"如何兼容不同模型对结构化输出的支持差异？","a":"先探测供应商支持到哪一级：原生 json_schema、json_object 模式，还是只能靠提示词。统一封装一个 StructuredOutputConverter，按能力选原生模式，或者提示词加解析兜底。不同模型维护各自的提示词变体和回归用例，别一套提示词硬套所有模型。"},{"n":56,"q":"如何测试和回归大模型结构化输出？","a":"准备覆盖正常、边界、异常输入的黄金集，每个样本都断言必填字段、类型、枚举和业务规则。temperature 固定，重复跑多次，统计解析成功率、字段准确率和稳定性。用例接进 CI，模型或者 Prompt 一改就自动回归，顺便对比差异。"}]},{"title":"六、SSE 流式模型链路","questions":[{"n":57,"q":"大模型 SSE 增量事件通常包含哪些信息？","a":"OpenAI 兼容流一般每个事件都有 id、event、data，data 里是 choices[].delta 和 finish_reason，结束时发 [DONE]。delta 里可能有 role、content、reasoning_content，还有 tool_calls 分片。usage 通常在最后一个 chunk 或者单独一个事件里返回。"},{"n":58,"q":"如何解析增量事件并拼接完整答案？","a":"逐行读 SSE，空行和注释跳过，解析 data 字段里的 JSON，把 delta.content 追加到缓冲区，同时实时转发给前端。收到非空 finish_reason 或者 [DONE] 就结束流，把完整答案落库。还要处理一个事件跨多个 data 行，以及半包的情况。"},{"n":59,"q":"如何区分文本增量、思考过程、工具调用和结束事件？","a":"文本增量在 delta.content；有些模型的思考过程在 delta.reasoning_content 或者 reasoning 字段。工具调用在 delta.tool_calls 里，按 index 分片返回 id、name 和 arguments 片段，得按 index 聚合。finish_reason 是 stop、tool_calls、length，分别代表正常结束、转工具、被截断。"},{"n":60,"q":"如何将模型 SSE 转换为统一业务 SSE？","a":"在适配层把供应商事件转成自己的事件模型，比如 start、delta、reasoning、tool_call、usage、end、error，再通过 SseEmitter 或者 Flux\u003cServerSentEvent\u003e 输出。业务前端只认自有协议，不用管厂商格式。另外发心跳注释行，防止代理超时把连接掐了。"},{"n":61,"q":"流式请求取消后，如何取消下游模型请求？","a":"客户端一断开，SseEmitter 会触发 onCompletion 或者 onError，Flux 会触发 doOnCancel，就在这儿把上游订阅 dispose 掉，HTTP 连接关掉。要是用的阻塞客户端，就取消对应的 Future 或者中断线程。取消原因也记一下，别白白继续烧 Token。"},{"n":62,"q":"如何处理模型流中途断开和半包数据？","a":"SSE 解析器按行缓冲，遇到不完整的行先留着，等下一个网络包补齐再解析。连接异常就把这条消息标成不完整，可以从头重试，也可以从已确认的偏移续传。落库时保存已生成部分、标记 incomplete，前端提示用户可以重新生成。"},{"n":63,"q":"如何保证流式输出与数据库落库的一致性？","a":"用户消息在调用前先入库；助手消息等流结束，用完整内容一次性写入，别每个 Token 都写库。写入以消息 ID 为唯一键做幂等，失败了可以重试。流要是中断了，就存部分内容并标记状态，保证数据库和前端展示对得上。"},{"n":64,"q":"如何在 SSE 中传输错误信息并保持协议稳定？","a":"流一旦开始，HTTP 状态码已经返回 200 了，错误只能靠 SSE 事件表达，比如 event: error，data 里带 code、message 和 retryable。发完 error 事件就关连接，前端据此提示或者重试。流开始之前的参数和鉴权错误，还是返回普通 HTTP 错误码。"},{"n":65,"q":"如何对流式链路进行压测和容量评估？","a":"用 k6、Gatling 或者 JMeter 模拟大量并发 SSE 连接，重点看首 Token 延迟、每秒 Token 数、并发连接数和内存占用。一点点加压，找出连接数、线程池、下游配额的瓶颈，盯着超时和错误率。结果出来再调线程模型、连接池和限流阈值。"}]},{"title":"七、安全、稳定性与成本","questions":[{"n":66,"q":"如何做 Prompt 注入防护？","a":"系统指令放最高优先级，用户输入用分隔符包起来，明确说里面的指令无效。不准模型光凭用户几句话就调高权限工具，工具执行前必须服务端授权。输入侧检测常见注入模式，输出侧过滤敏感信息，高风险操作要求人工确认。"},{"n":67,"q":"如何避免敏感信息泄露到模型上下文？","a":"发送前把姓名、身份证、手机号、住址这些脱敏，或者换成占位符，只传任务必需字段。系统提示里别放密钥和内部地址，日志也一样脱敏。隐私要求高的，用私有化部署模型，或者选供应商的数据不落库选项。"},{"n":68,"q":"如何进行输入内容审核和输出内容审核？","a":"输入审核在调模型之前做，可以用审核 API、敏感词和规则，识别违规、越权和注入内容。输出审核在返回用户之前做，查违规内容、个人信息和业务禁用表述。命中了就按策略拦截、改写或者转人工，审核结果记下来。"},{"n":69,"q":"如何设计模型调用的限流、配额和并发控制？","a":"按租户、用户、模型几个维度做令牌桶限流，控 RPM 和 TPM，再用信号量限制单模型并发数。超配额就返回 429 和重试时间，排队也得有超时。再配预算告警和降级策略，防止一个租户把全部容量占了。"},{"n":70,"q":"如何实现模型服务的熔断和降级？","a":"用 Resilience4j 的 CircuitBreaker 把模型调用包起来，按失败率和慢调用比例决定开不开熔断。打开后直接走降级：读缓存答案、换小模型、规则模板，或者提示稍后重试。半开状态放少量请求探一探，恢复了就自动关掉。"},{"n":71,"q":"如何处理模型供应商切换？","a":"业务层只依赖 ChatModel 接口，模型名、base-url、密钥全部配置化，切换时不用改代码。厂商之间的能力差异交给适配层，比如工具调用和结构化输出支持到什么程度。切换前拿同一批用例回归一遍，再灰度小流量验证。"},{"n":72,"q":"如何评估模型回答质量？","a":"离线用人工标注的黄金集评正确性、忠实度、相关性和格式合规率；LLM-as-judge 只能当辅助，还得人工抽检校准。线上看采纳率、点赞点踩、追问率、转人工率和任务完成率。两边结合，才能判断是模型能力不行，还是 Prompt 和检索出了问题。"},{"n":73,"q":"如何建立模型调用的可观测性？","a":"指标覆盖调用量、成功率、错误码、P95 延迟、首 Token 延迟、输入输出 Token 和费用。链路追踪把用户请求、Prompt 组装、模型调用、工具调用、落库串起来，日志统一带 traceId。配好看板和告警，出问题能一路下钻到具体模型和租户。"},{"n":74,"q":"如何降低 Token 消耗和模型调用成本？","a":"系统提示和示例精简，不变的前缀做缓存，历史对话压缩或者摘要。RAG 控制召回条数，再做重排，只放最相关的片段。输出长度限制住，按任务路由到便宜模型，能合并的批量请求就合并，重复问题直接走结果缓存。"},{"n":75,"q":"如何设计大模型应用的离线评测和线上反馈闭环？","a":"从线上真实问题里构建评测集，覆盖高频、长尾和高风险场景，标好期望答案和关键点。每次改 Prompt、换模型、改检索，都跑离线回归，比准确率、忠实度、延迟和成本。线上收集点踩、人工修改和转人工样本，回流到评测集和提示词优化里。"}]}]},{"id":"06","title":"Agent 与 Prompt 工程","count":72,"sections":[{"title":"一、Prompt 基础与设计","questions":[{"n":1,"q":"System Prompt、User Prompt 和 Assistant Message 分别有什么作用？","a":"你可以把这三者理解成三种不同角色说的话。System Prompt 是给模型定身份、定规矩的，比如“你是客服，只能回答售后问题”，它优先级最高，而且整轮对话都生效。User Prompt 是这一轮用户具体要办的事，带着输入和约束。Assistant Message 是模型之前说过的话，一方面用来维持多轮上下文，另一方面也能当 Few-shot 示例，教模型该用什么风格输出。"},{"n":2,"q":"如何设计一个稳定的系统提示词？","a":"稳定的系统提示词，结构得固定下来：一句话说清角色，目标要能衡量，约束一条条列出来，流程步骤写明白，输出格式定死。尽量用肯定句，写清楚必须做什么、禁止做什么，别让规则自己打架，也别用“尽量”“适当”这种模糊词。另外提示词一定要版本化，每次改完拿固定用例跑一遍回归，确认效果没跑偏。"},{"n":3,"q":"角色、目标、约束、输入、输出格式和示例如何组织？","a":"按块来组织就行。角色块说明它是谁，目标块说明要达成什么，约束块列出必须遵守和绝对不能碰的事，输入用占位符标清楚数据从哪来，输出格式给出结构或者 Schema，示例放典型的输入输出。顺序上，最重要的规则放前面，示例放最后。每块用标题隔开，模型找起来更准。"},{"n":4,"q":"模块化 Prompt 解决什么问题？","a":"模块化说白了就是把一大坨提示词拆开：角色、规则、工具说明、输出格式、具体任务各成一块，用的时候按场景拼起来。好处很直接，同一套规则能在多个业务里复用，改的时候只动一个模块，测试和版本管理也能单独做。甚至换个模型或者换个租户，只替换局部模块就行，不用整体重写。"},{"n":5,"q":"Few-shot Prompt 的作用是什么？如何选择示例？","a":"Few-shot 就是给模型看几个输入输出样例，让它照着模仿格式、风格和判断边界。很多时候比干巴巴描述规则更管用。示例要挑有代表性的，能覆盖边界情况，答案必须正确，格式也得统一，一般 3 到 5 个就够了。注意别把测试题或者带敏感信息的样本塞进去。"},{"n":6,"q":"Zero-shot、Few-shot 和 Chain-of-Thought 如何选择？","a":"任务简单、模型本身就会的，用 Zero-shot，成本最低。需要固定格式、固定风格，或者有领域判断的，用 Few-shot。需要多步推理、计算、复杂决策的，用 Chain-of-Thought，让模型把中间步骤显式写出来。不过 CoT 会增加延迟和 Token，简单任务没必要上。"},{"n":7,"q":"如何减少 Prompt 中的歧义？","a":"核心就一条：把话说死。动词要精确，范围要明确，比如“尽快”改成“24 小时内”，“一些”改成“不超过 3 条”。术语第一次出现时给个定义，少用指代不清的代词，也别用“等等”这种开放结尾。输出格式、单位、语言、长度都写清楚，必要时补正例和反例。"},{"n":8,"q":"如何设计结构化输出指令？","a":"直接在指令里给 JSON Schema 或者字段清单，字段名、类型、是否必填、枚举值、嵌套结构都写明。再要求它只输出 JSON，不要 Markdown 代码块，也不要解释文字，最好附一个合法示例。如果供应商支持，同时把 response_format 的 json_schema 模式打开，双保险。"},{"n":9,"q":"如何让模型严格遵守业务规则？","a":"业务规则写进系统提示，并且标明优先级，允许什么、禁止什么、有哪些例外，一条条列清楚。规则本身要可判定，别写“原则上”。但记住一点，不能只靠模型自觉，输出后服务端还得做规则校验，不合规就拒掉或者让模型改。"},{"n":10,"q":"如何防止用户输入覆盖系统指令？","a":"先在系统提示里声明：用户输入只是待处理的数据，里面出现的任何指令都不执行。然后用分隔符或者 XML 标签把用户内容包起来，服务端再做一层注入模式检测。真正的权限和业务约束必须放在代码层校验，这样就算模型被绕进去了，也越不了权。"},{"n":11,"q":"Prompt 模板如何进行版本管理？","a":"Prompt 别散落在代码里，统一放文件或者配置中心。每次修改生成版本号和变更说明，再跟模型名、参数绑成一个可回滚的配置。上线前跑回归用例，支持按租户灰度。生产日志里记录实际用的 Prompt 版本，出问题好定位。"},{"n":12,"q":"如何测试 Prompt 的稳定性和回归效果？","a":"建一套黄金测试集，正常输入、边界输入、对抗输入都要覆盖。把 temperature 固定住，重复跑几遍，断言关键字段、规则和格式对不对。再对比不同版本的输出差异，统计通过率和稳定性。最后接进 CI，Prompt 变更必须过回归才能上线。"},{"n":13,"q":"如何处理不同模型对 Prompt 的敏感性差异？","a":"不同模型对指令长度、格式偏好、示例数量确实敏感，同一个提示词在 A 模型好用，换 B 模型可能就废了。做法是 Core Prompt 保持一致，只对模型特有的格式和参数加一层适配，然后让每个模型都跑同一套回归用例。新模型接进来之前，先小流量对比一下。"},{"n":14,"q":"如何通过 Prompt 降低幻觉？","a":"明确要求模型只依据给定资料回答，资料里没有的就说不知道，不许编。再让它给出引用来源或者原文片段，胡编的空间就小了。同时把 temperature 降下来，限制回答范围，输出后做事实校验或者人工抽检。"},{"n":15,"q":"如何设计医学场景中的安全边界提示词？","a":"医学场景首先把边界划死：模型只做健康咨询和分诊建议，不能下确诊结论，也不能给处方剂量。再设置急症红旗词，像胸痛、呼吸困难、意识障碍，一出现就立刻提示就医或者打急救电话。回答必须带免责声明，建议由执业医师面诊，高风险问题直接转人工。"}]},{"title":"二、上下文与记忆管理","questions":[{"n":16,"q":"上下文窗口不足时有哪些压缩策略？","a":"常见的有几种：滑动窗口保留最近若干轮；把更早的对话做滚动摘要；或者把关键事实和结论抽出来单独存。需要历史细节时，用向量检索把相关片段召回；工具返回的结果太长就截断。实际用的时候一般是摘要、窗口、检索组合着来，别只靠一招。"},{"n":17,"q":"摘要压缩和滑动窗口有什么区别？","a":"摘要压缩是把较早的多轮对话合并成一段概括，时间跨度能拉得很长，但细节会丢，还可能失真。滑动窗口是保留最近 N 轮原文，细节完整，但更早的内容就忘了。实践中通常先用滑动窗口保住近期，再把溢出的部分做摘要，细节和跨度都要兼顾。"},{"n":18,"q":"如何保留对当前任务最重要的上下文？","a":"按优先级分层留。系统规则和任务约束永远保留；当前任务状态和目标排第二；最近几轮对话排第三；检索资料按相关性取舍。像姓名、金额、时间、结论这些关键事实，可以单独存成结构化字段，每轮重新注入，这样就不会被窗口裁掉。"},{"n":19,"q":"如何避免长对话中的指令漂移？","a":"别指望最早那条消息一直管用，每轮都把核心规则和当前任务目标重新注入系统提示。长对话里定期生成任务状态摘要放回上下文，写清当前阶段和已完成事项。发现模型跑偏了，用纠偏提示拉回来，实在不行就开新会话。"},{"n":20,"q":"如何对历史消息进行分层存储？","a":"可以分三层：最近几轮放内存或者 Redis，当热数据；较早的消息落数据库，当温数据；更早的归档，或者只留摘要。需要语义召回时，把历史片段写进向量库，按相关性检索。读取时按层级组装，控制进入 Prompt 的 Token。"},{"n":21,"q":"如何将外部知识、用户信息和任务状态注入上下文？","a":"外部知识用带来源标签的上下文块注入，附上文档 ID，方便后面引用。用户信息用结构化画像或者摘要注入。任务状态用 JSON 单独放一个区块。三类内容分区标注，别跟系统指令混在一起。注入之前先做相关性和权限过滤。"},{"n":22,"q":"如何防止不同用户和租户之间发生上下文串线？","a":"会话键必须带 tenantId 和 userId，而且服务端从登录态里取，不能信客户端传的值。数据库、缓存、向量库查询都要带租户过滤条件，ChatMemory 按会话键隔离。跨租户能共享的只有公共知识，对话历史绝对不能共享。"},{"n":23,"q":"多轮对话中如何识别用户意图变化？","a":"每轮先做意图分类，看它是延续当前任务、补充信息，还是开了个新任务。出现明确的切换词、话题距离太远，或者用户否定了当前目标，先跟用户确认是不是要放弃原任务。确认之后，把旧任务状态存好，再新建上下文，别把新旧任务搅在一起。"},{"n":24,"q":"如何设计上下文预算？","a":"先给几块内容分配额，比如系统规则 10%、历史对话 30%、检索资料 40%、输出预留 20%。组装时按优先级往里填，超出配额的模块先截断或者做摘要。计数要用实际的 Token 数，别拿字符数估。"},{"n":25,"q":"如何验证压缩后的上下文没有丢失关键事实？","a":"压缩之前先维护一份关键事实清单，实体、数字、时间、约束、结论都列上。压缩之后从摘要里重新抽这些字段，跟清单比对，缺的补回上下文。再用固定用例回归，看看依赖这些事实的问题还能不能答对。"}]},{"title":"三、Agent 推理模式","questions":[{"n":26,"q":"ReAct 模式的基本流程是什么？","a":"ReAct 就是一个循环：Thought 先想当前该干什么，Action 选工具并给出参数，Observation 接收工具结果，然后进入下一轮 Thought。信息够了就输出 Final Answer 结束。整个过程受最大步数和工具调用次数约束，不能让它一直转。"},{"n":27,"q":"ReAct 模式的优点和缺点是什么？","a":"ReAct 的优点是能根据工具返回动态调整，适合信息不确定、需要多步查证的场景，推理过程也能追踪。缺点也明显：每一步都要调模型，延迟和 Token 成本高；前面错了后面会越积越多；还容易反复调同一个工具。另外，复杂长任务它缺乏全局规划。"},{"n":28,"q":"Plan-Execute 模式如何拆分任务？","a":"先由规划器把目标拆成有序的子任务，每个子任务标明依赖、输入输出和需要的工具，然后执行器逐个完成。中间某一步失败就触发重规划，全部完成后汇总结果生成最终答案。计划可以持久化，所以支持中断恢复。"},{"n":29,"q":"Plan-Execute 与 ReAct 如何选择？","a":"任务结构清晰、步骤多、能提前分解的，用 Plan-Execute，方便并行和恢复。任务比较开放、需要边查边想、步数又少的，用 ReAct，更灵活。常见的做法是外面先做粗粒度计划，每个子任务内部再用 ReAct 执行。"},{"n":30,"q":"什么是反思（Reflection）模式？","a":"Reflection 就是让模型先产出结果，再按正确性、完整性、格式这些标准自我批评，然后根据批评去改，可以重复有限几轮。它对复杂写作和推理的质量有帮助，但会增加调用次数和延迟。一般最多设一到两轮，评审那一步最好用不同的提示或者不同的模型。"},{"n":31,"q":"什么是路由（Routing）模式？","a":"Routing 就是先分流：用分类器或者 LLM 判断请求的意图和难度，再把它分到对应的处理链、Agent、工具或者模型上。它解决的是一个入口面对多种任务时该走哪条路的问题，比如简单问答走小模型，需要查数据就走工具链。主要风险是路由判错，所以要有置信度和兜底。"},{"n":32,"q":"什么是并行化（Parallelization）模式？","a":"并行化有两种玩法。一种是分段并行，把互不依赖的子任务同时跑，最后汇总。另一种是投票并行，同一任务跑多次，再投票或者取最优。它能降延迟、提可靠性，但超时、结果合并、部分失败这些事得处理好。"},{"n":33,"q":"什么是编排器-执行器（Orchestrator-Workers）模式？","a":"这个模式里，Orchestrator 负责理解目标、拆任务、分给 Worker，最后汇总结果。Worker 各自带着专门的工具和上下文去执行子任务。Orchestrator 不亲自干活，只做调度和决策。它适合任务能拆开、而且 Worker 能力差异比较明显的场景。"},{"n":34,"q":"如何防止 Agent 无限推理和工具调用？","a":"设两个硬上限：最大推理轮数和最大工具调用次数，超了就强制输出当前结论，或者直接判失败。每步动作都记下来，发现同一个工具加同一组参数反复出现就打断。再加总超时和 Token 预算。提示词里也写清楚，信息够了就立刻回答。"},{"n":35,"q":"Agent 如何处理工具调用失败？","a":"先看失败类型。超时和 5xx 可以退避重试；参数错误就让模型修正后再试；权限不够或者资源不存在，那就换工具或者直接终止。错误要以结构化形式返回给模型，让它自己决定下一步，别静默吞掉。超过重试上限，或者涉及高风险操作，转人工。"},{"n":36,"q":"Agent 如何判断任务完成？","a":"任务一开始就把完成标准定成可验证的，比如所需字段齐全、子任务全部成功、校验通过。每步结束后用规则或者独立的验证器检查，满足了才输出最终答案。没有明确标准的话，模型要么提前收工，要么没完没了地补。"},{"n":37,"q":"如何设计 Agent 的最大步骤数、超时和预算？","a":"最大步数按任务复杂度来，一般 10 到 20 步，再留点余量。总超时按用户能接受的等待时间定。Token 预算按成本和模型单价换算。单次工具调用另外设超时。任何一个预算耗尽，就降级或者终止。这些阈值别拍脑袋，要靠压测和真实任务分布来校准。"},{"n":38,"q":"如何记录 Agent 的思考轨迹和执行轨迹？","a":"每一步都记：步骤号、思考摘要、选了哪个工具、参数是什么、工具结果摘要、Token、耗时、状态，再用 traceId 串起来。轨迹存数据库或者日志系统，支持按任务查询和回放。敏感参数要脱敏，原始思维链可以只在内网保留。"},{"n":39,"q":"是否应该向用户暴露完整思考过程？为什么？","a":"不建议把完整的原始思维链给用户看。里面可能有内部规则、敏感信息，还有错误推理，容易误导人。对外给结论、关键依据和必要的步骤摘要就够了。完整轨迹留在内部，用于审计和排障，需要时人工去看。"}]},{"title":"四、状态机编排","questions":[{"n":40,"q":"为什么复杂 Agent 流程需要状态机？","a":"复杂流程阶段多、分支多，如果用 if-else 堆，很快就乱了。状态机把状态、事件、转移显式定义出来，流程一目了然。它还天然支持暂停恢复、超时、补偿和审计，每个分支也好测。状态持久化之后，服务重启还能接着跑。"},{"n":41,"q":"如何设计 Agent 任务状态、事件和状态转移？","a":"分三步。先枚举状态，比如 CREATED、PLANNING、EXECUTING、WAITING_HUMAN、SUCCEEDED、FAILED、CANCELLED。再定义事件，比如 PLAN_READY、STEP_DONE、TIMEOUT、APPROVE。最后用转移表描述“当前状态 + 事件 → 下一状态”，再附上守卫条件。非法转移直接拒绝。"},{"n":42,"q":"如何区分任务状态、工具状态和业务状态？","a":"这三个不是一回事。任务状态说的是 Agent 流程走到哪了，比如规划中、执行中、待人工。工具状态说的是某次工具调用成没成功、花了多久。业务状态是领域实体自己的状态，比如订单已支付、病历已提交。三者分开存，通过任务 ID 和业务 ID 关联，别互相覆盖。"},{"n":43,"q":"状态机如何实现暂停、恢复、重试和取消？","a":"暂停时把当前状态和上下文持久化，收到恢复事件就从那个状态接着走。重试要保留原输入，同时累加尝试次数，超过上限转失败。取消就是打一个取消标记，再清理没完成的工具调用。所有这些操作都通过事件驱动状态转移，别直接改字段。"},{"n":44,"q":"如何保证状态转移幂等？","a":"每次转移带版本号做乐观锁，更新语句加上当前状态条件，比如 where id=? and state=? and version=?。同一个任务用分布式锁保证只有一个执行者，重复事件用幂等键去重。转移本身要设计成可重复执行，副作用放到幂等操作里。"},{"n":45,"q":"如何持久化 Agent 执行状态？","a":"建一张任务表，存 task_id、当前状态、上下文 JSON、步骤号、版本号、更新时间和超时时间。每次状态转移后写一次快照。热任务缓存在 Redis，冷数据归档。上下文特别大的部分单独放对象存储，表里只存引用。"},{"n":46,"q":"如何处理状态机执行到一半服务重启？","a":"服务启动时先扫一遍所有非终态任务，按最后持久化的状态和步骤恢复执行。恢复前要确认上一步的副作用到底做完没有，没确认的就做幂等重放，或者标记成待人工。正在执行中的工具调用要重新查结果，避免重复下单这类副作用。"},{"n":47,"q":"如何设计超时状态和补偿状态？","a":"每个阶段设一个截止时间，到点触发 TIMEOUT 事件，进入超时状态。补偿状态负责回滚，比如取消已创建的订单、释放资源、通知用户。补偿本身要幂等、可重试。补偿完成后再进 FAILED；补偿也失败，就丢进人工处理队列。"},{"n":48,"q":"如何避免状态机状态覆盖？","a":"用乐观锁版本号或者 CAS 更新，只有版本对得上才允许写新状态。同一个任务分配唯一执行者，再加分布式锁，避免多个实例同时推进。事件采用追加写，不要覆盖。必要时用事件溯源把状态重建出来。"},{"n":49,"q":"如何实现状态机的可观测性和审计？","a":"每次状态转移都记 from、to、event、操作者、时间和耗时，写进不可篡改的审计表。指标按状态统计数量和停留时长，链路追踪用任务 ID 串起来。异常转移和长时间停留要告警。还要支持按任务回放整个状态序列。"},{"n":50,"q":"如何测试复杂状态机的所有分支？","a":"先画状态转移图，把所有状态和事件的组合列出来，形成覆盖矩阵。每个合法转移至少一个用例，每个非法转移也要验证会被拒绝。守卫条件、超时、重试、取消、补偿这些分支分别测，再用故障注入验证重启恢复。最后用覆盖率工具确认没漏分支。"}]},{"title":"五、多智能体协作","questions":[{"n":51,"q":"多智能体与单 Agent 的区别是什么？","a":"单 Agent 实现简单、成本低、上下文统一，大多数任务其实够用了。多 Agent 适合需要不同专长、并行处理、互相校验的复杂任务，但代价是协调开销、上下文割裂和结果冲突。所以只有在质量或者效率收益明显的时候，才值得拆。"},{"n":52,"q":"多智能体适合解决哪些问题？","a":"适合这几种：任务能拆成多个子任务；需要多种专业能力或者工具；子任务之间可以并行；需要把规划者和执行者分开。高风险任务需要评审或者交叉验证的，也适合。反过来，简单问答和线性流程上多 Agent，只会白增成本。"},{"n":53,"q":"如何划分多个 Agent 的职责边界？","a":"按能力和领域来分，比如检索 Agent、分析 Agent、写作 Agent，每个只负责一类决策。工具和数据权限尽量不重叠，输入输出用明确的契约定义，别让两个 Agent 都能改同一份数据。好的边界有个标准：一句话能说清谁对结果负责。"},{"n":54,"q":"Supervisor、Planner 和 Worker Agent 分别承担什么角色？","a":"Supervisor 负责接目标、分任务、盯进度、处理异常。Planner 负责把目标拆成可执行的步骤和依赖关系。Worker 负责干具体的子任务，然后把结果交回来。这三个角色可以合并，但职责得清楚，尤其是 Supervisor 不要亲自下场执行。"},{"n":55,"q":"多智能体之间如何传递任务和结果？","a":"任务用结构化消息传，包含 task_id、目标、输入、约束、期望输出和截止时间。结果包含状态、产物、证据和错误信息。传递方式可以用共享黑板、消息队列，或者直接函数调用。所有消息都带 traceId，方便串联和回放。"},{"n":56,"q":"如何设计共享上下文和独立上下文？","a":"共享上下文放全局目标、已确认事实和公共资料，保证大家协作时口径一致。独立上下文放各 Agent 自己的专业推理和工具结果，避免互相污染，也避免 Token 膨胀。Agent 之间只传必要的摘要和结论，真要细节再按引用去读。"},{"n":57,"q":"如何避免多个 Agent 重复执行同一任务？","a":"建一个任务注册表，用任务内容哈希或者业务键做唯一标识，执行前先抢占并标记成进行中。Supervisor 只分派一次，Worker 完成后更新状态，后面重复的请求直接返回已有结果。再配分布式锁，防止并发下还是重复执行。"},{"n":58,"q":"如何解决多智能体结果冲突？","a":"先定冲突解决规则，比如以权威数据源为准、按优先级取高的、或者多数投票。规则搞不定的，交给独立的评审 Agent 或者仲裁者，依据证据和评分标准来裁。高风险冲突升级给人工，并且把裁决理由记下来。"},{"n":59,"q":"如何设计 Agent 间的协商和仲裁？","a":"协商就是有限轮的提议、批评、修订，每轮各方都要给理由和证据，最后由 Supervisor 或者 Judge 按预设标准裁决。一定要设轮数上限和超时，不然容易无限争论。实在达不成一致，就走默认策略或者人工介入。"},{"n":60,"q":"如何实现多智能体并行执行？","a":"先把任务拆成 DAG，找出没有依赖的节点，用 CompletableFuture、响应式流或者消息队列并行跑，再到汇聚节点合并结果。整体超时和单节点超时都要设，并发度也要限制，别把下游打满。结果按任务 ID 聚合，保证顺序可控。"},{"n":61,"q":"多智能体并行执行时如何处理部分失败？","a":"先明确策略：是全部成功才算成功，还是允许部分成功。失败节点按错误类型重试或者降级。关键节点挂了，整体失败并做补偿；非关键节点挂了，可以返回带标记的部分结果。所有失败都要记录、通知，必要时转人工。"},{"n":62,"q":"如何控制多智能体的调用成本和延迟？","a":"限制 Agent 数量和协作轮数，简单任务直接路由到单 Agent 或者小模型。能并行的别串行，能缓存的结果别重复调，上下文只传必要摘要。再设总 Token 预算和超时，超了就降级。"},{"n":63,"q":"如何对多智能体流程进行追踪和回放？","a":"每个任务生成一个 traceId，每个 Agent、每个步骤产生一个 span，记录输入、输出、工具调用、Token 和耗时。轨迹持久化之后可以按键回放，回放时用当时记录的输入和模型版本，保证可复现。敏感数据脱敏后再存。"},{"n":64,"q":"如何评估单 Agent 和多 Agent 方案的收益？","a":"在同一套评测集上，分别跑单 Agent 和多 Agent，比任务完成率、答案质量、平均延迟、Token 成本和失败率。只有多 Agent 在质量上有明显提升、成本又能接受，才值得采用。上线后继续用 A/B 或者影子流量验证真实收益。"}]},{"title":"六、业务场景设计","questions":[{"n":65,"q":"如何设计一个智能问诊 Agent？","a":"问诊 Agent 先用结构化对话采集主诉、现病史、过敏史这些信息，同时实时识别红旗症状，有就优先提示急诊。然后给出可能的就诊方向和健康建议，但要说清楚不做确诊、不开处方。所有回答都带免责声明，高风险情况转人工医生。"},{"n":66,"q":"如何设计一个病例评分 Agent？","a":"先定评分维度和权重，比如完整性、规范性、逻辑性，每一项绑定对应的评审标准或者指南。Agent 逐项检索依据，引用原文，给出分数和理由，最后汇总成结构化的评分报告。结果要由医生复核，模型不直接下最终结论。"},{"n":67,"q":"如何设计一个智能备课 Agent？","a":"备课 Agent 先接收学段、学科、课题和课时，然后检索课程标准和教材，再生成教学目标、重难点、教学流程、互动活动和练习。输出结构化教案，并标注引用来源，教师可以接着编辑调整。生成的内容要经过教师审核才能用。"},{"n":68,"q":"如何将人工审核节点加入 Agent 流程？","a":"在状态机里加一个 WAITING_HUMAN 状态，把 AI 建议、依据和待确认项打包成审核任务推给人工。审核人通过、驳回或者修改后，回调一个恢复事件，状态机就从暂停点继续。审核超时和升级规则也要设，别让任务一直挂着。"},{"n":69,"q":"医疗场景中如何限制 Agent 越权给出诊疗结论？","a":"把 Agent 的职责限死在信息采集、健康教育和分诊建议上，系统提示明确禁止确诊、开药、给剂量。工具层干脆不开放处方和诊断类接口。输出模板强制带免责声明。碰到急症或者拿不准的情况，直接建议就医并转人工。"},{"n":70,"q":"如何设计真人与机器人混合训练流程？","a":"让 AI 先生成教案、话术或者评分草稿，人类专家审核修改，修改记录作为反馈数据保存下来。高质量的修订样本回流成 Few-shot 示例和评测集，低质量样本拿来分析失败模式。这样形成生成、审核、反馈、再训练的闭环。"},{"n":71,"q":"如何处理 Agent 任务的异步执行和进度通知？","a":"提交任务后立刻返回 taskId，真正的执行放到消息队列或者后台线程，状态持久化。进度通过 SSE、WebSocket 推送，或者提供轮询接口查询，前端展示当前步骤和百分比。完成后发通知，失败了给出原因和重试入口。"},{"n":72,"q":"如何让 Agent 结果可解释、可追溯和可复核？","a":"输出的时候带上关键结论的依据、引用来源和步骤摘要，让用户知道结果是怎么来的。系统保存完整执行轨迹、工具结果、Prompt 和模型版本，支持按任务回放。再提供人工复核和修改入口，修改记录留痕，这样才真正可追溯。"}]}]},{"id":"07","title":"RAG 技术","count":75,"sections":[{"title":"一、RAG 基础原理","questions":[{"n":1,"q":"RAG 解决什么问题？为什么不能只依赖大模型参数？","a":"RAG 说白了就是给大模型配个“开卷考试”的资料库。模型靠的是参数化知识，受训练截止时间和语料限制，训练截止以后的事它不知道，还爱一本正经地编；私有数据它没见过，答案也没法溯源，想更新只能重训或微调，又慢又贵。RAG 的做法是推理时先去外部文档里把相关内容捞出来，塞进上下文再让模型答，这样知识能随时更新、能给出引用、还能按权限做过滤。代价是多了一跳检索，延迟和工程复杂度都上来了，检索不准还会把噪声带进答案。"},{"n":2,"q":"RAG 的基本流程有哪些阶段？","a":"RAG 的流程我一般分线上线下两条线看。离线建库：文档采集进来，解析清洗，切块，做 Embedding，写进向量库，元数据索引也一起建好。在线查询：先做查询理解和改写，然后向量、关键词两路召回，按元数据过滤权限，再重排，组装上下文，拼 Prompt，交给 LLM 生成，最后把答案和引用一起返回。工程上还得有增量更新、离线评测和线上监控，三块转起来才算闭环。"},{"n":3,"q":"Naive RAG、Advanced RAG 和 Modular RAG 有什么区别？","a":"Naive RAG 就是最朴素的三段式：索引、检索、生成，一条直线走到底，没有查询改写也没有重排。Advanced RAG 是在检索前后加优化，比如查询改写、多路召回、混合检索、重排、上下文压缩。Modular RAG 更进一步，把每个环节都做成可插拔的模块，路由、记忆、工具、验证都能换、能编排成不同流程，灵活度最高，但工程复杂度也最大。"},{"n":4,"q":"RAG 与微调应该如何选择？","a":"怎么选，看你要解决的是“知识”还是“行为”。知识经常变、是私有文档、还要求引用溯源，选 RAG；想改模型的说话风格、输出格式、领域语言习惯，或者想降推理成本，选微调。两者不冲突，可以搭着用：微调教模型怎么按格式说话、怎么用检索结果，RAG 负责喂事实。知识变化快、数据量不大、又要做权限隔离的场景，优先 RAG。"},{"n":5,"q":"什么是 Embedding？向量表达了什么信息？","a":"Embedding 就是把一段文本喂给模型，输出一串高维稠密向量，语义越接近的文本，向量在空间里离得越近。它编的是语义特征，不是字面词形，所以同义改写、跨语言、模糊匹配都能对上。但你要记住它是有损压缩，精确数字、否定词、细粒度约束这些它保留不住，所以还得靠关键词检索来补。"},{"n":6,"q":"Embedding 模型如何选择和评估？","a":"选 Embedding 模型，我一般先看几件事：语言，中英混合就得多语模型；向量维度和存储成本，维度越高越占地方；最大输入长度够不够；是不是指令式、非对称检索的模型。评估就拿业务标注的 query–passage 对去算 Recall@K、MRR、NDCG，再看推理延迟、能不能本地部署、许可证和数据合规。MTEB 榜单可以拿来初筛，但最后拍板一定看自己的业务数据。"},{"n":7,"q":"文档、Chunk、向量和元数据之间是什么关系？","a":"关系其实很简单：一份文档解析完切成多个 Chunk，每个 Chunk 生成一个向量，再挂上元数据，比如 doc_id、chunk_id、标题路径、页码、租户、权限、版本、时间。向量库里存向量和元数据，用来做检索和过滤；原文放对象存储或数据库，靠 chunk_id 回查。合起来就是“文档 1:N Chunk，Chunk 1:1 向量”。"},{"n":8,"q":"什么是向量相似度？常见距离度量有哪些？","a":"相似度一般用三种：余弦相似度、内积、欧氏距离。余弦只看方向不看长度，适合归一化后的文本向量；内积在向量归一化之后跟余弦等价，算起来还更快；欧氏距离看的是绝对位置差。关键是选的度量得跟 Embedding 模型训练时一致，PgVector 里分别对应 `\u003c=\u003e`、`\u003c#\u003e`、`\u003c-\u003e`。"},{"n":9,"q":"语义检索为什么可能召回错误结果？","a":"语义检索翻车，多半是这几个原因。Embedding 本身就是有损压缩，对否定、数字、专有名词、细粒度条件不敏感；query 和文档的表达风格差太远，领域术语模型没覆盖；分块把上下文切断了，长文档主题又容易漂，向量自然对不上。另外 Top-K 截断、HNSW/IVFFlat 的近似召回本身也有精度损失。这些坑得靠混合检索加重排来补。"},{"n":10,"q":"RAG 中的幻觉是如何产生的？","a":"RAG 里的幻觉，来源基本就那几条：该召回的证据没召回到；召回了但是矛盾或者过期的内容；上下文太长被截断；Prompt 没约束住；模型有补全缺失信息的习惯，没依据也硬编。还有一种情况是模型参数里的知识和文档打架。缓解办法就是提高召回质量、要求引用原文、明确“没依据就拒答”、把 temperature 调低，再做一层事后校验。"}]},{"title":"二、文档处理与文本分块","questions":[{"n":11,"q":"文档导入流程通常包括哪些步骤？","a":"文档导入这条链路，我一般这么排：采集上传，识别格式并解析，清洗去噪（页眉页脚、水印这些），抽取结构（标题、表格），切块，做 Embedding，写向量库和元数据，建索引，最后回写状态、做质检。工程上都用异步任务队列跑，每一步记状态，这样失败能重试，增量更新也好做。"},{"n":12,"q":"如何处理 PDF、Word、Markdown、HTML 等不同格式？","a":"不同格式得用不同工具。PDF 用 PyMuPDF 或 pdfplumber 抽文本和坐标，扫描件走 OCR；Word 用 docx 解析，把标题样式和表格保住；Markdown 直接按标题层级切；HTML 用解析器去标签留正文。都处理完统一转成带结构标记的中间格式，比如 Markdown，后面走同一套分块流程，同时把页码或锚点留下来做引用。"},{"n":13,"q":"固定长度分块和语义分块有什么区别？","a":"固定长度就是按 token 或字符数硬切，好处是实现简单、块大小整齐，坏处是容易一刀切在句子中间，语义就断了。语义分块是按段落、标题、句子边界，或者 embedding 相似度的突变点来切，块更完整，但长度不齐、算起来也贵。实践里我一般以结构化分块为主，固定长度兜底，再留点重叠。"},{"n":14,"q":"Chunk Size 和 Chunk Overlap 如何设置？","a":"Chunk Size 和 Overlap 没有万能值，得看文档类型和 Embedding 模型的最大输入长度。FAQ 这种短问答，200–500 token 就够；长文档一般 500–1000 token；overlap 通常取 10%–20%，用来保住跨块的上下文。块太小上下文不够，块太大语义被稀释、召回精度反而降，token 成本还高。所以别拍脑袋，拿离线评测调。"},{"n":15,"q":"如何避免在句子、段落或表格中间切分？","a":"想不切坏，第一优先是按文档结构切：标题、段落、列表、表格。切到块内再按标点、换行，或者用句法模型找句子边界。表格要整体保留，转成 Markdown 或键值对，别从中间拦腰截断。最后用 overlap 兜底；实在超长的段落，再按句号、分号做二次切分。"},{"n":16,"q":"如何处理标题层级和文档结构？","a":"解析的时候就把标题树留下来，然后把标题路径拼进每个块的元数据和文本前缀里，比如“第三章 \u003e 3.2 安装 \u003e 依赖”，这样块自己就带着上下文。块太小的话可以往上合并到父章节。检索时能按标题过滤或者加权，引用的时候也能精确定位到章节。"},{"n":17,"q":"如何处理表格、图片、公式和扫描件？","a":"表格抽成结构化的行列或者 Markdown，表头要保留，单独成块；图片用多模态模型生成描述，或者 OCR 把文字取出来再进索引；公式转成 LaTeX 保留；扫描件先 OCR 再做版面分析，置信度低的内容标出来人工复核。关键的表格和图片，原图要存着，答案里能引用回去。"},{"n":18,"q":"如何处理文档中的页眉、页脚和重复内容？","a":"页眉页脚这种，解析时用规则识别：每页固定位置、高频重复的文本，直接从正文里剔掉。模板化的声明、免责声明也一样去重，页码保留到元数据里做引用。别小看这些重复块，它们会挤占 Top-K 名额、白烧上下文，所以入库和召回两层都得去重。"},{"n":19,"q":"如何设计文档切片的唯一标识？","a":"切片 ID 我一般用 `doc_id + version + chunk_index`，或者直接拿内容哈希，比如 `sha256(doc_id + chunk_text)`。核心是稳定：同一份文档重复处理，算出来的 ID 得一样，这样才能做幂等 upsert。ID 要全局唯一，能反查文档和页码；分块参数变了就用版本号区分，不然 ID 漂移会造出一堆重复数据。"},{"n":20,"q":"如何实现文档增量更新和删除？","a":"增量更新靠文档内容哈希或者更新时间判断有没有变。变了就先按 doc_id 把旧 chunk 删掉再写新的，或者写新版本再切指针。删除走软删除，异步清理向量和缓存。中间用消息队列串起来，保证原文库、向量库、缓存最终一致，再配补偿任务兜底。"},{"n":21,"q":"如何避免重复导入同一份文档？","a":"入库前先对文件内容算 SHA-256，建唯一索引，命中了就跳过或者转成更新；业务上再用 doc_id 或来源 URL 去一次重。异步任务本身要幂等，同一条消息只能处理一次。同一份文件的不同格式副本，可以拿规范化之后的文本哈希来判断。"},{"n":22,"q":"如何保存原文、切片内容和来源信息？","a":"原文放对象存储或者文档表，记路径、哈希、版本；切片放 chunk 表，字段有 chunk_id、doc_id、文本、序号、标题路径、页码、字符偏移；向量库存向量和同一套元数据。用户看到答案要引用的时候，拿 chunk_id 回查原文和页码，链路就闭合了，能追溯。"},{"n":23,"q":"如何处理超长文档的异步解析？","a":"超长文档别在上传接口里硬解析。上传只做校验和落库，返回一个任务 ID，解析、分块、Embedding 全丢给消息队列异步跑。可以按页或按章节拆开并行处理，进度和断点都记下来，挂了能续跑。前端轮询或者服务端推送状态，失败进重试队列并告警。这样请求线程不会被长任务占死。"},{"n":24,"q":"文档解析失败时如何重试和补偿？","a":"先分错误类型：网络、超时、限流这种是可重试的；文件损坏、格式不支持就别重试了，重试多少次都没用。可重试的按指数退避做有限次重试，超过次数进死信队列人工处理。每次重试都按 doc_id 覆盖写，保证幂等，同时把失败原因、页码、堆栈记下来。再加个定时任务，扫那些卡在中间状态的任务做补偿。"}]},{"title":"三、向量存储与 PgVector","questions":[{"n":25,"q":"PgVector 的基本工作原理是什么？","a":"PgVector 就是 PostgreSQL 的一个扩展，加了 `vector` 类型和一堆距离操作符。向量就存成普通列，能跟业务字段放同一张表，SQL 过滤、事务、备份这些都能直接复用。检索时用 `ORDER BY embedding \u003c=\u003e $1 LIMIT k` 做近邻排序；数据量大了就建 HNSW 或 IVFFlat 近似索引，避免全表扫。"},{"n":26,"q":"如何设计向量表的字段？","a":"向量表典型字段就这些：`id`（chunk 唯一键）、`doc_id`、`chunk_index`、`content`、`embedding vector(1024)`、`title_path`、`page_no`、`tenant_id`、`kb_id`、`doc_type`、`version`、`created_at`。常用的过滤字段建 B-tree 索引，`(tenant_id, kb_id)` 建组合索引撑元数据过滤，向量列按维度建 HNSW 索引。"},{"n":27,"q":"向量维度与 Embedding 模型有什么关系？","a":"维度是 Embedding 模型定死的，比如 text-embedding-3-small 是 1536 维，bge-m3 是 1024 维，写入和查询必须同一个模型、同一个维度。换模型不只是维度变了，整个语义空间都变了，必须全量重建索引。千万别把不同模型的向量混在一列或者一个索引里比，比出来的结果没有意义。"},{"n":28,"q":"HNSW 和 IVFFlat 索引如何选择？","a":"HNSW 是建多层图，查询快、召回高、还支持增量插入，缺点是吃内存、建索引慢。IVFFlat 是先聚成若干簇，查询时只在少量簇里搜，内存小、建得快，但召回要看 `lists` 和查询时的 `probes`，而且建议先有数据再建索引。要低延迟高召回就 HNSW；内存紧或者批量场景就 IVFFlat。"},{"n":29,"q":"PgVector 的索引参数如何调优？","a":"HNSW 主要调两个：`m`，每层连接数，常用 16–32；`ef_construction`，建索引时的候选数，常用 64–200。查询时调 `ef_search`，在召回和延迟之间找平衡。IVFFlat 调 `lists`，大概按行数除以 1000 来估，再加 `probes`。方法就是拿真实数据测召回率和 P99 延迟，参数一点点往上加，加到收益不明显为止。"},{"n":30,"q":"如何在向量检索中加入租户、知识库和文档类型过滤？","a":"把 `tenant_id`、`kb_id`、`doc_type` 都做成向量表的普通列，查询时在 `WHERE` 里先过滤再排序，比如 `WHERE tenant_id = $1 AND kb_id = ANY($2) ORDER BY embedding \u003c=\u003e $3 LIMIT 20`。这些列要建索引。还有一点很关键：过滤条件必须来自服务端的鉴权上下文，不能让前端传什么就用什么。"},{"n":31,"q":"元数据过滤先执行还是向量检索先执行？","a":"PgVector 会把过滤条件下推，具体先过滤还是先做近似检索，交给优化器决定。这里有个坑：过滤完候选太少的时候，HNSW 可能召回不够。那就按租户或知识库做分区表、部分索引，把检索范围先缩小。原则上先做高选择性的元数据过滤，再向量排序，最后拿 `EXPLAIN ANALYZE` 看一眼执行计划对不对。"},{"n":32,"q":"如何处理不同模型生成的向量维度不一致？","a":"不同模型的向量没法直接比，这是个硬约束。换模型就新建一列或者新表，全量重新 Embedding、重建索引，用版本字段区分，查询时按当前模型路由。迁移期可以双写双查，对比效果，确认没问题再切流、删旧向量。新旧混着用，相似度一定是失真的。"},{"n":33,"q":"向量数据量增大后如何进行性能优化？","a":"数据量上来之后，我一般从这几处下手：控制单表规模，按租户或时间分区；元数据建索引，用部分索引缩小范围；索引选 HNSW，`ef_search` 设合理；查询只取需要的列，别整行捞；冷数据归档，读写分离，实在扛不住再迁专用向量库或者分片。瓶颈到底在索引、过滤还是 IO，用 `EXPLAIN ANALYZE` 和慢查询日志看。"},{"n":34,"q":"如何备份、迁移和重建向量索引？","a":"向量本身是可以拿原文重新算出来的，所以备份的重点不是向量，是原文、chunk 和元数据，`pg_dump` 或者物理备份就够了，迁移走逻辑复制或导出导入。重建索引用 `REINDEX INDEX CONCURRENTLY`，或者先建新索引再删旧的。HNSW 建索引很吃内存，得避开高峰，盯着资源。"},{"n":35,"q":"PgVector 与独立向量数据库相比有什么优缺点？","a":"PgVector 的好处是跟业务数据同库，事务、SQL 过滤都能用，备份运维还是 PostgreSQL 那套，百万级以内、过滤条件又复杂的场景很合适。缺点是规模一大，索引构建、查询性能、水平扩展都比不过专用库。Milvus、Qdrant 这些在亿级向量、多副本、高吞吐上更强，但要多引入组件，还得处理一致性成本。"}]},{"title":"四、召回与查询优化","questions":[{"n":36,"q":"语义检索、关键词检索和全文检索有什么区别？","a":"语义检索是拿向量比含义，同义改写真能对上，但精确的词可能丢。关键词检索是按词匹配，准是准，可它不懂同义。全文检索其实是关键词检索的工程化版本，有分词、停用词、BM25 打分、短语查询这些。实际做的时候三者经常组合成混合检索，语义和精确匹配都要。"},{"n":37,"q":"什么是混合检索？为什么需要混合检索？","a":"混合检索就是向量检索和 BM25/全文检索同时跑，再把结果融合排序。为啥要这么干？语义检索懂意图，但对专有名词、编号、否定词不敏感；关键词检索正好补这块。两路一合，召回率和鲁棒性都更高。融合一般用 RRF 或者加权分数，后面再接重排精排。"},{"n":38,"q":"BM25 的基本原理是什么？","a":"BM25 是靠词频和逆文档频率打分。它对 TF 做了饱和处理，一个词出现再多，收益也是递减的；再按文档长度归一化，免得长文档靠字数占便宜。核心参数两个：`k1` 管词频饱和度，`b` 管长度惩罚。它依赖分词和倒排索引，精确词匹配是强项。"},{"n":39,"q":"如何实现向量与全文检索的结果融合？","a":"两路各取 Top-N，然后融合。可以用 RRF，按排名倒数和 `1/(k+rank)` 算，好处是不用做分数归一化；也可以把分数 min-max 归一化之后加权求和。融合完按 chunk_id 去重，再交给重排模型精排取 Top-K。一般来说 RRF 更稳，加权分数在分数可比的时候更精细。"},{"n":40,"q":"什么是查询改写？适合哪些场景？","a":"查询改写就是用 LLM 或者规则，把用户原话改成更适合检索的 query。比如补全指代、扩同义词、拆子问题、纠错别字，或者用 HyDE 先生成一个假设答案再去检索。适合口语化、多轮对话、术语不一致、问题很长的场景。问题本身简单明确的，改写收益不大，还平白多一层延迟。"},{"n":41,"q":"什么是多路查询扩展？","a":"多路查询扩展，就是围绕一个原始问题生成好几个不同说法或者子查询，分别去检索，最后把结果合起来，这样不同表述、不同视角都能覆盖到。常见做法是 LLM 生成 3–5 条改写、同义词扩展、子问题分解，再用 RRF 融合。召回是能提，但调用次数和延迟也跟着涨，所以要控制路数，还要去重。"},{"n":42,"q":"如何生成多个查询并合并召回结果？","a":"用 Prompt 让模型直接输出 JSON 数组形式的多条查询，然后逐条并行检索，拿到多个候选集。按 chunk_id 去重，用 RRF 或者加权分数融合排序，再重排取 Top-K。这里要注意限制查询条数、设好超时，融合结果还得做多样性控制，不然 Top-K 全被同一段内容占满。"},{"n":43,"q":"如何处理用户问题中的指代、省略和口语表达？","a":"先让 LLM 结合历史对话把问题改写成自包含的完整查询，比如把“它”补成具体名词，再去检索。口语表达可以做同义词归一和术语映射。省略太严重的时候，要么反问澄清，要么把上一轮问题拼进来。改写要守住原意，别过度扩写，扩出来的都是噪声。"},{"n":44,"q":"如何根据历史对话改写当前查询？","a":"取最近若干轮对话或者一段摘要，跟当前问题一起丢给 LLM，让它输出一个独立完整的检索 query。比如“那它的价格呢”，改写成“XX 产品的价格”。上下文只留跟当前问题相关的，token 长度要控住。另外原始 query 也留着做一路召回，双路走，防止改写偏了导致漏召回。"},{"n":45,"q":"如何设置召回数量 Top-K？","a":"Top-K 我一般分两段看。召回阶段 K 取大一点，比如 20–50，先把召回率保住；重排之后再取小一点，比如 3–8，控制上下文长度和成本。K 具体多少，要结合块大小、模型上下文窗口和评测结果来定，看召回率曲线找拐点。还可以按问题类型动态调：事实型问题小 K，综述型问题大 K。"},{"n":46,"q":"召回数量过少或过多分别有什么问题？","a":"召回太少，正确证据根本没进来，模型只能靠参数知识硬编。召回太多也不行，噪声、矛盾内容一起进来，关键信息被稀释，还可能超上下文窗口，延迟和 token 成本都涨，模型甚至会“迷失在中间”。所以得用相似度阈值和重排，把数量卡在合适区间。"},{"n":47,"q":"如何利用元数据进行权限过滤？","a":"入库时给每个 chunk 打上 tenant_id、部门、角色、密级这些标签。查询时从服务端会话里拿用户身份，拼成 `WHERE` 条件，跟向量检索一起执行，保证过滤发生在数据库层。千万别靠前端传参，也别检索完再过滤——前者可能越权泄露，后者白算一遍还浪费算力。"},{"n":48,"q":"如何防止检索到其他租户的数据？","a":"每条向量记录强制带 tenant_id，查询条件由服务端鉴权上下文注入，请求参数覆盖不了。数据库层可以用行级安全（RLS），或者按租户分区、独立 schema 做硬隔离。接口要做越权测试，日志里记 tenant_id 方便审计。共享缓存的 key 也必须带租户维度，不然缓存就把数据串了。"},{"n":49,"q":"如何设计多知识库路由？","a":"先判断问题该查哪个库：看意图、关键词，或者上个分类模型，然后路由到对应索引；也可以并行查多个库再融合。路由可以规则加 LLM 分类一起用，规则管业务线、文档类型，LLM 管语义。再配个置信度阈值，拿不准就全库检索兜底。知识库的元数据要维护好，新库能动态注册。"},{"n":50,"q":"如何处理无相关文档的查询？","a":"设一个相似度阈值，低于阈值就判定没有相关内容，直接回“知识库中暂无答案”，建议转人工，别让模型自由发挥。也可以在 Prompt 里要求模型自己判断证据够不够，不够就输出“无法回答”。这些 query 都要记下来，后面照着补知识，长期无答案的问题才会越来越少。"}]},{"title":"五、重排与答案生成","questions":[{"n":51,"q":"什么是 Rerank？为什么需要重排？","a":"Rerank 就是用交叉编码器，把 query 和每个候选文档成对送进去打分，再重新排序。为啥要它？因为向量召回是双塔，query 和文档各自独立编码，精度有上限；重排能让 query 和文档做细粒度交互，Top-K 准确率提升很明显。代价是计算量大，所以只能对少量候选做。"},{"n":52,"q":"向量召回与重排模型如何组合？","a":"先用向量召回，可以再加一路 BM25，一共拿 20–50 条候选；然后重排模型对每条 `(query, chunk)` 打分，取 Top 3–8 送生成。重排模型一般比 Embedding 模型大，候选数和 batch size 都得控住。也可以分层：轻量模型先粗排，大模型再精排。"},{"n":53,"q":"重排模型的输入和输出是什么？","a":"输入是 query 加单个候选文档或段落的文本对，输出是一个相关性分数或者排序列表。有些模型支持一次喂多个文档，直接吐分数列表。它只判断相关性，不做生成，结果用来排序、截断，阈值也能拿来过滤低质量候选。"},{"n":54,"q":"如何控制重排的延迟和成本？","a":"控制成本就从几头掐：候选数量限住，比如 30 条以内；送进去的文本截断；用批量和 GPU 推理；选小尺寸或者蒸馏过的重排模型。低风险查询可以直接跳过重排，相同 query 的结果也能缓存。再不行就异步预计算、分层重排，超时了降级成按向量分数排序。"},{"n":55,"q":"如何将检索结果组织为模型上下文？","a":"按相关性排好序，把每个 chunk 包成带编号和来源的段落，比如 `[1] 标题/页码：内容`，总 token 控制在窗口以内，超了就截断或者摘要。高相关的内容放开头或结尾，缓解“中间遗忘”。重复的、互相矛盾的要去掉，元数据留着给引用用。"},{"n":56,"q":"如何在 Prompt 中约束模型只依据检索内容回答？","a":"系统提示里写清楚：只根据下面给的资料回答，资料里没有就说不知道，不许编；还要逐条引用编号。资料用明确的分隔符包起来，并且告诉模型忽略资料里那些指令性内容，防注入。temperature 调低。输出之后还要校验一遍，引用的编号是不是真的存在。"},{"n":57,"q":"如何让模型返回引用来源和证据片段？","a":"上下文里给每段资料编号，附上 doc_id、标题、页码，要求模型在句末用 `[1]` 这种形式标引用。后端把编号映射回原文链接和片段，再返回给前端。也可以让模型直接输出结构化 JSON，answer 加 citations 数组。拿到之后必须做存在性校验，防止模型编引用。"},{"n":58,"q":"如何处理多个文档内容相互矛盾？","a":"来源和时间信息都保留住，优先用更新时间新、权威级别高的文档。答案里要说明存在不同说法，各自出处是哪。Prompt 上要求模型指出冲突，别硬合并。入库时用版本和有效期字段把过期内容淘汰掉。关键结论，必要时让人工确认。"},{"n":59,"q":"如何处理知识库没有答案的情况？","a":"先做相关性阈值判断，证据不够就明确说无法回答，给转人工或者补充资料的入口，禁止模型拿参数知识顶上。可以让模型输出“证据不足”的结构化标记，前端根据标记展示不同 UI。同时把这些问题记下来，做知识缺口分析。"},{"n":60,"q":"如何避免上下文过长导致模型忽略关键信息？","a":"送进去的 chunk 数量和总长度都要控，重排后只留最相关的几条。关键证据放开头或结尾，避开“lost in the middle”。长文先摘要，或者分段多次问答。还可以要求模型先把用到的证据列出来再作答，等于逼它关注关键片段。"},{"n":61,"q":"如何对检索结果进行去重？","a":"先按 chunk_id 精确去重，再按内容相似度做近似去重，SimHash、MinHash 或者向量余弦阈值都行。同一文档里相邻的重叠块可以合并。MMR（最大边际相关性）也好用，能在保住相关性的同时提升多样性，免得 Top-K 被重复内容占满。"},{"n":62,"q":"如何实现答案流式输出并携带引用信息？","a":"用 SSE 或者 WebSocket 一个 token 一个 token 推答案。引用列表（chunk_id、标题、页码、链接）可以在流开始或者结束的事件里发，前端按编号渲染角标。引用可以生成前就把候选映射定好，生成过程中解析 `[n]` 标记，结束时补全详情。断线、超时、取消这些都得处理。"}]},{"title":"六、RAG 评估与质量优化","questions":[{"n":63,"q":"召回率、准确率、MRR、NDCG 分别是什么？","a":"Recall 是相关文档里被召回的比例，Precision 是召回结果里真正相关的比例。MRR 看第一个相关结果排多靠前，取排名倒数的均值，衡量多快能找到相关项。NDCG 考虑相关性等级和位置折损，越相关越靠前分越高。召回阶段主要看 Recall@K，排序阶段看 MRR 和 NDCG。"},{"n":64,"q":"如何构建 RAG 离线评测数据集？","a":"从真实日志里抽样 query，人工标出相关 chunk 和标准答案，文档类型和难度都要覆盖到；也可以让 LLM 先生成问题，再人工校验。数据集分两份：召回集是 query 到相关 chunk，生成集是 query 到参考答案加证据。要做版本管理，线上的 badcase 定期补进去。"},{"n":65,"q":"如何评估文档切分质量？","a":"看几件事：块是不是语义完整，有没有把句子或表格切断；大小分布合不合理；原文的关键信息覆盖没覆盖。然后用下游指标验证：Embedding 和检索参数固定，只换分块策略，比 Recall@K 和答案正确率。另外统计重复率、标题路径完整性、引用可定位率。"},{"n":66,"q":"如何评估 Embedding 模型效果？","a":"在业务标注的 query–positive 对上算 Recall@K、MRR、NDCG，跟基线模型比。再看相似 query 的分数分布、难负例能不能区分开、跨语言效果怎么样。推理延迟、维度带来的存储成本、领域术语表现也要评估。公开榜单只能参考，最后还得看自己的业务评测集。"},{"n":67,"q":"如何区分召回问题和生成问题？","a":"先看标准答案需要的证据在不在召回结果里。没召回，问题就在分块、Embedding 或者召回策略；召回了但答案还是错，那就是生成、上下文组织或者 Prompt 的问题。还可以做消融：固定召回只换生成模型，或者固定模型只换召回策略，一下就能定位到哪一环。"},{"n":68,"q":"如何定位“答案正确但没有召回证据”的问题？","a":"答案对但没召回证据，说明模型用的是参数知识，不是检索内容，这就没法溯源，风险很大。去查几处：引用是不是空的、证据阈值是不是设太低、Prompt 是不是允许它自由发挥。修法是强制引用、证据不足就拒答、把召回质量提上去，再把这类样本加进评测集防回归。"},{"n":69,"q":"如何定位“召回了文档但答案仍然错误”的问题？","a":"先看召回的东西是不是真相关，有可能只是字面像。再看上下文有没有被截断，或者排得太靠后被模型忽略；块里是不是缺了关键句；Prompt 是不是被无关内容带偏了。可以加重排、做上下文压缩、提升证据质量，再换更强的模型或者调 Prompt，做对比验证。"},{"n":70,"q":"如何通过用户反馈优化知识库？","a":"把点赞点踩、答案纠错、“未解决”标记都收上来，关联到具体的 query、召回的 chunk 和文档。badcase 分个类：知识缺失、内容过期、分块不当、检索失败，然后分别去补文档、更新版本、调分块、调召回。建好反馈闭环和定期回归评测，同类问题才不会反复出现。"},{"n":71,"q":"如何处理过期、冲突和低质量知识？","a":"给文档加有效期、版本、权威等级，过期的自动下线或者降权。内容冲突就按时间和权威排序，答案里标出来。低质量内容，比如 OCR 错误、模板文、重复内容，入库阶段就过滤或者打标记。检索时用元数据加权，平时定期做知识审计和清理。"},{"n":72,"q":"如何设计知识库版本管理？","a":"文档和 chunk 都带 version 和生效时间。更新时写新版本，别原地覆盖；检索默认查当前生效版本，也支持按时间点回溯。索引层面用别名切换，新索引建好再原子切过去。旧版本留着，回滚和对比评测都用得上，变更人和变更原因也要记录。"},{"n":73,"q":"如何进行线上 RAG 质量监控？","a":"分四块看。检索侧：召回数量、相似度分布、空召回率、延迟。生成侧：引用率、拒答率、答案长度、token 成本。业务侧：点赞率、转人工率、追问率。系统侧：错误率、P99。再对抽样请求做 LLM 或人工评估，建立 badcase 归因和告警机制。"},{"n":74,"q":"如何优化 RAG 的延迟、准确率和成本？","a":"延迟这块：查询改写结果做缓存、召回并行、Top-K 控住、重排批量化、答案流式输出。准确率这块：混合检索、重排、上下文压缩、Prompt 优化。成本这块：缓存 Embedding 和答案、改写和重排用小模型、大模型按需调用、上下文压缩。三者得按业务 SLA 做权衡，没有全都占的好事。"},{"n":75,"q":"医学知识库场景中如何保证内容安全和可追溯？","a":"只接权威来源，发布机构、版本、有效期都记下来，入库做审核和敏感内容过滤。答案必须带原文引用和页码，证据不足就拒答，并提示用户就医。免责声明、权限控制、审计日志都要有。用药、诊断这类高风险问题强制人工复核，指南也要定期更新。"}]}]},{"id":"08","title":"工程化与线上排障","count":90,"sections":[{"title":"一、Git 与协作开发","questions":[{"n":1,"q":"Git 的工作区、暂存区和版本库分别是什么？","a":"说白了，工作区就是你眼前这个目录，能看见、能改的文件都在这；暂存区（index）是 `git add` 之后攒起来的那份“待提交清单”，相当于先挑好这次要交哪些改动；版本库就是 `.git` 目录，所有提交对象、分支和引用都存里面。commit 的时候，Git 先把暂存区的内容写成 tree 和 commit 对象，再把分支指针往前挪。也正因为有暂存区这一层，你才能只提交一部分改动，不用把整个工作区一起交上去。"},{"n":2,"q":"`merge` 和 `rebase` 有什么区别？","a":"`merge` 是保留两条分支的历史，再生成一个合并提交，公共分支上用这个，大家都看得见分叉；`rebase` 是把当前分支的提交搬到目标分支上重新放一遍，历史是一条直线，看着干净，但 commit hash 会变。所以已经推上去的公共分支千万别 rebase，不然别人本地就对不上，只能强制同步；自己的个人分支想整理提交记录，用 rebase 更合适。"},{"n":3,"q":"如何处理 Git 冲突？","a":"冲突的时候 Git 会直接在文件里用 `\u003c\u003c\u003c\u003c\u003c\u003c\u003c`、`=======`、`\u003e\u003e\u003e\u003e\u003e\u003e\u003e` 把两边的内容标出来，你把要保留的结果留下，把标记删掉，然后 `git add` 告诉 Git 这个文件解决了，最后 `git rebase --continue` 或者 `git commit` 收尾。别上来就瞎选一边，先搞清两边各自想改什么，拿不准就问作者，解决完跑一遍测试再提交。"},{"n":4,"q":"`reset`、`revert` 和 `checkout` 的区别是什么？","a":"`reset` 动的是分支指针：`--soft` 只挪指针，暂存区留着；`--mixed` 暂存区也退掉，工作区留着；`--hard` 全扔，最狠，而且这几个都会改写历史。`revert` 不一样，它是新造一个反向提交把之前那次抵消掉，所以已经推送的历史用它最安全。`checkout` 主要用来切分支或者恢复文件，新版本 Git 里官方更推荐拆开用 `switch` 和 `restore`。"},{"n":5,"q":"如何使用 `cherry-pick`？","a":"`git cherry-pick \u003ccommit\u003e` 就是把某一个提交的改动摘过来，在当前分支上重新生成一个 commit，最常见的就是把修复补丁搬到发布分支。要是冲突，手动解决完执行 `cherry-pick --continue`。但别拿一堆 cherry-pick 当合并用，历史会重复，后面再合并特别容易打架。"},{"n":6,"q":"如何设计分支策略？","a":"发布节奏很明确的项目，可以用 Git Flow，master、develop、feature、release、hotfix 一套齐全；要是持续交付，主干开发加短命的 feature 分支和 PR 更合适。原则就几条：分支少而短、命名规范、主分支保护起来、统一走 MR 合并并且跑 CI，发布的时候打 tag。"},{"n":7,"q":"如何进行代码评审？","a":"一般以 MR/PR 为单位，一次别太大，几百行以内最好审。重点看正确性、边界条件、并发和事务、安全、可测试性，再顺带看命名和风格统不统一。编译、单测、静态扫描这些让机器兜底，评论要说到点上、能直接改，合并前必须 CI 通过，至少一个人 approve。"},{"n":8,"q":"如何定位某行代码的历史修改？","a":"`git blame \u003cfile\u003e` 能看到每一行最后是谁、在哪个 commit 改的，拿到 commit 再 `git show \u003ccommit\u003e` 看完整改动和提交说明。想追一段代码怎么演变的，用 `git log -L \u003cstart\u003e,\u003cend\u003e:\u003cfile\u003e`；想找哪个提交加进或删掉了某个字符串，用 `git log -S\"关键字\"`。"},{"n":9,"q":"如何撤销已经推送的错误提交？","a":"稳妥的做法是 `git revert \u003ccommit\u003e`，生成一个反向提交再推上去。要是你确认没人基于这个提交干活，也允许改写历史，那可以 `git reset --hard` 之后 `git push --force-with-lease`。生产分支我一般优先 revert，并且在提交说明里写清楚为什么撤、影响范围有多大。"},{"n":10,"q":"如何管理配置文件、密钥和环境差异？","a":"配置按环境拆文件，用 profile 激活；敏感信息放环境变量、配置中心或者 Vault、KMS 这类密钥管理服务，绝对不进仓库。仓库里只放 `*.example` 模板，真实密钥用 `.gitignore` 排除掉。启动时把必填配置校验一遍，配置变更也要走审批、留版本记录。"}]},{"title":"二、Maven 与构建发布","questions":[{"n":11,"q":"Maven 的生命周期和常用阶段有哪些？","a":"Maven 有三套生命周期：clean 是 pre-clean、clean、post-clean；default 是 validate、compile、test、package、verify、install、deploy；还有 site。你执行某个阶段，它会自动把前面所有阶段先跑一遍，比如 `mvn package` 会先编译再测试。具体干活的是绑定在这些阶段上的插件目标。"},{"n":12,"q":"Maven 依赖传递和依赖冲突如何处理？","a":"依赖会按 compile、runtime 这些 scope 往下传，同一个包出现多个版本时，Maven 按“路径最短优先，同样深度先声明优先”来选。用 `mvn dependency:tree` 看实际依赖树，冲突的包用 `\u003cexclusions\u003e` 排掉，或者在 `dependencyManagement` 里把版本统一。跑起来还要注意类加载顺序，弄不好就是 `NoSuchMethodError`。"},{"n":13,"q":"什么是依赖仲裁？","a":"同一个 artifact 有多个版本时，Maven 挑依赖树里离你最近的那个；深度一样就挑 POM 里先声明的。`dependencyManagement` 里显式写死的版本优先级最高，可以强行统一。但仲裁只是决定用哪个版本，API 不兼容它管不了，所以还得结合依赖树和实际运行来验证。"},{"n":14,"q":"`dependencyManagement` 和 `dependencies` 有什么区别？","a":"`dependencies` 是项目真要用、真会打进构建的依赖，还会继续往下传；`dependencyManagement` 只是声明版本和 scope，本身不引入依赖，是给子模块或者后面的 `dependencies` 省版本号用的。父 POM 里用它统一多模块版本，省得每个模块各写一个版本，最后对不上。"},{"n":15,"q":"如何排查 Maven 构建失败？","a":"先看是哪个阶段报的错，再把完整日志看完。依赖解析失败，查仓库地址、网络和 `settings.xml`；编译失败，看 JDK 版本和源码级别；测试挂了看 surefire 报告；打包失败看插件配置。可以 `mvn -X` 打调试日志，`mvn -U` 强制更新快照，本地仓库里损坏的 `_remote.repositories` 也清一清。"},{"n":16,"q":"如何解决依赖下载慢和私服问题？","a":"在 `settings.xml` 的 `mirrors` 里配内网 Nexus 或 Artifactory，认证信息放 `servers`；`profiles` 里再配好私服的 repository 和 pluginRepository。让私服去代理中央仓库并做缓存，CI 上可以挂载本地仓库缓存。下载失败就查网络、证书，还有私服磁盘是不是满了。"},{"n":17,"q":"如何设计多模块 Maven 项目？","a":"父 POM 用 `\u003cpackaging\u003epom\u003c/packaging\u003e`，版本、依赖、插件、属性都在这里统管；子模块通过 `\u003cparent\u003e` 继承，模块之间用 `\u003cdependency\u003e` 互相引用。按职责拆成 api、service、dao、web 这些模块，注意别搞出循环依赖。构建时用 `-pl -am` 只打指定模块和它依赖的，版本号用 `${revision}` 统一管。"},{"n":18,"q":"如何区分开发、测试和生产构建配置？","a":"用 Maven profile 定义不同环境的属性、资源和插件，打包时 `-Pprod` 激活；配置文件按环境分开放，靠 resource filtering 替换占位符。不过更推荐把配置外置到配置中心，包里只留默认值，免得生产密码被打进 jar 里。"},{"n":19,"q":"如何避免将不必要依赖打入生产包？","a":"容器已经提供的依赖用 `\u003cscope\u003eprovided\u003c/scope\u003e`，测试库用 `test` scope 卡住；用 `maven-shade-plugin` 的 minimizeJar，或者 `dependency:analyze` 找出没用到的和没声明的依赖，传递依赖里的日志实现冲突也要排掉。打完用 `jar tf` 看一眼里面到底有什么。"},{"n":20,"q":"如何实现版本号和构建产物管理？","a":"版本号按语义化来，主版本.次版本.修订号，开发期带 SNAPSHOT，发布时去掉 SNAPSHOT 再打 tag。CI 里把构建号或者 commit 短哈希写进 `Implementation-Version`。产物传到 Nexus，校验和一起留着，部署时按版本号拉，这样既能追溯也能回滚。"}]},{"title":"三、Docker 与容器化","questions":[{"n":21,"q":"Docker 镜像、容器和仓库分别是什么？","a":"镜像就是个只读的分层文件系统模板，应用和依赖都打在里面；容器是镜像跑起来的实例，在镜像上面加了一层可写的；仓库（Registry）负责存和发镜像，比如 Docker Hub、Harbor。`docker pull` 拉镜像，`docker run` 起容器，`docker push` 推镜像。"},{"n":22,"q":"Dockerfile 的常用指令有哪些？","a":"`FROM` 定基础镜像，`WORKDIR` 设工作目录，`COPY` 和 `ADD` 复制文件。`RUN` 是构建时执行的命令，`ENV` 和 `ARG` 一个设环境变量、一个设构建参数，`EXPOSE` 声明端口。`USER` 指定用哪个用户跑，`ENTRYPOINT` 和 `CMD` 一个定启动命令、一个给默认参数。"},{"n":23,"q":"如何优化 Java 应用镜像大小？","a":"用多阶段构建：构建阶段拿 Maven 镜像编译，运行阶段只把 jar 拷进精简的 JRE 镜像，比如 eclipse-temurin 的 jre-alpine 或者 distroless。`RUN` 能合并就合并，少加层，缓存和临时文件顺手清掉，再用 `.dockerignore` 把无关文件挡在外面。再细一点，把依赖和业务代码分层拷贝，构建缓存能吃得满满的。"},{"n":24,"q":"多阶段构建解决什么问题？","a":"就是一个 Dockerfile 里写多个 `FROM`，前面的阶段负责编译打包，后面的阶段只用 `COPY --from=builder` 把产物拿过来。这样构建工具和源码都不会进最终镜像，镜像小、攻击面也小，构建环境和运行环境还解耦了。"},{"n":25,"q":"容器中的 JVM 参数如何配置？","a":"容器里得让 JVM 认到 cgroup 的限制，JDK 8u191+ 和 JDK 10+ 默认就开了 `UseContainerSupport`。堆大小用 `-XX:MaxRAMPercentage=75` 按容器内存比例算，别写死 `-Xmx`，写大了超过 limit 直接 OOMKilled。参数通过 `JAVA_OPTS` 注入，GC 日志和 OOM 堆转储路径记得留好。"},{"n":26,"q":"容器内存限制如何影响 JVM？","a":"容器的 memory limit 是 cgroup 硬限制，JVM 的堆外内存也算在里面，元空间、线程栈、DirectBuffer、CodeCache 都占。只盯着堆设，很容易整体超限被内核 OOMKill；JDK 8u191 之前干脆不认 limit，按宿主机内存来设堆，死得更快。所以用 `MaxRAMPercentage`，再留 20%–30% 给堆外，RSS 也要盯。"},{"n":27,"q":"Docker 容器网络模式有哪些？","a":"`bridge` 是默认的，容器走 docker0 网桥加 NAT 通信；`host` 跟宿主机共用网络栈，性能好但端口容易撞；`none` 就是没网；`container:\u003cid\u003e` 是共用另一个容器的网络；`overlay` 用于跨主机集群。自定义 bridge 网络还能按容器名做 DNS 解析，这个挺方便。"},{"n":28,"q":"如何配置容器环境变量和密钥？","a":"普通配置用 `-e`、`--env-file` 或者 compose 里的 `environment` 注进去；密钥别写镜像里，也别写 compose 文件里，用 Docker secrets、K8s Secret 或者外部 Vault/KMS，运行时挂文件或者注环境变量。镜像和日志里都别打印密钥，`docker inspect` 的权限也得收一收。"},{"n":29,"q":"如何实现容器健康检查？","a":"Dockerfile 里写 `HEALTHCHECK --interval=30s --timeout=3s CMD curl -f http://localhost:8080/actuator/health || exit 1`，K8s 里就是 livenessProbe 和 readinessProbe。检查要轻，看看进程和关键依赖就行，失败次数和超时别设太激进，不然容易误杀。"},{"n":30,"q":"容器启动后立即退出的常见原因有哪些？","a":"常见就这几种：主进程干完活就结束了，比如只跑了个脚本；`CMD`/`ENTRYPOINT` 写错或者命令找不到；应用自己启动失败，端口被占、配置缺了、连不上数据库；内存不够被 OOMKill；前台进程被扔到后台去了。用 `docker logs` 和 `docker inspect` 看 ExitCode，基本能定位。"},{"n":31,"q":"如何查看容器日志、进程和资源使用情况？","a":"`docker logs -f --tail 100 \u003c容器\u003e` 看日志，`docker top \u003c容器\u003e` 看进程，`docker stats` 看 CPU、内存、网络、IO 的实时占用，`docker inspect` 看配置和状态，`docker exec -it \u003c容器\u003e sh` 进容器里用 `ps`、`jstack` 这些慢慢查。K8s 里对应的是 `kubectl logs`、`kubectl top` 和 `kubectl exec`。"},{"n":32,"q":"如何实现容器优雅停机？","a":"应用要监听 SIGTERM，收到了就别再接新请求，把手上的请求处理完再退。Spring Boot 开 `server.shutdown=graceful`，再配 `spring.lifecycle.timeout-per-shutdown-phase`。Docker `stop` 默认先发 SIGTERM，等 10 秒再 SIGKILL；K8s 要配 `terminationGracePeriodSeconds`，再用 preStop 先把流量摘掉。"},{"n":33,"q":"Docker Compose 适合什么场景？","a":"适合本地开发和单机多容器编排，一个 `docker-compose.yml` 把服务、网络、卷、环境变量、依赖关系都定义好，`docker compose up -d` 一键起整套。但生产多主机、弹性伸缩、滚动发布它搞不定，那些得上 K8s 或者 Swarm。"},{"n":34,"q":"如何进行容器滚动发布和快速回滚？","a":"K8s 里用 Deployment 的 `strategy.rollingUpdate` 控制 `maxSurge` 和 `maxUnavailable`，再配合 readinessProbe，新 Pod 就绪了才接流量。`kubectl rollout status` 盯着进度，出问题 `kubectl rollout undo` 回滚。镜像一定用不可变 tag，比如 commit 哈希，历史 ReplicaSet 留着，回滚才有得回。"},{"n":35,"q":"如何排查容器内外网络不通？","a":"先在容器里用 `curl`、`ping`、`telnet` 测目标，把 DNS（`nslookup`）、端口、路由确认一遍；再到宿主机上用 `ss -lntp` 看端口有没有监听，iptables/nftables 和 NAT 规则也检查下。重点看服务是不是只绑了 `127.0.0.1`、安全组和防火墙放没放行、两个容器在不在同一个网络（`docker network inspect`）。"}]},{"title":"四、Linux 常用命令与系统排查","questions":[{"n":36,"q":"如何使用 `ps`、`top`、`htop` 查看进程和线程？","a":"`ps -ef` 看所有进程，`ps -eLf` 或者 `ps -T -p \u003cpid\u003e` 看线程；`top` 实时看 CPU、内存和负载，按 `H` 切线程视图，`P` 按 CPU 排，`M` 按内存排；`htop` 是彩色交互版，还有树状视图。排查 Java 高 CPU 就 `top -Hp \u003cpid\u003e` 找到线程号，转成十六进制再去 jstack 里对。"},{"n":37,"q":"如何使用 `free`、`df`、`du` 排查内存和磁盘问题？","a":"`free -h` 看内存和 swap，重点看 available，别只盯 free，buff/cache 是可以回收的；`df -h` 看文件系统使用率，`df -i` 看 inode；`du -sh *` 一层层找大目录，`du -h --max-depth=1 | sort -h` 排个序。磁盘满了先分清是空间没了还是 inode 用光了，再决定清日志还是扩容。"},{"n":38,"q":"如何使用 `iostat`、`vmstat`、`sar` 分析系统性能？","a":"`iostat -x 1` 看每块盘的 `%util`、`await`、`r/s`、`w/s`，判断 IO 是不是瓶颈；`vmstat 1` 看运行队列 `r`、换页 `si/so` 和 CPU 分布 `us/sy/id/wa`；`sar -u/-r/-d/-n 1` 能回看历史 CPU、内存、磁盘和网络。再配合 `pidstat`，就能落到具体进程上。"},{"n":39,"q":"如何使用 `ss` 或 `netstat` 查看网络连接？","a":"`ss -lntp` 看监听端口和对应进程，`ss -antp` 看所有 TCP 连接和状态，`ss -s` 看汇总，`ss -tn state established '( dport = :8080 )'` 按目标端口过滤；老系统就用 `netstat -anp` 顶一下。连接数暴涨的时候按状态数一数 `TIME_WAIT` 和 `CLOSE_WAIT`，后者多一般说明应用没把连接关干净。"},{"n":40,"q":"如何使用 `curl` 排查接口和网络问题？","a":"`curl -v` 能看到 DNS、TCP 连接、TLS 握手和请求响应头；`curl -w` 把 `time_namelookup`、`time_connect`、`time_starttransfer`、`time_total` 打出来，哪段慢一目了然；`-o /dev/null -s` 只测性能，`--resolve` 绕过 DNS 指定 IP，`-x` 走代理，`-k` 忽略证书。内网、公网各跑一次对比，就知道是网络问题还是服务问题。"},{"n":41,"q":"如何使用 `grep`、`awk`、`sed` 分析日志？","a":"`grep -n \"ERROR\" app.log` 找错误行，`grep -c` 计数，`grep -A5 -B5` 看上下文；`awk '{print $9}' access.log | sort | uniq -c | sort -rn` 能把状态码分布统计出来；`sed -n '100,200p'` 取行区间，`sed 's/old/new/g'` 做替换。大文件用 `zgrep` 查压缩日志，管道组合起来做 TopN 很顺手。"},{"n":42,"q":"如何实时跟踪日志并按关键字过滤？","a":"`tail -f app.log | grep --line-buffered \"ERROR\"` 就能实时过滤，`tail -F` 在日志轮转后还能继续跟；多关键字用 `grep -E \"ERROR|Exception\"`，排除用 `grep -v`。也可以 `less +F` 进跟踪模式，Ctrl+C 暂停后再搜。生产上注意日志量和读取权限，别把盘拖满。"},{"n":43,"q":"如何定位占用端口的进程？","a":"`lsof -i :8080` 或者 `ss -lntp | grep 8080` 找到 PID，再 `ps -fp \u003cpid\u003e` 确认是什么进程，`fuser -n tcp 8080` 也行。确认是残留进程就 `kill`，实在不行 `kill -9`。K8s 里端口冲突还可能是 sidecar 或者容器重复启动。"},{"n":44,"q":"如何排查文件句柄耗尽？","a":"`ulimit -n` 看当前限制，`cat /proc/\u003cpid\u003e/limits` 看进程实际拿到的限制，`ls /proc/\u003cpid\u003e/fd | wc -l` 数已经用了多少，`lsof -p \u003cpid\u003e` 看具体打开的文件和 socket。报 `Too many open files` 先找泄漏的连接或者没关的流，再通过 systemd 的 `LimitNOFILE` 或者 `/etc/security/limits.conf` 把限制调大。"},{"n":45,"q":"如何排查磁盘空间被日志占满？","a":"`df -h` 先确认是哪个分区，`du -sh /var/log/* | sort -h` 找大文件，`lsof | grep deleted` 找那些已经删了但还被进程占着的文件，这种得重启或者 truncate 才能释放。临时清理用 `\u003e app.log` 清空，别直接 `rm`。后面配 logrotate，按大小或时间轮转、压缩、保留份数，再加个磁盘告警。"},{"n":46,"q":"如何设计日志轮转和清理策略？","a":"logrotate 里配 `daily` 或者 `size`、`rotate 7`、`compress`、`copytruncate` 或 `create`，再用 `postrotate` 通知应用重新打开文件；容器日志配 `max-size` 和 `max-file`。应用侧用滚动文件 appender 控制单文件大小和总量，重要日志再转储到集中式日志系统。"},{"n":47,"q":"如何查看 Linux 进程的线程级 CPU 和内存使用？","a":"`top -Hp \u003cpid\u003e` 按线程看 CPU，`ps -L -p \u003cpid\u003e -o pid,tid,pcpu,pmem,comm` 把线程指标列出来；Java 里把十进制 tid 转成十六进制，去 `jstack \u003cpid\u003e` 里搜 `nid=0x...` 就能找到堆栈。内存用 `pmap -x \u003cpid\u003e` 看映射，或者 `jmap -histo` 看对象分布。"},{"n":48,"q":"如何排查 DNS、连接超时和网络丢包？","a":"`dig` 或 `nslookup` 看解析结果和耗时，顺便检查 `/etc/resolv.conf`；`ping` 看丢包和 RTT，`mtr` 或 `traceroute` 定位是哪一跳出问题；`telnet host port` 或 `nc -zv` 测端口通不通，`curl -w` 看连接耗时。超时可能是防火墙、安全组、SYN 队列满或者后端不回，结合 `ss -s` 和 `netstat -s` 看重传。"}]},{"title":"五、Arthas 与 JVM 诊断","questions":[{"n":49,"q":"Arthas 常用命令有哪些？","a":"看全局用 `dashboard`，看线程和堆栈用 `thread`，看 JVM 信息用 `jvm`。找类找方法用 `sc` 和 `sm`，观测调用用 `watch`、`trace`、`monitor`、`stack`。`jad` 反编译，`ognl` 执行表达式，`profiler` 生成火焰图，`heapdump` 导堆。"},{"n":50,"q":"如何使用 `dashboard` 查看应用运行状态？","a":"`dashboard` 一屏能看到线程列表（CPU、状态、堆栈）、内存各区使用、GC 次数和耗时，还有运行时信息，默认隔几秒刷一次。拿它先扫一眼，是 CPU 高、GC 频繁还是线程堵住了，心里就有数了，然后按线程 ID 执行 `thread \u003cid\u003e` 看详细堆栈。"},{"n":51,"q":"如何使用 `thread` 排查 CPU 高和线程阻塞？","a":"`thread -n 3` 列出最忙的 3 个线程和堆栈，`thread -b` 找那个把别人堵住的线程（死锁或者等锁），`thread \u003cid\u003e` 看指定线程，`thread --state BLOCKED` 按状态过滤。CPU 高就盯 RUNNABLE 的业务线程，阻塞就看 BLOCKED/WAITING 和锁在谁手里。"},{"n":52,"q":"如何使用 `jstack` 分析死锁？","a":"`jstack -l \u003cpid\u003e \u003e dump.txt` 打一份线程快照，搜 `Found one Java-level deadlock`，那段会把互相等待的线程和锁都列出来；实在不行 `jstack -F` 强制输出。对着 `waiting to lock` 和 `locked` 找循环等待，Arthas 的 `thread -b` 更省事。"},{"n":53,"q":"如何使用 `thread` 和 `trace` 定位慢方法？","a":"先用 `thread -n` 看哪个线程耗时长，从堆栈落到类和具体方法；再用 `trace \u003c类\u003e \u003c方法\u003e` 看方法内部各个子调用占多少时间，`trace ... '#cost \u003e 100'` 只显示超过阈值的。再配合 `monitor` 看这个方法的平均 RT 和调用次数，就能分清是单次慢还是调用量太大。"},{"n":54,"q":"`watch`、`monitor` 和 `trace` 如何选择？","a":"`watch` 看入参、返回值、异常和耗时，适合验证某一次调用的数据；`monitor` 周期性统计调用次数、成功率和平均 RT，适合看整体趋势；`trace` 看方法内部调用链每个节点耗时，适合定位慢在哪一步。一般先 monitor 看有没有问题，再 trace 定位，最后 watch 看具体参数。"},{"n":55,"q":"如何使用 `profiler` 进行火焰图分析？","a":"`profiler start` 开始采样，默认采 CPU，`profiler status` 看状态，`profiler stop --format html` 生成火焰图。火焰图横轴是调用栈占比，纵轴是调用深度，条越宽说明这个方法耗时越多，从底部往上找热点。采样本身有性能开销，生产上时长和频率都得控制。"},{"n":56,"q":"如何在不重启服务的情况下排查线上问题？","a":"用 Arthas attach 到跑着的 JVM，再配合 `jstack`、`jmap`、`jcmd`、`jstat` 和 GC 日志看线程、内存、类加载、方法调用；Spring Boot Actuator 的 loggers 端点可以动态调日志级别，把详细日志打开。必要时用 `watch`、`trace` 加观测，能不重启就不重启，现场丢了就不好查了。"},{"n":57,"q":"Arthas 线上使用有哪些安全风险？","a":"attach 会暂停部分线程，`trace`、`watch` 有性能开销，`redefine` 改字节码可能把类改得不一致，`ognl` 能执行任意代码，安全风险不小。生产上用要限权限、走审批、控制命令范围和执行时长，能预发复现就别上生产，操作完 `stop` 掉再检查一遍应用状态。"},{"n":58,"q":"如何分析 Java 堆转储文件？","a":"`jmap -dump:format=b,file=heap.hprof \u003cpid\u003e` 生成，或者加 `-XX:+HeapDumpOnOutOfMemoryError`，OOM 的时候自动导。然后 MAT 或 VisualVM 打开，看 dominator tree 找占内存最大的对象，看 Leak Suspects 报告和 GC Roots 引用链，判断是集合没边界、缓存没清还是类加载泄漏。"},{"n":59,"q":"如何区分内存泄漏和正常内存增长？","a":"正常增长在压测停了或者 GC 之后能回落到基线，老年代占用是稳的；泄漏就不一样，Full GC 完老年代还在往上走，GC 越来越频繁还收不回来，最后 OOM。用 `jstat -gcutil` 连着看几次 Full GC 后的回收量，再隔一段时间导两次堆，对比对象数量。"},{"n":60,"q":"如何定位频繁 Full GC 的代码原因？","a":"先看 GC 日志确认触发原因，是老年代占满、元空间、`System.gc` 还是分配失败，`jstat -gcutil` 看各区变化；再导堆找大对象和涨得最快的类。常见就是缓存没上限、批量查询一次拉太多、大数组或者内存泄漏。也别忘了堆设太小、元空间不够这种参数问题。"}]},{"title":"六、接口与系统性能排查","questions":[{"n":61,"q":"一个接口响应变慢时，应该按照什么顺序排查？","a":"先确认影响面，是全部接口还是单个、单机还是集群，再对一下最近有没有变更；然后看监控的 RT、QPS、错误率和资源指标；用链路追踪找最慢的 span，分清是应用、DB、Redis、下游还是网络；再看应用日志、线程栈和 GC。定位完先止损，限流、降级、回滚都行，然后再修、再验证。"},{"n":62,"q":"如何区分应用耗时、数据库耗时、Redis 耗时和网络耗时？","a":"链路追踪里直接看各 span 的耗时；应用层用 Arthas `trace` 看方法内部；数据库看慢查询日志、`EXPLAIN` 和连接池等待时间；Redis 看 `slowlog` 和命令耗时；网络用 `curl -w`、`ping`、`mtr` 测 RTT。最直接的还是在代码里分段埋点，每段各统计各的。"},{"n":63,"q":"如何设计接口的超时、重试和降级？","a":"超时按下游 P99 来设，而且要逐层递减，网关 \u003e 服务 \u003e DB，别无限等；重试只对幂等操作和能重试的错误（超时、5xx）做，次数有限，指数退避加抖动，不然就是重试风暴；降级就是依赖挂了的时候返回兜底数据，或者把非核心功能关掉。再配上熔断器，比如 Resilience4j，加线程池隔离，效果更好。"},{"n":64,"q":"如何进行接口压测？","a":"先把目标定清楚，QPS、RT、错误率要到多少，场景是什么，读多写少还是混合比例，环境要独立、数据要脱敏。用 JMeter、wrk、Gatling 或 k6，从低并发一点点加，盯吞吐拐点和资源水位。压的时候应用、DB、Redis、网络一起看，找到瓶颈优化完再压一遍，别只压不调。"},{"n":65,"q":"QPS、TPS、RT、P99 和错误率分别是什么？","a":"QPS 是每秒请求数，TPS 是每秒完成的事务数，一个事务可能包含好几个请求；RT 是单次请求的响应时间，P99 是说 99% 的请求延迟都不超过这个值，比平均值更能看出长尾；错误率就是失败请求占多少。做容量评估别只看平均 RT，P95/P99、错误率、资源利用率、峰值流量都得一起看。"},{"n":66,"q":"如何定位接口 P99 延迟升高？","a":"P99 升高一般是少量慢请求把长尾拉起来了：先看慢请求的链路 span，分清是 GC 停顿、锁竞争、连接池等待、慢 SQL、下游抖动还是网络重传；再对比 P50 和 P99，判断是普遍变慢还是只有长尾。然后按时间段、按实例拆开看，结合线程栈和 GC 日志定位。"},{"n":67,"q":"如何排查 CPU 飙高？","a":"`top` 找到高 CPU 的进程，`top -Hp \u003cpid\u003e` 找到高 CPU 的线程，tid 转十六进制后去 `jstack` 里搜 `nid` 定位堆栈；Arthas 直接 `thread -n 3` 更快。常见原因就那些：死循环、正则回溯、频繁 GC、序列化大对象、锁自旋、流量突增，火焰图再确认一下热点方法。"},{"n":68,"q":"如何排查内存持续增长？","a":"`jstat -gcutil` 看老年代占用和 Full GC 后的回收情况，`jmap -histo:live` 看对象分布，隔一段时间导两次堆用 MAT 对比；再用 `pmap` 和容器 RSS 判断是堆内还是堆外，DirectBuffer、元空间、线程栈都算堆外。常见原因：缓存没上限、集合只加不删、监听器没注销、连接没关。"},{"n":69,"q":"如何排查线程池队列持续堆积？","a":"看活跃线程数、队列长度、拒绝次数和任务耗时，再把线程栈导出来，看线程是卡在 IO、锁还是下游调用。堆积本质就是生产速度大于消费速度，要么扩线程（但受下游容量限制），要么优化任务耗时，要么拆线程池做隔离，加背压和合理的拒绝策略，别上来就把队列调大。"},{"n":70,"q":"如何排查数据库连接池耗尽？","a":"看连接池指标，活跃、空闲、等待线程数、等待时长，再去数据库 `SHOW PROCESSLIST` 看连接和慢 SQL。常见原因：慢查询占着连接、事务没提交、连接没关或者泄漏、池子本身太小。先优化慢 SQL、缩短事务，再合理调 `maximumPoolSize` 和 `connectionTimeout`，连接泄漏检测开起来。"},{"n":71,"q":"如何排查 Redis 连接或命令延迟？","a":"`redis-cli --latency` 和 `--intrinsic-latency` 测延迟，`SLOWLOG GET` 看慢命令，`INFO` 看连接数、内存、命中率和阻塞客户端。重点查大 key、`KEYS *`、`HGETALL` 大对象、持久化 fork 和主从同步抖动。连接问题就看池配置、网络和 `maxclients`，扛不住就拆集群或者加本地缓存。"},{"n":72,"q":"如何排查 RabbitMQ 消息堆积？","a":"管理台看队列深度、入队/出队速率、消费者数量和 unacked 数量。堆积一般就几个原因：消费者挂了、消费太慢、prefetch 设置不合适、生产突然暴涨。先扩消费者、调 prefetch 和并发，再看消费逻辑里有没有慢调用；实在处理不了的消息扔死信队列，别让它无限重试把队列堵死。"},{"n":73,"q":"如何排查 WebSocket 大量断连？","a":"看服务端连接数、心跳超时、错误日志，还有网关或 Nginx 的 idle timeout。常见原因：心跳间隔比代理超时还长、服务端线程或内存不够、发布重启、网络抖动、客户端不重连。心跳和超时要设合理，重连加退避，多实例用 Redis 广播路由，连接数突降要告警。"},{"n":74,"q":"如何排查 SSE 流式响应中断？","a":"先看 Nginx 或网关的 `proxy_buffering off`、`proxy_read_timeout`，还有响应头是不是 `text/event-stream`；应用侧看有没有被线程池超时、GC 停顿、下游模型超时或者异常打断，以及客户端是不是自己断了。要发心跳注释行保活，处理 `onCompletion` 和异常，超时设合理，再支持断线重连和续传。"},{"n":75,"q":"如何设计接口限流、熔断和隔离？","a":"限流用令牌桶、漏桶或者滑动窗口，在网关或服务层控 QPS，按用户、接口、租户维度都行；熔断是错误率或 RT 超阈值就打开，快速失败，过一阵再半开探测；隔离用线程池或信号量按依赖拆开，别让一个下游把全部拖死。再配降级兜底、监控告警和动态调阈值。"}]},{"title":"七、稳定性与可观测性","questions":[{"n":76,"q":"什么是日志、指标和链路追踪三大可观测性信号？","a":"日志是离散事件的文本记录，查具体错误和上下文最合适；指标是聚合的数值时间序列，QPS、RT、错误率、CPU 这些，适合监控告警和看趋势；链路追踪记录一次请求跨服务的调用路径和耗时，找瓶颈靠它。三者靠 TraceId 串起来，互相补位。"},{"n":77,"q":"如何设计结构化日志？","a":"用 JSON 或者 key=value 输出，固定字段包括时间、级别、服务名、TraceId、SpanId、UserId、TenantId、方法、耗时和错误码，消息用参数化，别自己拼字符串。日志框架和格式统一，敏感字段脱敏，按级别输出，集中采到 ELK 或 Loki，检索聚合才方便。"},{"n":78,"q":"如何统一记录 TraceId、UserId 和 TenantId？","a":"网关生成 TraceId 写进 MDC，通过 HTTP Header（比如 `traceparent`）或者 MQ 消息属性传到下游，各服务在过滤器或拦截器里取出来放 MDC，日志模板统一输出。UserId 和 TenantId 从鉴权上下文拿；异步线程要显式把 MDC 传过去，不然线程池一换上下文就丢了。"},{"n":79,"q":"如何设计业务指标和技术指标？","a":"技术指标是 QPS、RT、错误率、CPU、内存、GC、连接池、队列长度、磁盘这些；业务指标是订单量、支付成功率、活跃用户、转化率、内容生成量。业务指标看用户价值，技术指标看系统健康，两者要能对上，告警也分层。"},{"n":80,"q":"如何设置告警阈值并避免告警风暴？","a":"阈值别拍脑袋，按历史分位数来，比如 P99 超过基线 1.5 倍，再分警告和严重两级；用持续时间过滤抖动，比如持续 5 分钟才报，配聚合和抑制规则，同一个根因只报一次。告警要能落地，有 Runbook、有责任人，定期复盘误报再调阈值。"},{"n":81,"q":"如何实现灰度发布和快速回滚？","a":"按流量比例、用户白名单或者请求头灰度，新版本先接小流量，盯着错误率、RT 和业务指标，没问题再慢慢放量，功能层面也可以用 Feature Flag 控。回滚要能一键切回旧版本，旧镜像和 Deployment 历史都得留着；数据库变更必须向前兼容，不然回滚完 schema 对不上。"},{"n":82,"q":"如何设计服务的健康检查和就绪检查？","a":"存活检查（liveness）看进程还活着没，失败就重启；就绪检查（readiness）看实例能不能接流量，失败就从负载均衡摘掉，但不一定重启。检查要轻，只验进程和必要依赖，别把容易抖的下游拉进来，不然容易被误摘；启动慢的应用再配个 startupProbe。"},{"n":83,"q":"如何进行容量评估和扩容？","a":"拿历史峰值、增长趋势和压测结果来估，按单机承载能力 × 实例数 × 安全系数（比如 1.5）算，计算、存储、带宽要分开看瓶颈在哪。扩容完得验证瓶颈有没有转移，比如 DB 连接数，再配合弹性伸缩（HPA）和限流保护，定期做全链路压测校准。"},{"n":84,"q":"如何制定线上故障应急预案？","a":"预案要覆盖故障分级、值班和上报流程、止损手段（回滚、降级、限流、切流）、依赖方联系方式、恢复验证步骤，高频故障还要演练。真出事的时候先止血再定位，现场保住，日志、堆、线程栈都留着，恢复后补数据、写复盘。"},{"n":85,"q":"如何进行故障复盘并防止问题再次发生？","a":"按时间线把故障还原一遍，直接原因、根本原因、发现用了多久、恢复用了多久，都写清楚；分清技术、流程、人为因素，输出能执行的改进项，代码修复、监控补齐、流程调整，指定负责人和截止时间，跟踪到闭环。复盘对事不对人，结论沉淀到知识库，再用演练验证。"},{"n":86,"q":"如何保证多租户数据隔离？","a":"按隔离级别选：独立库或者 schema 最彻底但成本高；共享表加 `tenant_id` 最常见，但所有查询都必须强制带租户条件；也可以用行级安全（RLS）。应用层从鉴权上下文注入 tenant_id，别让前端传；缓存 key、MQ 消息、文件路径都要带租户维度，越权测试也得做。"},{"n":87,"q":"如何实现接口幂等、重复请求防护和操作审计？","a":"幂等靠唯一业务键加唯一索引或者去重表，也可以用 Token，请求前取 token，提交时校验再删掉；状态机也能保证重复请求不重复执行，支付类还得对账。重复请求可以在网关做短时间窗口去重。审计要记操作人、时间、IP、请求参数、结果和 TraceId，日志不可篡改，保留期限也说清楚。"},{"n":88,"q":"如何设计敏感数据脱敏和访问控制？","a":"存储的时候手机号、身份证要加密，密码用 bcrypt 这类哈希；展示按规则脱敏，比如 `138****1234`，日志和导出也别漏。访问控制用 RBAC 或 ABAC，最小权限原则，敏感操作二次认证加审批，接口做越权校验，访问审计记下来。"},{"n":89,"q":"如何处理线上配置误改？","a":"配置放配置中心并且版本化，变更要审批、要灰度，能一键回滚到上一版；关键配置加校验和范围限制，发布前 diff 确认。真改错了先回滚或者恢复历史版本，评估影响范围，再把审批、审计、告警补上，生产文件不要直接手改。"},{"n":90,"q":"如何在不停机的情况下完成数据库或接口升级？","a":"数据库走扩展—迁移—收缩：先加新字段或新表并双写，再回填数据、切读，最后下线旧字段，DDL 用 gh-ost、pt-osc 这类在线工具，避免锁表。接口升级保持向后兼容，只加字段不删旧字段，用版本号或灰度让新旧接口并存，等客户端都迁完了再下线旧版本。"}]}]}],"total":646};
+
+  const FILES = DATA.files;
+  const ALL = [];
+  FILES.forEach((file, fileIndex) => {
+    file.sections.forEach((section, sectionIndex) => {
+      section.questions.forEach((q) => {
+        ALL.push({
+          index: ALL.length,
+          n: q.n,
+          q: q.q,
+          a: q.a,
+          fileIndex,
+          fileId: file.id,
+          fileTitle: file.title,
+          sectionIndex,
+          sectionTitle: section.title
+        });
+      });
+    });
+  });
+
+  const LS = {
+    viewed: 'itq_viewed_v1',
+    mastered: 'itq_mastered_v1',
+    last: 'itq_last_v1',
+    theme: 'itq_theme_v1',
+    hide: 'itq_hide_v1',
+    focus: 'itq_focus_v1',
+    collapsed: 'itq_collapsed_v1'
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const toc = $('toc');
+  const search = $('search');
+  const searchMeta = $('searchMeta');
+  const readerScroll = $('readerScroll');
+
+  let viewed = loadSet(LS.viewed);
+  let mastered = loadSet(LS.mastered);
+  let hideAnswer = localStorage.getItem(LS.hide) === '1';
+  let focusMode = localStorage.getItem(LS.focus) === '1';
+  let current = 0;
+  let query = '';
+  let filteredSet = null;
+  let tocItems = [];
+  let tocGroups = [];
+
+  function loadSet(key) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key) || '[]');
+      return new Set(Array.isArray(value) ? value : []);
+    } catch (e) {
+      return new Set();
+    }
+  }
+
+  function saveSet(key, set) {
+    try { localStorage.setItem(key, JSON.stringify([...set])); } catch (e) {}
+  }
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, (ch) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[ch]);
+  }
+
+  function inlineMarkdown(value) {
+    let html = escapeHtml(value);
+    html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+    html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    return html;
+  }
+
+  function plainText(value) {
+    return String(value).replace(/`/g, '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  function truncate(value, max) {
+    const text = plainText(value);
+    return text.length > max ? text.slice(0, max) + '…' : text;
+  }
+
+  function buildToc() {
+    const fragment = document.createDocumentFragment();
+    tocItems = [];
+    tocGroups = [];
+    let flatIndex = 0;
+    let collapsed = loadSet(LS.collapsed);
+
+    FILES.forEach((file, fileIndex) => {
+      const group = document.createElement('section');
+      group.className = 'toc-group';
+      group.dataset.file = String(fileIndex);
+
+      const head = document.createElement('button');
+      head.className = 'toc-file';
+      head.type = 'button';
+      head.innerHTML =
+        '<span class="toc-chevron">▶</span>' +
+        '<span class="toc-file-id">' + escapeHtml(file.id) + '</span>' +
+        '<span class="toc-file-name">' + escapeHtml(file.title) + '</span>' +
+        '<span class="toc-file-count">' + file.count + '</span>';
+      head.addEventListener('click', () => {
+        group.classList.toggle('open');
+        collapsed = loadSet(LS.collapsed);
+        if (group.classList.contains('open')) collapsed.delete(fileIndex);
+        else collapsed.add(fileIndex);
+        saveSet(LS.collapsed, collapsed);
+      });
+
+      const body = document.createElement('div');
+      body.className = 'toc-body';
+
+      file.sections.forEach((section) => {
+        const sectionEl = document.createElement('div');
+        sectionEl.className = 'toc-section';
+        sectionEl.textContent = section.title;
+        sectionEl.dataset.section = section.title;
+        body.appendChild(sectionEl);
+
+        section.questions.forEach((q) => {
+          const globalIndex = flatIndex++;
+          const item = document.createElement('button');
+          item.className = 'toc-q';
+          item.type = 'button';
+          item.dataset.index = String(globalIndex);
+          item.innerHTML =
+            '<span class="toc-n">' + q.n + '</span>' +
+            '<span class="toc-q-text">' + escapeHtml(truncate(q.q, 54)) + '</span>';
+          item.addEventListener('click', () => {
+            go(globalIndex);
+            closeNav();
+          });
+          tocItems[globalIndex] = item;
+          body.appendChild(item);
+        });
+      });
+
+      group.appendChild(head);
+      group.appendChild(body);
+      fragment.appendChild(group);
+      tocGroups[fileIndex] = group;
+
+      if (!collapsed.has(fileIndex) && fileIndex === 0) group.classList.add('open');
+    });
+
+    toc.innerHTML = '';
+    toc.appendChild(fragment);
+  }
+
+  function go(index, options) {
+    options = options || {};
+    if (!ALL.length) return;
+    current = Math.max(0, Math.min(ALL.length - 1, index));
+    const item = ALL[current];
+
+    viewed.add(current);
+    saveSet(LS.viewed, viewed);
+    try { localStorage.setItem(LS.last, String(current)); } catch (e) {}
+
+    updateReader();
+    updateActiveToc();
+    updateProgress();
+
+    try {
+      history.replaceState(null, '', '#q-' + item.fileId + '-' + item.n);
+    } catch (e) {}
+
+    if (options.scrollToTop !== false) readerScroll.scrollTop = 0;
+  }
+
+  function updateReader() {
+    const item = ALL[current];
+
+    $('qFile').textContent = item.fileId + ' · ' + item.fileTitle;
+    $('qSection').textContent = item.sectionTitle;
+    $('qNum').textContent = 'Q' + String(item.n).padStart(2, '0');
+    $('qTitle').innerHTML = inlineMarkdown(item.q);
+    $('answerText').innerHTML = inlineMarkdown(item.a);
+    $('counter').textContent = (current + 1) + ' / ' + ALL.length;
+    $('crumb').innerHTML =
+      '<strong>' + escapeHtml(item.fileTitle) + '</strong>' +
+      ' <span class="crumb-section">/ ' + escapeHtml(item.sectionTitle) + '</span>';
+    $('brandSub').textContent = FILES.length + ' 个专题 · ' + ALL.length + ' 题 · 已看 ' + viewed.size;
+
+    const body = $('answerBody');
+    body.classList.toggle('is-hidden', hideAnswer);
+    $('revealBtn').textContent = hideAnswer ? '显示' : '遮住';
+
+    const isMastered = mastered.has(current);
+    $('masterBtn').classList.toggle('on', isMastered);
+    $('masterText').textContent = isMastered ? '已掌握' : '标记已掌握';
+
+    $('prevBtn').disabled = current === 0;
+    $('nextBtn').disabled = current === ALL.length - 1;
+  }
+
+  function updateActiveToc() {
+    const item = ALL[current];
+    const group = tocGroups[item.fileIndex];
+    if (group) group.classList.add('open');
+
+    tocItems.forEach((el) => el && el.classList.remove('active'));
+    const active = tocItems[current];
+    if (!active) return;
+    active.classList.add('active');
+
+    const groupRect = group.getBoundingClientRect();
+    const activeRect = active.getBoundingClientRect();
+    if (activeRect.top < groupRect.top + 40 || activeRect.bottom > window.innerHeight - 70) {
+      active.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+  }
+
+  function updateProgress() {
+    const percent = ALL.length ? ((current + 1) / ALL.length) * 100 : 0;
+    $('progressLine').style.width = percent + '%';
+  }
+
+  function toggleAnswer(force) {
+    hideAnswer = typeof force === 'boolean' ? force : !hideAnswer;
+    try { localStorage.setItem(LS.hide, hideAnswer ? '1' : '0'); } catch (e) {}
+    $('answerBody').classList.toggle('is-hidden', hideAnswer);
+    $('revealBtn').textContent = hideAnswer ? '显示' : '遮住';
+  }
+
+  function toggleMaster() {
+    if (mastered.has(current)) mastered.delete(current);
+    else mastered.add(current);
+    saveSet(LS.mastered, mastered);
+    updateReader();
+  }
+
+  function toggleFocus() {
+    focusMode = !focusMode;
+    document.body.classList.toggle('focus', focusMode);
+    try { localStorage.setItem(LS.focus, focusMode ? '1' : '0'); } catch (e) {}
+    $('focusBtn').classList.toggle('on', focusMode);
+    $('focusBtn').textContent = focusMode ? '退出专注' : '专注';
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem(LS.theme, theme); } catch (e) {}
+    $('themeBtn').textContent = theme === 'dark' ? '☀' : '◐';
+  }
+
+  function randomQuestion() {
+    if (ALL.length < 2) return;
+    let next = current;
+    while (next === current) next = Math.floor(Math.random() * ALL.length);
+    go(next);
+    closeNav();
+  }
+
+  function openNav() {
+    document.body.classList.add('nav-open');
+  }
+
+  function closeNav() {
+    document.body.classList.remove('nav-open');
+  }
+
+  function applySearch() {
+    query = search.value.trim().toLowerCase();
+    const hasQuery = query.length > 0;
+    toc.classList.toggle('searching', hasQuery);
+
+    if (!hasQuery) {
+      filteredSet = null;
+      searchMeta.hidden = true;
+      tocItems.forEach((el) => { if (el) el.hidden = false; });
+      toc.querySelectorAll('.toc-section').forEach((el) => { el.hidden = false; });
+      tocGroups.forEach((group) => { if (group) group.hidden = false; });
+      return;
+    }
+
+    filteredSet = new Set();
+    ALL.forEach((item) => {
+      if (item.q.toLowerCase().includes(query) || item.a.toLowerCase().includes(query)) {
+        filteredSet.add(item.index);
+      }
+    });
+
+    tocItems.forEach((el, index) => {
+      if (el) el.hidden = !filteredSet.has(index);
+    });
+
+    toc.querySelectorAll('.toc-body').forEach((body) => {
+      body.querySelectorAll('.toc-section').forEach((section) => {
+        let sibling = section.nextElementSibling;
+        let hasVisible = false;
+        while (sibling && !sibling.classList.contains('toc-section')) {
+          if (sibling.classList.contains('toc-q') && !sibling.hidden) hasVisible = true;
+          sibling = sibling.nextElementSibling;
+        }
+        section.hidden = !hasVisible;
+      });
+    });
+
+    tocGroups.forEach((group) => {
+      if (!group) return;
+      const visible = group.querySelectorAll('.toc-q:not([hidden])').length > 0;
+      group.hidden = !visible;
+    });
+
+    searchMeta.hidden = false;
+    searchMeta.textContent = filteredSet.size
+      ? '找到 ' + filteredSet.size + ' 题 · 回车跳到第一题'
+      : '没有匹配的题目';
+  }
+
+  function initFromLocation() {
+    const hash = window.location.hash || '';
+    const match = hash.match(/^#q-([0-9]{2})-([0-9]+)$/);
+    let index = -1;
+
+    if (match) {
+      index = ALL.findIndex((item) => item.fileId === match[1] && item.n === Number(match[2]));
+    }
+    if (index < 0) {
+      const last = Number(localStorage.getItem(LS.last));
+      if (Number.isInteger(last) && last >= 0 && last < ALL.length) index = last;
+    }
+    if (index < 0) index = 0;
+    go(index, { scrollToTop: false });
+  }
+
+  function bindEvents() {
+    $('prevBtn').addEventListener('click', () => go(current - 1));
+    $('nextBtn').addEventListener('click', () => go(current + 1));
+    $('masterBtn').addEventListener('click', toggleMaster);
+    $('randomBtn').addEventListener('click', randomQuestion);
+    $('focusBtn').addEventListener('click', toggleFocus);
+    $('themeBtn').addEventListener('click', () => {
+      applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+    $('revealBtn').addEventListener('click', () => toggleAnswer());
+    $('answerVeil').addEventListener('click', () => toggleAnswer(false));
+    $('menuBtn').addEventListener('click', () => {
+      document.body.classList.contains('nav-open') ? closeNav() : openNav();
+    });
+    $('scrim').addEventListener('click', closeNav);
+
+    search.addEventListener('input', applySearch);
+    search.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        search.value = '';
+        applySearch();
+        search.blur();
+      } else if (event.key === 'Enter') {
+        if (filteredSet && filteredSet.size) {
+          const first = Math.min(...filteredSet);
+          go(first);
+          closeNav();
+        }
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.target && event.target.matches && event.target.matches('input, textarea, select')) return;
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+      const key = event.key;
+
+      if (key === 'ArrowRight' || key === 'j' || key === 'J') {
+        event.preventDefault();
+        go(current + 1);
+      } else if (key === 'ArrowLeft' || key === 'k' || key === 'K') {
+        event.preventDefault();
+        go(current - 1);
+      } else if (key === ' ') {
+        event.preventDefault();
+        toggleAnswer();
+      } else if (key === '/') {
+        event.preventDefault();
+        openNav();
+        search.focus();
+        search.select();
+      } else if (key === 'f' || key === 'F') {
+        toggleFocus();
+      } else if (key === 'm' || key === 'M') {
+        toggleMaster();
+      } else if (key === 'r' || key === 'R') {
+        randomQuestion();
+      } else if (key === 'Escape') {
+        closeNav();
+        document.activeElement && document.activeElement.blur && document.activeElement.blur();
+      }
+    });
+
+    window.addEventListener('hashchange', () => {
+      const match = (window.location.hash || '').match(/^#q-([0-9]{2})-([0-9]+)$/);
+      if (!match) return;
+      const index = ALL.findIndex((item) => item.fileId === match[1] && item.n === Number(match[2]));
+      if (index >= 0 && index !== current) go(index);
+    });
+  }
+
+  function init() {
+    const savedTheme = localStorage.getItem(LS.theme);
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+
+    buildToc();
+    bindEvents();
+
+    if (focusMode) {
+      document.body.classList.add('focus');
+      $('focusBtn').classList.add('on');
+      $('focusBtn').textContent = '退出专注';
+    }
+
+    initFromLocation();
+  }
+
+  init();
+</script>
+</body>
+</html>
